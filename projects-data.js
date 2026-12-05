@@ -1,6 +1,6 @@
 /* ==========================================================================
    PORTFOLIO PROJECTS DATA REPOSITORY
-   Thirteen public projects aligned with PORTFOLIO_KNOWLEDGE.md.
+   Sixteen public projects aligned with PORTFOLIO_KNOWLEDGE.md.
    ========================================================================== */
 
 const PORTFOLIO_PROJECTS = [
@@ -217,9 +217,9 @@ const PORTFOLIO_PROJECTS = [
     category: "mlops",
     categoryLabel: "LLM applications",
     solutionType: "AI Voice Agent & Web Portal",
-    filterGroups: ["chatbots-voice", "web-saas"],
+    filterGroups: ["ai-agents", "web-saas"],
     role: "Full-Stack AI & Systems Engineer (Sole Developer)",
-    title: "AI Clinic Receptionist & Portal",
+    title: "CareLoop — AI Clinic Receptionist & Portal",
     cardSummary: "Answers clinic booking calls 24/7, sends WhatsApp confirmations, and alerts doctors when lab reports arrive.",
     outcomeBadge: "24/7 booking & lab alerts",
     cardTags: ["Voice AI", "Workflow Automation", "Web Portals"],
@@ -288,7 +288,7 @@ const PORTFOLIO_PROJECTS = [
     solutionType: "Live EdTech SaaS",
     filterGroups: ["web-saas"],
     role: "Full-Stack AI Engineer",
-    title: "Quizentia - AI Quiz & Assessment Builder",
+    title: "Quizentia — AI Quiz & Assessment Builder",
     liveUrl: "https://quizentia.com/",
     cardSummary: "Turns PDFs, diagrams, YouTube videos, and web links into editable practice quizzes in seconds.",
     outcomeBadge: "Live · quizentia.com",
@@ -354,7 +354,7 @@ const PORTFOLIO_PROJECTS = [
     solutionType: "Live Enterprise Web Platform",
     filterGroups: ["web-saas"],
     role: "Full-Stack AI Engineer (Sole Developer)",
-    title: "Compelion - Enterprise Strategy & Project Platform",
+    title: "Compelion — Enterprise Strategy & Project Platform",
     liveUrl: "https://www.compelion.com/",
     cardSummary: "Turns executive goals into department tasks, tracks process metrics, escalates risks, and publishes bilingual insights.",
     outcomeBadge: "Live · compelion.com",
@@ -485,9 +485,9 @@ const PORTFOLIO_PROJECTS = [
     category: "llm",
     categoryLabel: "LLM applications",
     solutionType: "Document Q&A Chatbot",
-    filterGroups: ["chatbots-voice"],
+    filterGroups: ["ai-agents"],
     role: "Full-Stack AI Engineer",
-    title: "AI Contract & Policy Assistant",
+    title: "DocuChat AI — Contract & Policy Assistant",
     cardSummary: "Private local assistant that cross-examines 200+ page contracts and HR manuals with exact page citations.",
     outcomeBadge: "200+ page PDFs · Cited Q&A",
     cardTags: ["Document Chatbot", "Local AI", "Citations"],
@@ -765,7 +765,7 @@ const PORTFOLIO_PROJECTS = [
     category: "llm",
     categoryLabel: "Copilot Studio",
     solutionType: "Teams AI Chatbot",
-    filterGroups: ["power-platform", "chatbots-voice"],
+    filterGroups: ["power-platform", "ai-agents"],
     role: "Power Platform Business Automation Specialist",
     title: "HR & IT Service Desk Policy Bot",
     cardSummary: "Microsoft Teams chatbot that answers staff policy questions from approved docs or raises a support ticket.",
@@ -824,6 +824,235 @@ const PORTFOLIO_PROJECTS = [
           <ul>
             <li><strong>Continuous Topic Tuning:</strong> Reviewed unanswered query logs after rollout to spot missing synonyms, update SharePoint SOP wording, and add new topics where patterns emerged.</li>
             <li><strong>Interactive Demo:</strong> Try grounded Q&amp;A vs. guardrail fallback in Tab 3 of the <a href="../../demo-power-platform.html#dataverse" data-analytics-event="select_content" data-analytics-category="demo_launch" data-analytics-label="copilot-studio-hr-it-policy-bot_inline_demo" data-analytics-project="copilot-studio-hr-it-policy-bot" style="color:var(--accent-bright); text-decoration:underline; font-weight:600;">Power Platform &amp; Copilot Studio Simulator</a>.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "multilingual-customer-support-copilot",
+    num: "13",
+    category: "llm",
+    categoryLabel: "AI Agents & Interactive Demos",
+    solutionType: "Interactive FDE Accelerator",
+    filterGroups: ["ai-agents", "data-automation"],
+    role: "Forward Deployed AI Engineer",
+    title: "Cross-Lingual (NL/DE/EN) Customer Support Copilot",
+    cardSummary: "Pairs a 6-candidate ROI Opportunity Map with n8n webhooks, sub-1 ms Python safety gates, and grounded NL/DE/EN RAG.",
+    outcomeBadge: "9/9 safety escalations · $0.00025/ticket",
+    cardTags: ["Python", "n8n", "Hybrid RAG", "Gemini"],
+    shortDesc: "End-to-end NL/DE/EN customer support copilot pairing a 6-candidate ROI Opportunity Map, n8n webhooks, sub-millisecond Python safety gates, hybrid policy RAG, and a locked 30-ticket evaluation suite.",
+    domain: "Multilingual Support Automation · Hybrid RAG · n8n · Python Safety Gates",
+    execution: "Interactive Live FDE Portfolio Accelerator (?mode=portfolio)",
+    models: "Google Gemini · Python Safety Gates · Hybrid Policy RAG · n8n",
+    featured: true,
+    liveUrl: "https://karlmagus.github.io/samako-support-copilot/?mode=portfolio",
+    highlights: [
+      "6-candidate ROI Opportunity Map ranking support and back-office workflows by weekly hours and escalation impact",
+      "Sub-millisecond Python prompt-injection, claim-safety, and policy guardrails paired with n8n webhook dispatch",
+      "5-point groundedness checker verifies citations against NL/DE/EN Markdown knowledge bases before draft release",
+      "9/9 safety escalations verified across a locked 30-ticket unseen evaluation suite at $0.00025/ticket",
+      "Client handover workflow lets support leads update Markdown policies and regression tests with zero Python edits"
+    ],
+    techStack: ["Python", "n8n", "Google Gemini", "Hybrid RAG", "SQLite", "React", "TypeScript"],
+    starSummary: {
+      situation: "Multilingual e-commerce support teams across Dutch, German, and English inboxes faced refund, cancellation, and allergen/chemical-safety edge cases where raw chatbots risked hallucinations or unsafe promises.",
+      task: "Scope high-ROI support opportunities, build an interactive working prototype combining low-code webhooks with deterministic safety gates, and hand over maintainable policy ownership.",
+      action: "Built a 6-candidate ROI Opportunity Map, sub-millisecond Python injection/claim gates, hybrid NL/DE/EN policy RAG with 5-point citation verification, n8n webhook routing, and a 30-ticket evaluation harness.",
+      result: "Achieved 9/9 safety escalations across 30 unseen multilingual tickets at $0.00025/ticket while enabling support leads to maintain policy chunks without touching application code."
+    },
+    sections: [
+      {
+        title: "Use-Case Discovery & Opportunity Map",
+        icon: "fa-compass",
+        content: `
+          <p>Starts with a structured 6-candidate ROI Opportunity Map comparing automation payoff, risk, and turnaround before writing bespoke orchestration code:</p>
+          <ul>
+            <li><strong>Targeted First Rollout:</strong> Prioritizes high-volume NL/DE/EN inbox drafting and safety routing over brittle end-to-end auto-refunds.</li>
+            <li><strong>Low-Code + Pro-Code Split:</strong> Uses n8n webhooks for ticket intake and downstream notifications while isolating critical safety checks in deterministic Python.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Grounded RAG, Guardrails & Live Sandbox",
+        icon: "fa-shield-halved",
+        content: `
+          <p>Separates probabilistic drafting from deterministic safety enforcement:</p>
+          <ul>
+            <li><strong>Sub-1 ms Safety Gate:</strong> Intercepts prompt injection, unsafe chemical/allergen advice, and cancellation edge cases prior to response release.</li>
+            <li><strong>5-Point Grounding Check:</strong> Ensures every draft cites approved NL/DE/EN knowledge base policies and verified <code>9/9</code> safety escalations on 30 unseen test tickets.</li>
+            <li><strong>Interactive Demo:</strong> Launch the live workbench in neutral portfolio mode at <a href="https://karlmagus.github.io/samako-support-copilot/?mode=portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright); text-decoration:underline; font-weight:600;">Cross-Lingual Customer Support Copilot</a>.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "nordic-property-ops-statutory-gate",
+    num: "14",
+    category: "llm",
+    categoryLabel: "AI Agents & Interactive Demos",
+    solutionType: "Interactive FDE Accelerator",
+    filterGroups: ["ai-agents", "data-automation"],
+    role: "Forward Deployed AI Engineer",
+    title: "Nordic Property Ops & Statutory Gate",
+    cardSummary: "Separates Danish LLM perception from deterministic Lejeloven rent-law calendars, integer-øre SAF-T ledger vouchers, and SHA-256 sign-off.",
+    outcomeBadge: "6/6 live evals · 0 unapproved writes",
+    cardTags: ["Python", "Gemini", "SAF-T Accounting", "SHA-256"],
+    shortDesc: "Event-driven Copenhagen property operations state machine separating untrusted Danish LLM perception from pure Python statutory rent-law calendars, integer-øre double-entry SAF-T accounting, and SHA-256 human sign-off.",
+    domain: "Property Operations · Statutory Rent Compliance · SAF-T Accounting · AI State Machines",
+    execution: "Interactive Live FDE Portfolio Accelerator (?mode=portfolio)",
+    models: "Google Gemini · Pydantic Schemas · Pure Python Rules · SHA-256 Audit Log",
+    featured: true,
+    liveUrl: "https://karlmagus.github.io/matrikel-ops-poc/?mode=portfolio",
+    highlights: [
+      "Separates untrusted Danish/English tenant message parsing from deterministic Lejeloven § 182 statutory notice calendars",
+      "Computes Danish banking days, Grundlovsdag exclusions, and the 335.00 DKK reminder cap in pure Python without LLM math",
+      "Posts balanced integer-øre 25% VAT double-entry SAF-T vouchers only after SHA-256 human approval",
+      "Freezes automated escalations automatically whenever a dispute signal or compliance hold is detected",
+      "6/6 live paced Gemini evaluations passed with 0 PII leaks and 0 unapproved binding writes"
+    ],
+    techStack: ["Python", "Pydantic", "Google Gemini", "SAF-T Accounting", "SHA-256", "React", "TypeScript"],
+    starSummary: {
+      situation: "Nordic residential property operators risk invalid statutory notices and accounting errors if probabilistic AI models compute rent-law deadlines or post unverified ledger entries.",
+      task: "Demonstrate an auditable AI architecture where natural-language perception never touches statutory arithmetic or general-ledger writes without cryptographic human sign-off.",
+      action: "Built an event-driven pipeline with client-side CPR/PII redaction, schema-locked Gemini extraction, a deterministic Danish banking-day and Lejeloven § 182 calculator, integer-øre SAF-T voucher builder, and SHA-256 sign-off gate.",
+      result: "Passed 6/6 live paced Gemini evaluations with zero PII leaks, zero unapproved ledger writes, and full human-in-the-loop auditability."
+    },
+    sections: [
+      {
+        title: "Untrusted AI Perception vs. Statutory Code Gate",
+        icon: "fa-scale-balanced",
+        content: `
+          <p>Enforces a strict boundary between messy tenant communications and binding property-law actions:</p>
+          <ul>
+            <li><strong>Danish Banking Calendar:</strong> Calculates 3rd Danish <em>hverdag</em> deadlines, Grundlovsdag holidays, and 335.00 DKK fee limits deterministically in Python.</li>
+            <li><strong>Automatic Dispute Freeze:</strong> Halts automated collection workflows immediately when tenant complaints or legal dispute signals appear.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Double-Entry SAF-T Vouchers & Graduated Autonomy",
+        icon: "fa-file-invoice-dollar",
+        content: `
+          <p>Built for safe progression from assisted copilot to controlled production ledger integration:</p>
+          <ul>
+            <li><strong>Integer-Øre Accounting:</strong> Splits rent and 25% VAT entries without floating-point rounding drift and requires explicit SHA-256 human sign-off before committing.</li>
+            <li><strong>Interactive Demo:</strong> Test statutory workflows and live AI extraction in neutral portfolio mode at <a href="https://karlmagus.github.io/matrikel-ops-poc/?mode=portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright); text-decoration:underline; font-weight:600;">Nordic Property Ops &amp; Statutory Gate</a>.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "eu-dealflow-crm-sync-engine",
+    num: "15",
+    category: "llm",
+    categoryLabel: "AI Agents & Interactive Demos",
+    solutionType: "Interactive FDE Accelerator",
+    filterGroups: ["ai-agents", "data-automation"],
+    role: "Forward Deployed AI Engineer",
+    title: "DealBridge: EU Deal-Flow & CRM Sync Engine",
+    cardSummary: "Connects EN/FR/IT board packs and DDQs to CRM sync with local GDPR PII masking, Python runway math, and n8n human review.",
+    outcomeBadge: "18/18 multilingual pass · 0 PII leaks",
+    cardTags: ["Python", "n8n", "GDPR Redaction", "Gemini"],
+    shortDesc: "Multilingual EN/FR/IT venture workflow engine connecting Dropbox board packs and DDQs to Affinity CRM via local GDPR PII redaction, pure-Python runway checks, and n8n human-approved sync.",
+    domain: "Venture Deal-Flow · Multilingual Document Extraction · GDPR Redaction · CRM Sync",
+    execution: "Interactive Live FDE Portfolio Accelerator (?mode=portfolio)",
+    models: "Google Gemini · Local PII Vault · Pure Python Financial Rules · n8n",
+    featured: true,
+    liveUrl: "https://karlmagus.github.io/360cap-bridge/?mode=portfolio",
+    highlights: [
+      "Masks SIRET, P.IVA, IBANs, and LP personal names locally prior to any cloud model call",
+      "Extracts structured KPIs from messy English, French, and Italian board packs and DDQs",
+      "Computes cash runway and CRM ownership conflict checks in deterministic Python rather than LLM arithmetic",
+      "18/18 multilingual benchmark accuracy verified with 0 PII leaks and 0 unapproved CRM writes",
+      "Provides 1-click Dry-Run -> Human Sign-Off -> n8n CRM Webhook dispatch and production platform handover specs"
+    ],
+    techStack: ["Python", "n8n", "Google Gemini", "GDPR Redaction", "REST APIs", "React", "TypeScript"],
+    starSummary: {
+      situation: "Cross-border European venture teams process EN/FR/IT board packs and due-diligence questionnaires containing sensitive tax IDs and LP identifiers that cannot be exposed to unredacted prompts or noisy auto-CRM writes.",
+      task: "Deliver a working FDE workflow accelerator that safely parses multilingual PDFs/notes, detects CRM conflicts, verifies financial math deterministically, and stages clean CRM updates for partner sign-off.",
+      action: "Implemented local GDPR regex/entity vault redaction, schema-constrained EN/FR/IT Gemini extraction, pure-Python cash runway and conflict rules, and an n8n dry-run approval dispatcher.",
+      result: "Scored 18/18 on the multilingual benchmark suite with 0 PII leaks and 0 unapproved CRM writes, complete with co-build handover documentation."
+    },
+    sections: [
+      {
+        title: "Local GDPR PII Vault & Multilingual Extraction",
+        icon: "fa-user-shield",
+        content: `
+          <p>Protects sensitive European entity and fund identifiers before inference:</p>
+          <ul>
+            <li><strong>Zero Raw Identifier Exposure:</strong> Redacts SIRET, P.IVA, IBANs, emails, and LP names locally in the browser/edge vault and re-hydrates after extraction.</li>
+            <li><strong>EN/FR/IT Deal Normalization:</strong> Converts heterogeneous founder updates into one uniform CRM schema regardless of language.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Conflict-Safe n8n CRM Sync & Live Accelerator",
+        icon: "fa-code-branch",
+        content: `
+          <p>Eliminates accidental owner overwrites and speculative CRM mutations:</p>
+          <ul>
+            <li><strong>Deterministic Math & Conflict Gate:</strong> Verifies runway months and existing partner ownership in code, scoring <code>18/18</code> across multilingual test cases.</li>
+            <li><strong>Interactive Demo:</strong> Inspect the EU deal-flow sandbox in neutral portfolio mode at <a href="https://karlmagus.github.io/360cap-bridge/?mode=portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright); text-decoration:underline; font-weight:600;">DealBridge: EU Deal-Flow &amp; CRM Sync Engine</a>.</li>
+          </ul>
+        `
+      }
+    ]
+  },
+  {
+    id: "multi-country-clinical-intake-clearance",
+    num: "16",
+    category: "llm",
+    categoryLabel: "AI Agents & Interactive Demos",
+    solutionType: "Interactive FDE Accelerator",
+    filterGroups: ["ai-agents"],
+    role: "Forward Deployed AI Engineer",
+    title: "Multi-Country Clinical Intake & Insurance Clearance",
+    cardSummary: "Automates pre-surgery insurer clearance across NL, DK, UK, SE, and NO with local CPR/BSN/NHS masking and auditable payer rules.",
+    outcomeBadge: "25/25 cross-country pass · 503-safe",
+    cardTags: ["Python", "FastAPI", "GDPR Masking", "RBAC"],
+    shortDesc: "Cross-border European clinical intake workflow automating pre-surgery insurer clearance across NL, DK, UK, SE, and NO with local CPR/BSN/NHS masking and auditable country billing rules.",
+    domain: "European Healthcare Intake · Cross-Border Insurer Rules · GDPR Masking · RBAC",
+    execution: "Interactive Live FDE Portfolio Accelerator (?mode=portfolio)",
+    models: "Google Gemini · Local CPR/BSN/NHS Redaction · Deterministic Payer Engine · RBAC",
+    featured: true,
+    liveUrl: "https://karlmagus.github.io/nhg-veinclear/?mode=portfolio",
+    highlights: [
+      "Masks Danish CPR, Dutch BSN, UK NHS, Swedish/Norwegian personal IDs locally before cloud model inference",
+      "Enforces auditable per-country Duplex ultrasound and CEAP clinical thresholds across NL, DK, UK, SE, and NO",
+      "Triggers mandatory clinician holds automatically on anticoagulant flags or contradictory referral symptoms",
+      "25/25 cross-country benchmark accuracy verified alongside graceful 503 AI-outage deterministic fallbacks",
+      "Defines RBAC clinician sign-off and EHR/lakehouse production handover patterns for hospital platform teams"
+    ],
+    techStack: ["Python", "FastAPI", "Google Gemini", "GDPR Masking", "RBAC", "React", "TypeScript"],
+    starSummary: {
+      situation: "Multi-country European specialty clinics handle referrals across five national health and insurer regimes where exposing patient national IDs or misreading Duplex/CEAP thresholds risks GDPR violations and denied claims.",
+      task: "Prototype a cross-border clinical clearance accelerator proving local patient-ID protection, transparent per-country insurer rules, mandatory clinician escalations, and outage resilience.",
+      action: "Built client-side CPR/BSN/NHS masking, multilingual clinical note extraction, an auditable 5-country NL/DK/UK/SE/NO payer rules engine with anticoagulant holds, and RBAC clinician sign-off.",
+      result: "Achieved 25/25 cross-country benchmark accuracy with zero unmasked patient ID leaks, zero unapproved clearances during simulated 503 outages, and clear clinic-to-platform handover docs."
+    },
+    sections: [
+      {
+        title: "Local CPR/BSN/NHS Redaction & Multilingual Intake",
+        icon: "fa-notes-medical",
+        content: `
+          <p>Protects sensitive European patient identifiers before any AI extraction occurs:</p>
+          <ul>
+            <li><strong>In-Browser/Local ID Masking:</strong> Replaces Danish CPR, Dutch BSN, UK NHS, and Nordic national identifiers with reversible local tokens before structured clinical parsing.</li>
+            <li><strong>Clinical Safety Holds:</strong> Flags anticoagulants, pregnancy, or conflicting symptom notes for mandatory specialist review rather than silent auto-clearance.</li>
+          </ul>
+        `
+      },
+      {
+        title: "5-Country Insurer Rules & Outage-Safe Handover",
+        icon: "fa-globe-europe",
+        content: `
+          <p>Makes national payer logic transparent for both clinic coordinators and Data Platform Engineers:</p>
+          <ul>
+            <li><strong>Auditable Payer Engine:</strong> Evaluates NL, DK, UK, SE, and NO CEAP/Duplex criteria deterministically (<code>25/25</code> benchmark pass) with safe deterministic queueing during simulated <code>503</code> outages.</li>
+            <li><strong>Interactive Demo:</strong> Explore the 5-country intake workbench in neutral portfolio mode at <a href="https://karlmagus.github.io/nhg-veinclear/?mode=portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-bright); text-decoration:underline; font-weight:600;">Multi-Country Clinical Intake &amp; Insurance Clearance</a>.</li>
           </ul>
         `
       }

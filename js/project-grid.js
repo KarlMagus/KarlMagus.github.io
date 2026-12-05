@@ -32,6 +32,7 @@ function renderProjectCards(filter) {
       const outboundTarget = project.liveUrl.includes('compelion')
         ? 'live_product_compelion'
         : (project.liveUrl.includes('quizentia') ? 'live_product_quizentia' : '');
+      const ctaLabel = project.liveUrl.includes('mode=portfolio') ? 'Interactive Live Demo' : 'Live Website';
       primaryAction = `
         <a href="${escapeCardHtml(project.liveUrl)}" class="link-btn link-btn-demo" target="_blank" rel="noopener noreferrer"
           data-analytics-event="outbound_click" data-analytics-category="outbound_proof"
@@ -39,7 +40,7 @@ function renderProjectCards(filter) {
           ${outboundTarget ? `data-analytics-target="${outboundTarget}"` : ''}
           data-analytics-project="${safeProjectId}">
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          <span>Live Website</span>
+          <span>${ctaLabel}</span>
         </a>
       `;
     } else if (project.liveDemo) {
