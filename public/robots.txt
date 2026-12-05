@@ -1,0 +1,51 @@
+# Crawler access policy for karlmagus.github.io
+# See docs/discoverability-strategy.md for official documentation rationale and trade-offs.
+
+# Core search indexing
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Google Gemini grounding & AI features
+# Allowing Google-Extended permits Gemini grounding as well as covered training uses.
+# See docs/discoverability-strategy.md for documented trade-offs.
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI ChatGPT search indexing and user-triggered retrieval (training crawler GPTBot blocked below)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic Claude search indexing and user-triggered retrieval (training crawler ClaudeBot blocked below)
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity search indexing and user retrieval
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Block pure bulk-training scraper CCBot while keeping public search & answer visibility open
+User-agent: CCBot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://karlmagus.github.io/sitemap.xml

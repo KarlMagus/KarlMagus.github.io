@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting to Case Study | Ishraq Ahmad</title>
+    <meta name="robots" content="noindex,follow" />
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search || '');
+        var hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+        var projectId = (params.get('id') || hashParams.get('id') || 'mapping-to-sql-gemma').replace(/[^a-z0-9-]/gi, '');
+        if (!projectId) projectId = 'mapping-to-sql-gemma';
+        window.location.replace('/projects/' + encodeURIComponent(projectId) + '/');
+      })();
+    </script>
+  </head>
+  <body style="background:#141210;color:#e7e2d9;font-family:system-ui,sans-serif;padding:2rem;">
+    <p>Redirecting to the updated case study page... <a href="/#projects" style="color:#c4a574;">View Selected Work</a></p>
+  </body>
+</html>
