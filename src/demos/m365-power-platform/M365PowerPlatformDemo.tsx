@@ -9,6 +9,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import {
@@ -79,9 +80,39 @@ const PRESET_BOT_QUESTIONS = [
   'Can I carry over 18 leave days under the merged entity annex?',
 ];
 
+const M365_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Pillar 1 of 3 | Canvas App Rescue',
+    title: 'Toggle Before vs. After Refactor (~9.0s -> ~3.0s)',
+    instruction:
+      'Click "Before Rescue (Legacy ~9.0s)" then "After Refactor (~3.0s)" below to compare N+1 LookUp bottlenecks against Concurrent() caching.',
+    completedHint:
+      'Verified: 0 delegation warnings past 500 rows and ~67% faster startup load.',
+  },
+  {
+    badge: 'Pillar 2 of 3 | SharePoint & Try/Catch',
+    title: 'Inspect the 5-list schema & inject an HTTP 429 flow fault',
+    instruction:
+      'Click through the 5 SharePoint lists and click "HTTP 429 + Try/Catch" to see structured Power Automate failure routing.',
+    completedHint:
+      'Verified: throttling faults route into Catch scope admin alerts instead of silent approval drops.',
+  },
+  {
+    badge: 'Pillar 3 of 3 | Dataverse & Policy Bot',
+    title: 'Ask the grounded Teams Policy Bot an uncovered edge-case question',
+    instruction:
+      'Click the merged-entity 18-day carryover preset (or type a custom question) to verify safe ticket escalation (#SD-4819).',
+    completedHint:
+      'Tour complete! Grounded SOP answers cite exact SharePoint sections while uncovered policies escalate cleanly.',
+  },
+];
+
 export default function M365PowerPlatformDemo() {
   const demo = getDemoBySlug('m365-power-platform')!;
   const [activeTab, setActiveTab] = useState<M365Tab>('rescue');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
   const [rescueMode, setRescueMode] = useState<'before' | 'after'>('after');
   const [activeSpList, setActiveSpList] = useState('Requests (~20 cols)');
   const [flowMode, setFlowMode] = useState<'normal' | 'escalation' | 'error'>('normal');
@@ -231,7 +262,39 @@ With({ wFiltered: Filter(InventoryRequests, Status.Value = ddStatus.Selected.Val
         'SharePoint columns indexed up front stay delegable past the 5,000-item threshold with Entra ID & Try/Catch governance.',
         'Copilot Studio answers strictly from approved SharePoint SOPs and opens #SD-4819 tickets for uncovered edge cases.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('rescue');
+        setGuideStep(0);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
+      <div className="mb-5">
+        <TourCoachmark
+          visible={guideVisible}
+          step={M365_COACHMARK_STEPS[guideStep]}
+          stepIndex={guideStep}
+          totalSteps={M365_COACHMARK_STEPS.length}
+          interacted={Boolean(interactedSteps[guideStep])}
+          finalCtaLabel="View ALM & Impact"
+          onPrev={() => {
+            const prev = Math.max(0, guideStep - 1);
+            setGuideStep(prev);
+            setActiveTab((['rescue', 'sharepoint', 'dataverse'] as const)[prev]);
+          }}
+          onNext={() => {
+            if (guideStep < M365_COACHMARK_STEPS.length - 1) {
+              const next = guideStep + 1;
+              setGuideStep(next);
+              setActiveTab((['rescue', 'sharepoint', 'dataverse'] as const)[next]);
+            } else {
+              setActiveTab('economics');
+            }
+          }}
+          onClose={() => setGuideVisible(false)}
+          onReopen={() => setGuideVisible(true)}
+        />
+      </div>
       <Tabs value={activeTab} onValueChange={handleTabChange}>
         <TabsList>
           <TabsTrigger value="rescue">
@@ -256,7 +319,10 @@ With({ wFiltered: Filter(InventoryRequests, Status.Value = ddStatus.Selected.Val
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setRescueMode('before')}
+              onClick={() => {
+                setRescueMode('before');
+                setInteractedSteps((p) => ({ ...p, 0: true }));
+              }}
               className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold ${
                 rescueMode === 'before'
                   ? 'border-[var(--demo-danger)] bg-[var(--demo-danger-soft)] text-[var(--demo-danger)]'
@@ -352,7 +418,10 @@ With({ wFiltered: Filter(InventoryRequests, Status.Value = ddStatus.Selected.Val
                 <button
                   key={m}
                   type="button"
-                  onClick={() => setFlowMode(m)}
+                  onClick={() => {
+                    setFlowMode(m);
+                    setInteractedSteps((p) => ({ ...p, 1: true }));
+                  }}
                   className={`cursor-pointer rounded border px-2.5 py-1 text-xs font-semibold ${
                     flowMode === m
                       ? 'border-[var(--demo-accent)] bg-[var(--demo-accent)] text-[var(--demo-accent-fg)]'

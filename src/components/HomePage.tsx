@@ -10,7 +10,7 @@ import { ConsentBanner } from '@/components/ConsentBanner';
 export function HomePage() {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <Navbar />
+      <Navbar isHomePage />
       <main>
         <HeroSection />
         <AboutSection />

@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { getDemoBySlug } from '@/data/demos';
@@ -203,8 +204,59 @@ function evaluateDeterministicPayer(
   };
 }
 
+const CLINICAL_LEGACY_STEPS = [
+  { id: 1, label: 'Clinician writes free-text ultrasound & referral note', deleted: false },
+  { id: 2, label: 'Coordinator looks up country insurer rules manually in wiki', deleted: true },
+  { id: 3, label: 'Coordinator re-types reflux & diameter into payer portal', deleted: true },
+  { id: 4, label: 'Coordinator messages Finance for medical + cosmetic split', deleted: true },
+  { id: 5, label: 'Manual sign-off on routine threshold-verified cases', deleted: true },
+  { id: 6, label: 'Surgeon/coordinator reviews flagged clinical exceptions only', deleted: false },
+];
+
+const CLINICAL_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Try It | Step 1',
+    title: 'Toggle the Legacy vs. Redesigned clinic workflow switch',
+    instruction:
+      'Flip "Redesigned 2-Touch Flow" below to see how 4 manual coordinator and Finance handoffs are deleted before touching AI.',
+    completedHint:
+      'Great! Manual wiki lookups, re-typing, and Finance split-billing pings vanish so staff focus strictly on exceptions.',
+  },
+  {
+    badge: 'Try It | Step 2',
+    title: 'Test GDPR national-ID vaulting across 5 European markets',
+    instruction:
+      'Click another country card (NL, DK, UK, SE, NO) or toggle "GDPR Vault Filter" below to verify CPR, BSN, and NHS IDs stay masked.',
+    completedHint:
+      'Verified: 0 national patient identifiers leave the clinic vault while Duplex ultrasound metrics remain clear.',
+  },
+  {
+    badge: 'Try It | Step 3',
+    title: 'Inspect deterministic split-billing & insurer pre-auth guards',
+    instruction:
+      'Click "DK · Split Medical + Cosmetic" or "UK · Missing Pre-Auth" to verify that plain country code handles tariffs and holds.',
+    completedHint:
+      'Verified: zero AI touches money or insurer eligibility thresholds; every rule stays 100% auditable in plain code.',
+  },
+  {
+    badge: 'Try It | Step 4',
+    title: 'Test anticoagulant hold & Read-Only Guest access block',
+    instruction:
+      'Click "Test Read-Only Guest Approval" below to confirm unauthorized clicks cannot clear bookings, then open the 5-Country Sandbox.',
+    completedHint:
+      'Tour complete! Click Open 5-Country Sandbox below to edit referral notes or test the 503 outage switch.',
+  },
+];
+
 export default function ClinicalIntakeDemo() {
   const demo = getDemoBySlug('clinical-intake-clearance')!;
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
+  const [showRedesigned, setShowRedesigned] = useState(true);
+  const [maskClinicalPreview, setMaskClinicalPreview] = useState(true);
+  const [rbacMessage, setRbacMessage] = useState<string | null>(null);
   const [scenarioId, setScenarioId] = useState(CLINICAL_SCENARIOS[0].id);
   const [country, setCountry] = useState<CountryCode>('DK');
   const [policyRef, setPolicyRef] = useState('DAN-55109');
@@ -319,8 +371,15 @@ export default function ClinicalIntakeDemo() {
         'Anticoagulant medication detection forces immediate surgeon review rather than silent scheduling.',
         '503 outage switch proves safe human queueing with zero automatic approvals during upstream model downtime.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setScenarioId(CLINICAL_SCENARIOS[0].id);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -337,13 +396,89 @@ export default function ClinicalIntakeDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-6">
+          <TourCoachmark
+            visible={guideVisible}
+            step={CLINICAL_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={CLINICAL_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open 5-Country Sandbox"
+            onPrev={() => setGuideStep((s) => Math.max(0, s - 1))}
+            onNext={() => {
+              if (guideStep < CLINICAL_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                if (next === 2) setScenarioId('dk_split');
+                if (next === 3) setScenarioId('se_anticoag');
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
+          {/* Delete Manual Steps First Switch */}
+          <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-[var(--demo-fg)]">
+                  {showRedesigned
+                    ? 'Redesigned Clinic Flow: 4 Manual Handoffs Deleted Before Touching AI'
+                    : 'Legacy Clinic Flow: 6 Sequential Manual Coordinator & Finance Steps'}
+                </p>
+                <p className="text-xs text-[var(--demo-muted)]">
+                  Toggle to inspect which administrative steps were automated away in plain rules vs. kept under clinician control.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Switch
+                  id="clinical-redesign-switch"
+                  checked={showRedesigned}
+                  onCheckedChange={(v) => {
+                    setShowRedesigned(v);
+                    setInteractedSteps((p) => ({ ...p, 0: true }));
+                  }}
+                  aria-label="Toggle redesigned clinic workflow"
+                />
+                <label htmlFor="clinical-redesign-switch" className="cursor-pointer text-xs font-semibold text-[var(--demo-fg)]">
+                  Redesigned 2-Touch Flow
+                </label>
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {CLINICAL_LEGACY_STEPS.map((st) => (
+                <div
+                  key={st.id}
+                  className={`rounded-lg border px-3 py-2 text-xs ${
+                    showRedesigned && st.deleted
+                      ? 'border-[var(--demo-border)] bg-[var(--demo-surface-alt)] line-through text-[var(--demo-muted)]'
+                      : 'border-[var(--demo-accent)]/40 bg-[var(--demo-surface-alt)] text-[var(--demo-fg)]'
+                  }`}
+                >
+                  {st.id}. {st.label}
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {CLINICAL_SCENARIOS.map((sc) => (
               <button
                 key={sc.id}
                 type="button"
-                onClick={() => setScenarioId(sc.id)}
-                className={`cursor-pointer rounded-xl border p-3.5 text-left transition-colors ${
+                onClick={() => {
+                  setScenarioId(sc.id);
+                  setRbacMessage(null);
+                  setInteractedSteps((p) => {
+                    const next: Record<number, boolean> = { ...p, 1: true };
+                    if (sc.id === 'dk_split' || sc.id === 'uk_preauth') {
+                      next[2] = true;
+                    }
+                    return next;
+                  });
+                }}
+                className={`cursor-pointer rounded-xl border p-3.5 text-left ${
                   sc.id === active.id
                     ? 'border-[var(--demo-accent)] bg-[var(--demo-accent-soft)]'
                     : 'border-[var(--demo-border)] bg-[var(--demo-surface)] hover:bg-[var(--demo-surface-alt)]'
@@ -389,8 +524,36 @@ export default function ClinicalIntakeDemo() {
               </div>
             </div>
 
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMaskClinicalPreview((v) => !v);
+                  setInteractedSteps((p) => ({ ...p, 1: true }));
+                }}
+                className="cursor-pointer rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-accent)]"
+              >
+                {maskClinicalPreview ? 'GDPR Vault Filter: ON (National IDs Masked)' : 'GDPR Vault Filter: OFF (Raw Referral)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRbacMessage('RBAC DENIED: Read-only guest role cannot approve surgical or billing clearance.');
+                  setInteractedSteps((p) => ({ ...p, 3: true }));
+                }}
+                className="cursor-pointer rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-danger)]"
+              >
+                Test Read-Only Guest Approval
+              </button>
+              {rbacMessage && (
+                <span className="font-[var(--font-mono)] text-[11px] font-semibold text-[var(--demo-danger)]">
+                  {rbacMessage}
+                </span>
+              )}
+            </div>
+
             <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[var(--demo-border)] bg-[var(--demo-code-bg)] p-3 text-xs text-[var(--demo-fg)]">
-              {active.rawText}
+              {maskClinicalPreview ? redactPiiClient(active.rawText).redactedText : active.rawText}
             </pre>
           </div>
         </TabsContent>

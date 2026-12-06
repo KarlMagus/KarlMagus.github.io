@@ -5,7 +5,7 @@ import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/s
 import { trackPortfolioEvent } from '@/lib/analytics';
 
 interface NavbarProps {
-  baseHref?: string;
+  isHomePage?: boolean;
   backHref?: string;
   backLabel?: string;
 }
@@ -18,10 +18,13 @@ const NAV_LINKS = [
   { label: 'Contact', anchor: '#contact' },
 ];
 
-export function Navbar({ baseHref = '/', backHref, backLabel }: NavbarProps) {
+export function Navbar({ isHomePage = false, backHref, backLabel }: NavbarProps) {
   const [open, setOpen] = useState(false);
 
-  const resolveAnchor = (anchor: string) => (baseHref === '/' ? anchor : `/${anchor}`);
+  const resolveAnchor = (anchor: string) => {
+    if (isHomePage) return anchor;
+    return anchor === '#hero' ? '/' : `/${anchor}`;
+  };
 
   const handleResumeDownload = () => {
     trackPortfolioEvent('file_download', {
@@ -38,7 +41,7 @@ export function Navbar({ baseHref = '/', backHref, backLabel }: NavbarProps) {
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
-          href={baseHref}
+          href="/"
           className="inline-flex items-center gap-2.5 text-base font-medium tracking-tight text-[var(--text-primary)]"
           aria-label="Ishraq Ahmad Home"
         >

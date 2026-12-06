@@ -10,6 +10,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
+import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import {
@@ -126,8 +128,50 @@ interface WorkerDealOutput {
   ai_synthesis_bullets: Array<{ label: string; text: string }>;
 }
 
+const DEALFLOW_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Scene 1 of 4 | Ad-Hoc vs. Governed',
+    title: 'Flip the workflow switch to see why standalone chatbots fail VC teams',
+    instruction:
+      'Toggle "Governed Dropbox-to-CRM Pipeline" below to compare ad-hoc chat copy-pasting against automated GDPR vaulting and CRM staging.',
+    completedHint:
+      'Verified: Partners retain 100% of investment conviction while repetitive extraction and CRM field updates drop to 1 click.',
+  },
+  {
+    badge: 'Scene 2 of 4 | GDPR Vault & Runway',
+    title: 'Toggle the local GDPR Privacy Filter on the French Board Pack',
+    instruction:
+      'Click "Preview Local GDPR Redaction" below to watch French SIRET, IBANs, and emails get masked before any AI model call.',
+    completedHint:
+      'Verified: 0 European tax IDs or LP identifiers leave the browser unmasked while runway math stays in pure code.',
+  },
+  {
+    badge: 'Scene 3 of 4 | SFDR Mandate Block',
+    title: 'Inspect automatic SFDR Article 8 exclusion enforcement',
+    instruction:
+      'Select scenario "4. SFDR Article 8 Exclusion Block" to verify that restricted weapons deals halt before touching CRM.',
+    completedHint:
+      'Verified: compliance holds block CRM writes deterministically with zero silent list pollution.',
+  },
+  {
+    badge: 'Scene 4 of 4 | Human-Approved Sync',
+    title: 'Stage a dry-run CRM update, then open the Live Sandbox',
+    instruction:
+      'Click "Stage Dry-Run CRM Sync" on a verified deal, then click Open GDPR & CRM Sandbox to test custom EN/FR/IT text.',
+    completedHint:
+      'Tour complete! Click Open GDPR & CRM Sandbox below to edit multilingual packs live.',
+  },
+];
+
 export default function DealflowCrmDemo() {
   const demo = getDemoBySlug('dealflow-crm-sync')!;
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
+  const [governedMode, setGovernedMode] = useState(true);
+  const [maskGuidedPreview, setMaskGuidedPreview] = useState(true);
+  const [guidedSynced, setGuidedSynced] = useState<Record<string, boolean>>({});
   const [scenarioId, setScenarioId] = useState(DEAL_SCENARIOS[0].id);
   const [customNote, setCustomNote] = useState(
     'VoltDome Q3 Bilancio (Climate Tech, Series A). Cassa: EUR 4.2M. Burn mensile: EUR 280k. ARR: EUR 2.6M. SFDR PAI reported. IBAN IT60X0542811101000000123456 | cfo@voltdome.example.it'
@@ -243,8 +287,15 @@ export default function DealflowCrmDemo() {
         'Cash runway (cash / monthly burn) and >10% ARR conflict rules compute deterministically outside the LLM.',
         'SFDR Article 8 exclusion detection blocks out-of-mandate weapons, coal, or sanctions deals prior to CRM writes.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setScenarioId(DEAL_SCENARIOS[0].id);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -261,13 +312,71 @@ export default function DealflowCrmDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-6">
+          <TourCoachmark
+            visible={guideVisible}
+            step={DEALFLOW_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={DEALFLOW_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open GDPR & CRM Sandbox"
+            onPrev={() => setGuideStep((s) => Math.max(0, s - 1))}
+            onNext={() => {
+              if (guideStep < DEALFLOW_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                if (next === 1) setScenarioId('fr_board_pack');
+                if (next === 2) setScenarioId('sfdr_blocked');
+                if (next === 3) setScenarioId('it_climate_seed');
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
+          {/* Ad-Hoc Chatbot vs. Governed Pipeline Interactive Comparison */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-4">
+            <div>
+              <p className="text-xs font-semibold text-[var(--demo-fg)]">
+                {governedMode
+                  ? 'Governed Folder-to-CRM Pipeline (~420+ team hours/year reclaimed [A])'
+                  : 'Baseline: Ad-Hoc Browser Chatbot Seats (Unmasked PII + Manual CRM Copy-Paste)'}
+              </p>
+              <p className="mt-0.5 text-xs text-[var(--demo-muted)]">
+                {governedMode
+                  ? 'Local EU GDPR vault -> Gemini synthesis -> deterministic runway/ARR checks -> 1-click dry-run CRM sync.'
+                  : 'Raw SIRET/P.IVA/LP names pasted into chat tabs; unverified runway math; staff re-type fields into CRM.'}
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Switch
+                id="dealflow-governed-switch"
+                checked={governedMode}
+                onCheckedChange={(v) => {
+                  setGovernedMode(v);
+                  setInteractedSteps((p) => ({ ...p, 0: true }));
+                }}
+                aria-label="Toggle governed pipeline vs ad-hoc chatbot"
+              />
+              <label htmlFor="dealflow-governed-switch" className="cursor-pointer text-xs font-semibold text-[var(--demo-fg)]">
+                Governed Pipeline
+              </label>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {DEAL_SCENARIOS.map((sc) => (
               <button
                 key={sc.id}
                 type="button"
-                onClick={() => setScenarioId(sc.id)}
-                className={`cursor-pointer rounded-xl border p-4 text-left transition-colors ${
+                onClick={() => {
+                  setScenarioId(sc.id);
+                  if (sc.id === 'sfdr_blocked') {
+                    setInteractedSteps((p) => ({ ...p, 2: true }));
+                  }
+                }}
+                className={`cursor-pointer rounded-xl border p-4 text-left ${
                   sc.id === active.id
                     ? 'border-[var(--demo-accent)] bg-[var(--demo-accent-soft)]'
                     : 'border-[var(--demo-border)] bg-[var(--demo-surface)] hover:bg-[var(--demo-surface-alt)]'
@@ -321,8 +430,33 @@ export default function DealflowCrmDemo() {
               ))}
             </ul>
 
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMaskGuidedPreview((v) => !v);
+                  setInteractedSteps((p) => ({ ...p, 1: true }));
+                }}
+                className="cursor-pointer rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-accent)]"
+              >
+                {maskGuidedPreview ? 'Showing Redacted Vault Payload (Click for Raw)' : 'Preview Local GDPR Redaction'}
+              </button>
+              {!active.sfdrExclusion && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGuidedSynced((m) => ({ ...m, [active.id]: true }));
+                    setInteractedSteps((p) => ({ ...p, 3: true }));
+                  }}
+                  className="cursor-pointer rounded-lg bg-[var(--demo-accent)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-accent-fg)]"
+                >
+                  {guidedSynced[active.id] ? 'Dry-Run CRM Patch Staged' : 'Stage Dry-Run CRM Sync'}
+                </button>
+              )}
+            </div>
+
             <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[var(--demo-border)] bg-[var(--demo-code-bg)] p-3 text-xs text-[var(--demo-fg)]">
-              {active.rawText}
+              {maskGuidedPreview ? redactPiiClient(active.rawText).redactedText : active.rawText}
             </pre>
           </div>
         </TabsContent>

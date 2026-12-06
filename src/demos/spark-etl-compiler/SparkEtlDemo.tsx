@@ -8,6 +8,7 @@ import {
   Play,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import {
@@ -36,8 +37,39 @@ interface WorkerMappingOut {
   }>;
 }
 
+const ETL_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Try It | Step 1',
+    title: 'Switch mapping workbooks to recompile the 7-stage Spark DAG',
+    instruction:
+      'Click "Activity Rollup" or "Mid-Sprint Schema Delta" below to watch the compiler rebuild SQL joins and DAG stages instantaneously.',
+    completedHint:
+      'Verified: mid-sprint delta columns compile cleanly without mutating upstream ingestion stages.',
+  },
+  {
+    badge: 'Try It | Step 2',
+    title: 'Verify all 10 pre-flight checks & export the Spark DAG JSON',
+    instruction:
+      'Click "Download Compiled DAG JSON" below to export the cluster-ready Spark config after all 10 pre-flight checks pass.',
+    completedHint:
+      'Verified: 10 / 10 pre-flight checks armed; deterministic JSON manifest exported.',
+  },
+  {
+    badge: 'Try It | Step 3',
+    title: 'Compile unstructured analyst notes in the Free-Text Sandbox',
+    instruction:
+      'Click Open Free-Text Sandbox below to extract structured mappings from plain English and compile a full Spark DAG.',
+    completedHint:
+      'Tour complete! Open the Free-Text Sandbox to test custom pipeline briefs.',
+  },
+];
+
 export default function SparkEtlDemo() {
   const demo = getDemoBySlug('spark-etl-compiler')!;
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
   const [presetKey, setPresetKey] = useState<'financial' | 'sample_activity' | 'enhancer_delta'>('financial');
   const [compiled, setCompiled] = useState(() =>
     generateETLConfig(parseDelimitedText(PRESET_DATASETS.financial.tsv))
@@ -144,8 +176,14 @@ export default function SparkEtlDemo() {
         'Incremental Schema Enhancer patches new tables without touching verified upstream extraction flows.',
         '10 automated pre-flight checks validate flow sequence dependencies and schema references before cluster runs.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -162,21 +200,58 @@ export default function SparkEtlDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-5">
-          <div className="flex flex-wrap items-center gap-2">
-            {(['financial', 'sample_activity', 'enhancer_delta'] as const).map((k) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => handleCompilePreset(k)}
-                className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                  presetKey === k
-                    ? 'border-[var(--demo-accent)] bg-[var(--demo-accent)] text-[var(--demo-accent-fg)]'
-                    : 'border-[var(--demo-border)] bg-[var(--demo-surface)] text-[var(--demo-fg)]'
-                }`}
-              >
-                {PRESET_DATASETS[k].name}
-              </button>
-            ))}
+          <TourCoachmark
+            visible={guideVisible}
+            step={ETL_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={ETL_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open Free-Text Sandbox"
+            onPrev={() => setGuideStep((s) => Math.max(0, s - 1))}
+            onNext={() => {
+              if (guideStep < ETL_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                if (next === 1) handleCompilePreset('enhancer_delta');
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {(['financial', 'sample_activity', 'enhancer_delta'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => {
+                    handleCompilePreset(k);
+                    setInteractedSteps((p) => ({ ...p, 0: true }));
+                  }}
+                  className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold ${
+                    presetKey === k
+                      ? 'border-[var(--demo-accent)] bg-[var(--demo-accent)] text-[var(--demo-accent-fg)]'
+                      : 'border-[var(--demo-border)] bg-[var(--demo-surface)] text-[var(--demo-fg)]'
+                  }`}
+                >
+                  {PRESET_DATASETS[k].name}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                downloadJson(compiled.json_config, compiled.summary.target_table.toLowerCase());
+                setInteractedSteps((p) => ({ ...p, 1: true }));
+              }}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface)] px-3 py-2 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-accent)]"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Download Compiled DAG JSON</span>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

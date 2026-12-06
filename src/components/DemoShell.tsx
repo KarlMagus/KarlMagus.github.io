@@ -2,9 +2,11 @@ import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import {
   ArrowLeft,
-  BookOpen,
+  ArrowRight,
   ChevronDown,
   Code2,
+  Compass,
+  Lock,
   Moon,
   ShieldCheck,
   Sparkles,
@@ -58,6 +60,8 @@ export interface DemoShellProps {
   underTheHoodTitle?: string;
   underTheHoodContent?: React.ReactNode;
   architectureHighlights?: string[];
+  onStartGuidedTour?: () => void;
+  onSkipGuidedTour?: () => void;
   children: React.ReactNode;
 }
 
@@ -66,11 +70,13 @@ export function DemoShell({
   underTheHoodTitle = 'Under the Hood · Architecture & Payloads',
   underTheHoodContent,
   architectureHighlights,
+  onStartGuidedTour,
+  onSkipGuidedTour,
   children,
 }: DemoShellProps) {
   const [theme, setTheme] = React.useState<'light' | 'dark'>(demo.defaultTheme);
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const [overviewOpen, setOverviewOpen] = React.useState(false);
+  const [welcomeOpen, setWelcomeOpen] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const menuRef = React.useRef<HTMLDivElement>(null);
 
@@ -82,6 +88,19 @@ export function DemoShell({
       }
     } catch {
       /* ignore */
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('modal') === '0' || window.location.hash.length > 1) {
+        return;
+      }
+      const welcomedKey = `portfolio_demo_welcomed_${demo.slug}`;
+      if (window.sessionStorage.getItem(welcomedKey) !== '1') {
+        setWelcomeOpen(true);
+      }
+    } catch {
+      setWelcomeOpen(true);
     }
   }, [demo.slug]);
 
@@ -95,6 +114,33 @@ export function DemoShell({
     document.addEventListener('click', onDocClick);
     return () => document.removeEventListener('click', onDocClick);
   }, [menuOpen]);
+
+  const markWelcomed = () => {
+    try {
+      window.sessionStorage.setItem(`portfolio_demo_welcomed_${demo.slug}`, '1');
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const handleStartTour = () => {
+    markWelcomed();
+    setWelcomeOpen(false);
+    onStartGuidedTour?.();
+    trackPortfolioEvent('demo_interaction', {
+      event_category: 'demo_engagement',
+      event_label: 'start_guided_tour',
+      demo_id: demo.demoId,
+      demo_action: 'tour_start',
+      project_id: demo.projectId,
+    });
+  };
+
+  const handleSkipTour = () => {
+    markWelcomed();
+    setWelcomeOpen(false);
+    onSkipGuidedTour?.();
+  };
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -112,6 +158,8 @@ export function DemoShell({
       project_id: demo.projectId,
     });
   };
+
+  const pillarIcons = [Compass, Lock, ShieldCheck] as const;
 
   return (
     <div
@@ -183,7 +231,7 @@ export function DemoShell({
                         key={item.slug}
                         href={`/demos/${item.slug}/`}
                         role="menuitem"
-                        className={`flex items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
+                        className={`flex items-center justify-between rounded-md px-2.5 py-2 text-xs font-medium ${
                           isCurrent
                             ? 'bg-[var(--demo-accent-soft)] text-[var(--demo-accent-text)]'
                             : 'text-[var(--demo-fg)] hover:bg-[var(--demo-surface-alt)]'
@@ -204,11 +252,11 @@ export function DemoShell({
 
             <button
               type="button"
-              onClick={() => setOverviewOpen(true)}
+              onClick={() => setWelcomeOpen(true)}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-2.5 py-1.5 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-accent)]"
             >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Overview</span>
+              <Compass className="h-3.5 w-3.5 text-[var(--demo-accent-text)]" aria-hidden="true" />
+              <span>Start Guide</span>
             </button>
 
             <button
@@ -273,60 +321,90 @@ export function DemoShell({
         {children}
       </main>
 
-      {/* Overview Modal */}
-      <DialogPrimitive.Root open={overviewOpen} onOpenChange={setOverviewOpen}>
+      {/* Welcome Briefing & Guided Walkthrough Modal */}
+      <DialogPrimitive.Root
+        open={welcomeOpen}
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) {
+            markWelcomed();
+          }
+          setWelcomeOpen(nextOpen);
+        }}
+      >
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs" />
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
           <DialogPrimitive.Content
             data-demo-accent={demo.accent}
             data-demo-theme={theme}
-            className="fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[calc(100vw-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-6 text-[var(--demo-fg)] shadow-2xl"
+            className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100vw-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-6 text-[var(--demo-fg)] shadow-2xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-[var(--font-mono)] text-[11px] uppercase tracking-wider text-[var(--demo-accent-text)]">
-                  System Overview
-                </p>
-                <DialogPrimitive.Title className="mt-1 font-[var(--font-display)] text-xl font-medium">
+              <div className="space-y-1.5 pr-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--demo-accent)] bg-[var(--demo-accent-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-[11px] font-semibold text-[var(--demo-accent-text)]">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  <span>{demo.welcomeBadge}</span>
+                </span>
+                <DialogPrimitive.Title className="font-[var(--font-display)] text-2xl font-medium tracking-tight text-[var(--demo-fg)] sm:text-3xl">
                   {demo.title}
                 </DialogPrimitive.Title>
               </div>
               <DialogPrimitive.Close
-                aria-label="Close overview dialog"
+                aria-label="Close welcome guide"
                 className="cursor-pointer rounded-md p-1.5 text-[var(--demo-muted)] hover:bg-[var(--demo-surface-alt)] hover:text-[var(--demo-fg)]"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </DialogPrimitive.Close>
             </div>
 
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--demo-muted)]">
-              <div className="rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] p-4">
-                <p className="font-semibold text-[var(--demo-fg)]">Real-World Workflow Split</p>
-                <p className="mt-1">
-                  Messy Unstructured Input -&gt; Client PII Masking -&gt; AI Perception / Extraction -&gt; Deterministic Code Gate -&gt; Human Sign-Off / Target Action.
-                </p>
-              </div>
-              <p>
-                <strong className="text-[var(--demo-fg)]">Operational Context:</strong> {demo.coldReaderSituation}
-              </p>
-              <p>
-                <strong className="text-[var(--demo-fg)]">Bottleneck Addressed:</strong> {demo.coldReaderBottleneck}
-              </p>
-              {architectureHighlights && architectureHighlights.length > 0 && (
-                <div>
-                  <p className="font-semibold text-[var(--demo-fg)]">Implemented Safeguards</p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5">
-                    {architectureHighlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <p className="text-xs">
-                {demo.hasLiveWorker
-                  ? 'Guided scenario tabs load instant verified baselines (0 API quota); the Sandbox tab runs local PII redaction before calling the guarded Gemini endpoint with automatic deterministic fallback if offline or rate-limited.'
-                  : 'All calculations, overlays, and structured payloads execute 100% deterministically in your browser using synthetic test inputs.'}
-              </p>
+            <DialogPrimitive.Description className="mt-3 text-sm leading-relaxed text-[var(--demo-muted)]">
+              {demo.welcomeSummary}
+            </DialogPrimitive.Description>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {demo.welcomePillars.map((pillar, idx) => {
+                const Icon = pillarIcons[idx] || ShieldCheck;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="space-y-1.5 rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] p-3.5"
+                  >
+                    <Icon className="h-4 w-4 text-[var(--demo-accent-text)]" aria-hidden="true" />
+                    <p className="text-xs font-semibold text-[var(--demo-fg)]">{pillar.title}</p>
+                    <p className="text-xs leading-relaxed text-[var(--demo-muted)]">{pillar.detail}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {architectureHighlights && architectureHighlights.length > 0 && (
+              <details className="mt-4 rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-4 py-2.5 text-xs text-[var(--demo-muted)]">
+                <summary className="cursor-pointer font-semibold text-[var(--demo-fg)]">
+                  Implemented Engineering Safeguards ({architectureHighlights.length})
+                </summary>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {architectureHighlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="button"
+                onClick={handleStartTour}
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--demo-accent)] px-5 py-3 text-sm font-semibold text-[var(--demo-accent-fg)] hover:opacity-90"
+              >
+                <span>{demo.tourCtaLabel}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleSkipTour}
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-4 py-3 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-accent)]"
+              >
+                Skip &amp; Explore Freely
+              </button>
             </div>
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>

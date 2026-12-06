@@ -36,7 +36,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <Navbar baseHref="/" backHref="/#projects" backLabel="Back to Selected Work" />
+      <Navbar backHref="/#projects" backLabel="Back to Selected Work" />
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
         <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs text-[var(--text-muted)]">

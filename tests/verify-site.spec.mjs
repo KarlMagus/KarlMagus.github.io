@@ -247,7 +247,17 @@ async function runBrowserChecks(baseUrl) {
       const resp = await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
       assert.equal(resp?.status(), 200, `HTTP status failed for ${route}`);
       if (route.startsWith('/demos/')) {
-        await page.locator('[role="tablist"]').waitFor({ timeout: 5000 });
+        await page.getByRole('dialog').waitFor({ timeout: 5000 });
+        await page.waitForTimeout(100);
+        const axeModal = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+        const severeModal = axeModal.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+        assert.equal(
+          severeModal.length,
+          0,
+          `WCAG AA violations on WelcomeModal for ${route}: ${JSON.stringify(severeModal.map((v) => v.id))}`
+        );
+        await page.getByRole('button', { name: /Start .* Guided Tour/i }).click();
+        await page.locator('[data-testid="tour-coachmark"]').waitFor({ timeout: 5000 });
       }
       await page.waitForTimeout(150);
 
@@ -357,7 +367,11 @@ async function runBrowserChecks(baseUrl) {
     for (const mRoute of ['/', ...DEMO_SLUGS.map((d) => `/demos/${d}/`)]) {
       await mobilePage.goto(`${baseUrl}${mRoute}`, { waitUntil: 'domcontentloaded' });
       if (mRoute.startsWith('/demos/')) {
-        await mobilePage.locator('[role="tablist"]').waitFor({ timeout: 5000 });
+        await mobilePage.getByRole('dialog').waitFor({ timeout: 5000 });
+        const modalOverflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+        assert(!modalOverflow, `Horizontal overflow on mobile WelcomeModal 390x844 for ${mRoute}`);
+        await mobilePage.getByRole('button', { name: /Start .* Guided Tour/i }).click();
+        await mobilePage.locator('[data-testid="tour-coachmark"]').waitFor({ timeout: 5000 });
       }
       await mobilePage.waitForTimeout(150);
       const mobileOverflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -419,13 +433,33 @@ async function runBrowserChecks(baseUrl) {
       await page.screenshot({ path: path.join(artifactDir, 'verify_desktop_demo.png'), fullPage: false });
     }
 
+    await page.goto(`${baseUrl}/demos/clinical-intake-clearance/`, { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-testid="tour-coachmark"]').waitFor({ timeout: 5000 });
+    await page.getByRole('button', { name: /Start Guide/i }).click();
+    await page.getByRole('dialog').waitFor({ timeout: 5000 });
+    await page.getByRole('button', { name: /Start 60-Second Guided Tour/i }).click();
+    await page.getByRole('switch', { name: /Toggle redesigned clinic workflow/i }).click();
+    await page.getByText(/Completed · Try It \| Step 1/i).waitFor({ timeout: 5000 });
+    await page.getByRole('button', { name: /Next Step/i }).click();
+    await page.getByText(/Guide 2 of 4/i).waitFor({ timeout: 5000 });
+
     await page.goto(`${baseUrl}/project-detail.html?id=mapping-to-sql-gemma`, { waitUntil: 'networkidle' });
     assert(page.url().includes('/projects/mapping-to-sql-gemma/'), `Legacy redirect failed: ${page.url()}`);
 
     await page.goto(`${baseUrl}/projects/multilingual-customer-support-copilot/`, { waitUntil: 'domcontentloaded' });
+    const navHrefs = await page
+      .locator('nav[aria-label="Primary navigation"] a')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href') || ''));
+    assert.equal(navHrefs.length, 5, 'Expected 5 primary navigation links on project detail page');
+    for (const h of navHrefs) {
+      assert(h.startsWith('/'), `Broken relative hash link "${h}" found in project page Navbar`);
+    }
     if (fs.existsSync(artifactDir)) {
       await page.screenshot({ path: path.join(artifactDir, 'verify_desktop_project.png'), fullPage: false });
     }
+    await page.locator('nav[aria-label="Primary navigation"] a', { hasText: 'About' }).click();
+    await page.waitForURL((url) => url.pathname === '/' && url.hash === '#about', { timeout: 5000 });
+    assert(await page.locator('#about').isVisible(), 'Clicking About from project page did not land on homepage #about section');
 
     await context.close();
   } finally {

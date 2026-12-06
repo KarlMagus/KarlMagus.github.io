@@ -9,6 +9,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import {
@@ -146,8 +147,39 @@ interface WorkerSqlResult {
   warnings: string[];
 }
 
+const SQL_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Case 1 of 3 | COALESCE Fallback',
+    title: 'Compare untrained Gemma-2B vs. adapted 8-bit LoRA Mistral-7B',
+    instruction:
+      'Inspect how the base model invents table alias t5 and drops CASE closing syntax, then click "Copy SQL" on the adapted query.',
+    completedHint:
+      'Verified: deterministic alias binding + LoRA fine-tuning emit valid ANSI SQL COALESCE logic.',
+  },
+  {
+    badge: 'Case 2 of 3 | 3-Table Left Join',
+    title: 'Step to Case 2 to verify sequential ON join predicates',
+    instruction:
+      'Select "2. Three-Table Sequential Left Join" in the dropdown (or click Next Step) to verify multi-hop foreign-key preservation.',
+    completedHint:
+      'Verified: both sequential LEFT JOIN ON predicates stay intact instead of producing Cartesian joins.',
+  },
+  {
+    badge: 'Case 3 of 3 | Implicit FK Catalog',
+    title: 'Inspect shorthand expansion, then test the Rule Normalizer Sandbox',
+    instruction:
+      'Review Case 3 implicit FK resolution, then click Open SQL Sandbox to type your own analyst mapping rule.',
+    completedHint:
+      'Tour complete! Click Open SQL Sandbox below to normalize custom mapping rules live.',
+  },
+];
+
 export default function SqlGenerationDemo() {
   const demo = getDemoBySlug('sql-generation')!;
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
   const [scenarioId, setScenarioId] = useState(SQL_SCENARIOS[0].id);
   const [compared, setCompared] = useState(true);
   const [copiedMsg, setCopiedMsg] = useState('');
@@ -231,8 +263,15 @@ export default function SqlGenerationDemo() {
         'Deterministic pre-inference normalizer expands analyst COALESCE and CASE shorthand before decoding.',
         'Implicit foreign-key catalog guarantees valid ON join predicates across multi-table migration sheets.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setScenarioId(SQL_SCENARIOS[0].id);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -249,6 +288,32 @@ export default function SqlGenerationDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-5">
+          <TourCoachmark
+            visible={guideVisible}
+            step={SQL_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={SQL_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open SQL Sandbox"
+            onPrev={() => {
+              const prev = Math.max(0, guideStep - 1);
+              setGuideStep(prev);
+              setScenarioId(SQL_SCENARIOS[prev].id);
+            }}
+            onNext={() => {
+              if (guideStep < SQL_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                setScenarioId(SQL_SCENARIOS[next].id);
+                setInteractedSteps((p) => ({ ...p, [next]: true }));
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-4">
             <div className="flex flex-wrap items-center gap-2">
               <label htmlFor="sql-scenario-select" className="text-xs font-semibold text-[var(--demo-fg)]">
@@ -259,7 +324,13 @@ export default function SqlGenerationDemo() {
                 aria-label="Migration scenario"
                 value={scenarioId}
                 onChange={(e) => {
-                  setScenarioId(e.target.value);
+                  const val = e.target.value;
+                  setScenarioId(val);
+                  const idx = SQL_SCENARIOS.findIndex((s) => s.id === val);
+                  if (idx >= 0) {
+                    setGuideStep(idx);
+                    setInteractedSteps((p) => ({ ...p, [idx]: true }));
+                  }
                   setCompared(true);
                 }}
                 className="rounded-md border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] px-3 py-1.5 text-xs text-[var(--demo-fg)]"
@@ -313,6 +384,7 @@ export default function SqlGenerationDemo() {
                     onClick={() => {
                       navigator.clipboard?.writeText(activeScenario.finetunedSql);
                       setCopiedMsg('Copied!');
+                      setInteractedSteps((p) => ({ ...p, [guideStep]: true }));
                       setTimeout(() => setCopiedMsg(''), 1500);
                     }}
                     className="inline-flex cursor-pointer items-center gap-1 rounded border border-[var(--demo-border)] px-2 py-1 text-[11px] text-[var(--demo-fg)]"

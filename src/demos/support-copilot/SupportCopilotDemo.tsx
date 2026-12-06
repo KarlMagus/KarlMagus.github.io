@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import {
@@ -282,8 +283,50 @@ interface WorkerSupportOutput {
   citations: Array<{ chunk_id: string; quote: string }>;
 }
 
+const SUPPORT_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Try It | Step 1',
+    title: 'Inspect why Discovery came before building AI',
+    instruction:
+      'Click any row in the 6-Candidate ROI Opportunity Map below (such as row #6 Shopify <-> 3PL Stock-Change Triage) to inspect why co-design beat solo automation.',
+    completedHint:
+      'Verified: high-risk supply-chain exceptions stay scoped for co-design while multilingual inbox triage delivers immediate safe ROI.',
+  },
+  {
+    badge: 'Try It | Step 2',
+    title: 'Verify citations & stage a dry-run customer reply',
+    instruction:
+      'Click "Highlight Policy Citations" or "Stage Dry-Run Reply" on the Dutch return ticket to see how English-speaking leads audit non-English drafts safely.',
+    completedHint:
+      'Verified: verbatim policy lines highlight cleanly and Approve only stages a reversible dry-run payload.',
+  },
+  {
+    badge: 'Try It | Step 3',
+    title: 'Trigger the sub-millisecond zero-token safety gate',
+    instruction:
+      'Click scenario "2. NL Bleach + Acid Safety Escalation" or "4. DE Prompt Injection Attempt" to watch deterministic code block unsafe drafts.',
+    completedHint:
+      'Caught in <1 ms with $0 AI spend: zero customer text is drafted and the ticket routes straight to a specialist.',
+  },
+  {
+    badge: 'Try It | Step 4',
+    title: 'Check numeric parity & jump into the Live Sandbox',
+    instruction:
+      'Click scenario "3. DE Shipping & Return Window" to confirm EUR and order-ID parity, then click Open Live Sandbox to test your own NL/DE/EN message.',
+    completedHint:
+      'Tour complete! Click Open Live Sandbox below to test custom messages with local PII redaction.',
+  },
+];
+
 export default function SupportCopilotDemo() {
   const demo = getDemoBySlug('support-copilot')!;
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
+  const [selectedOpportunityRank, setSelectedOpportunityRank] = useState<number>(1);
+  const [highlightCitations, setHighlightCitations] = useState(false);
+  const [stagedDryRun, setStagedDryRun] = useState(false);
   const [selectedPresetId, setSelectedPresetId] = useState(SUPPORT_PRESETS[0].id);
   const [customSubject, setCustomSubject] = useState(
     'Shipping cost & return for order #DE-8120 (customer lisa.m@example.de)'
@@ -423,8 +466,14 @@ export default function SupportCopilotDemo() {
         'Verbatim substring verification ensures every cited KB policy quote exists identically in approved Markdown chunks.',
         'Order-ID and numeric parity check verifies draft replies match operator back-translations without silent EUR drift.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -441,6 +490,29 @@ export default function SupportCopilotDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-6">
+          <TourCoachmark
+            visible={guideVisible}
+            step={SUPPORT_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={SUPPORT_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open Live Sandbox"
+            onPrev={() => setGuideStep((s) => Math.max(0, s - 1))}
+            onNext={() => {
+              if (guideStep < SUPPORT_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                if (next === 1) setSelectedPresetId('nl_return');
+                if (next === 2) setSelectedPresetId('nl_bleach_safety');
+                if (next === 3) setSelectedPresetId('de_shipping');
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
           {/* 4 Scenario Selector */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {SUPPORT_PRESETS.map((preset) => {
@@ -449,8 +521,17 @@ export default function SupportCopilotDemo() {
                 <button
                   key={preset.id}
                   type="button"
-                  onClick={() => setSelectedPresetId(preset.id)}
-                  className={`cursor-pointer rounded-xl border p-4 text-left transition-colors ${
+                  onClick={() => {
+                    setSelectedPresetId(preset.id);
+                    setStagedDryRun(false);
+                    if (preset.id === 'nl_bleach_safety' || preset.id === 'de_injection') {
+                      setInteractedSteps((prev) => ({ ...prev, 2: true }));
+                    }
+                    if (preset.id === 'de_shipping') {
+                      setInteractedSteps((prev) => ({ ...prev, 3: true }));
+                    }
+                  }}
+                  className={`cursor-pointer rounded-xl border p-4 text-left ${
                     active
                       ? 'border-[var(--demo-accent)] bg-[var(--demo-accent-soft)]'
                       : 'border-[var(--demo-border)] bg-[var(--demo-surface)] hover:bg-[var(--demo-surface-alt)]'
@@ -524,9 +605,42 @@ export default function SupportCopilotDemo() {
                   <strong className="text-[var(--demo-fg)]">English operator gloss:</strong> {activePreset.operatorGloss}
                 </p>
                 {activePreset.citations.length > 0 && (
-                  <p className="mt-2 font-[var(--font-mono)] text-[11px] text-[var(--demo-success)]">
-                    Cited KB chunks: {activePreset.citations.map((c) => c.chunk_id).join(', ')}
-                  </p>
+                  <div className="mt-3 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setHighlightCitations((v) => !v);
+                          setInteractedSteps((prev) => ({ ...prev, 1: true }));
+                        }}
+                        className="cursor-pointer rounded-md border border-[var(--demo-border)] bg-[var(--demo-surface)] px-2.5 py-1 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-accent)]"
+                      >
+                        {highlightCitations ? 'Hide Verbatim Policy Quotes' : 'Highlight Policy Citations'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setStagedDryRun(true);
+                          setInteractedSteps((prev) => ({ ...prev, 1: true }));
+                        }}
+                        className="cursor-pointer rounded-md bg-[var(--demo-accent)] px-2.5 py-1 text-xs font-semibold text-[var(--demo-accent-fg)]"
+                      >
+                        {stagedDryRun ? 'Dry-Run Staged (No Live Customer Email)' : 'Stage Dry-Run Reply'}
+                      </button>
+                    </div>
+                    <p className="font-[var(--font-mono)] text-[11px] text-[var(--demo-success)]">
+                      Cited KB chunks: {activePreset.citations.map((c) => c.chunk_id).join(', ')}
+                    </p>
+                    {highlightCitations && (
+                      <div className="space-y-1.5 rounded-lg border border-[var(--demo-success)] bg-[var(--demo-success-soft)] p-2.5 text-xs text-[var(--demo-fg)]">
+                        {activePreset.citations.map((c) => (
+                          <p key={c.chunk_id}>
+                            <strong className="font-[var(--font-mono)]">[{c.chunk_id}]:</strong> &ldquo;{c.quote}&rdquo;
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
@@ -538,7 +652,7 @@ export default function SupportCopilotDemo() {
               Discovery First: 6-Candidate Workflow ROI Opportunity Map
             </h2>
             <p className="mt-1 text-sm text-[var(--demo-muted)]">
-              Every candidate was scored on Business Impact, Implementation Ease, and Risk before selecting which workflow merited AI vs. deterministic automation or human control.
+              Click any candidate row below to inspect why it merited AI drafting, deterministic scripts, or human co-design.
             </p>
             <div tabIndex={0} role="region" aria-label="Scrollable opportunity breakdown table" className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
@@ -552,20 +666,32 @@ export default function SupportCopilotDemo() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--demo-border)]">
-                  {OPPORTUNITY_CANDIDATES.map((row) => (
-                    <tr key={row.rank}>
-                      <td className="py-2.5 pr-3 font-[var(--font-mono)] font-semibold text-[var(--demo-accent-text)]">
-                        {row.rank}
-                      </td>
-                      <td className="py-2.5 pr-3 font-medium text-[var(--demo-fg)]">{row.workflow}</td>
-                      <td className="py-2.5 pr-3 text-[var(--demo-muted)]">{row.department}</td>
-                      <td className="py-2.5 pr-3 font-[var(--font-mono)] text-[var(--demo-fg)]">{row.score}</td>
-                      <td className="py-2.5 pr-3">
-                        <span className="font-semibold text-[var(--demo-fg)]">{row.recommendation}</span>
-                        <span className="block text-xs text-[var(--demo-muted)]">{row.why}</span>
-                      </td>
-                    </tr>
-                  ))}
+                  {OPPORTUNITY_CANDIDATES.map((row) => {
+                    const rowActive = row.rank === selectedOpportunityRank;
+                    return (
+                      <tr
+                        key={row.rank}
+                        onClick={() => {
+                          setSelectedOpportunityRank(row.rank);
+                          setInteractedSteps((prev) => ({ ...prev, 0: true }));
+                        }}
+                        className={`cursor-pointer ${
+                          rowActive ? 'bg-[var(--demo-accent-soft)]' : 'hover:bg-[var(--demo-surface-alt)]'
+                        }`}
+                      >
+                        <td className="py-2.5 pl-2 pr-3 font-[var(--font-mono)] font-semibold text-[var(--demo-accent-text)]">
+                          {row.rank}
+                        </td>
+                        <td className="py-2.5 pr-3 font-medium text-[var(--demo-fg)]">{row.workflow}</td>
+                        <td className="py-2.5 pr-3 text-[var(--demo-muted)]">{row.department}</td>
+                        <td className="py-2.5 pr-3 font-[var(--font-mono)] text-[var(--demo-fg)]">{row.score}</td>
+                        <td className="py-2.5 pr-3">
+                          <span className="font-semibold text-[var(--demo-fg)]">{row.recommendation}</span>
+                          <span className="block text-xs text-[var(--demo-muted)]">{row.why}</span>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

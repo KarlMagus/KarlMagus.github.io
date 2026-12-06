@@ -10,6 +10,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import {
@@ -220,8 +221,50 @@ interface WorkerPropertyOutput {
   verbatim_quotes: Array<{ claim: string; exact_quote: string }>;
 }
 
+const PROPERTY_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Scene 1 of 4 | Dispute Freeze',
+    title: 'Sign the frozen-fee notice, then test post-sign tamper detection',
+    instruction:
+      'Click "Sign & Lock Notice (SHA-256)" below to lock the 0.00 DKK fee reply while the heating claim is open, then click "Simulate Post-Sign Edit".',
+    completedHint:
+      'Verified: Lejeloven sec. 182 fee freeze holds at 0.00 DKK, and any edit after signing invalidates dispatch.',
+  },
+  {
+    badge: 'Scene 2 of 4 | Rent Board Case',
+    title: 'Inspect statutory hold during an active Huslejenaevnet notice',
+    instruction:
+      'Click "Sign & Lock Notice (SHA-256)" on the Rent Board scene to see how statutory timelines lock behind human review.',
+    completedHint:
+      'Verified: Rent Board responses never auto-send without explicit Property Manager signature.',
+  },
+  {
+    badge: 'Scene 3 of 4 | Burst Pipe & SAF-T',
+    title: 'Test the 15-minute emergency undo window & 25% VAT integer ledger',
+    instruction:
+      'Click "Pause 15-Min Dispatch" below and inspect the balanced integer-ore SAF-T double-entry voucher (zero AI arithmetic).',
+    completedHint:
+      'Verified: urgent leaks dispatch fast with a reversible pause button while accounting stays 100% deterministic.',
+  },
+  {
+    badge: 'Scene 4 of 4 | Injection Quarantine',
+    title: 'Verify untrusted tenant override commands cannot waive rent',
+    instruction:
+      'Confirm that the sign-off button is disabled on the quarantined injection scene (0 ledger writes), then open the Live Tenancy Sandbox.',
+    completedHint:
+      'Tour complete! Click Open Tenancy Sandbox below to test custom Danish dates and messages.',
+  },
+];
+
 export default function PropertyStatutoryDemo() {
   const demo = getDemoBySlug('property-statutory-gate')!;
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
+  const [signedSceneMap, setSignedSceneMap] = useState<Record<string, string>>({});
+  const [tamperedSceneMap, setTamperedSceneMap] = useState<Record<string, boolean>>({});
+  const [undoPaused, setUndoPaused] = useState(false);
   const [scenarioId, setScenarioId] = useState(PROPERTY_SCENARIOS[0].id);
   const [sandboxText, setSandboxText] = useState(
     'Hej ejendomsadministration, beklager forsinkelsen for juni fra konto DK5000400440116243 (CPR 140592-1234). Der er ingen fejl i lejligheden.'
@@ -356,8 +399,15 @@ export default function PropertyStatutoryDemo() {
         'Dispute freeze immediately zeroes the 335.00 DKK reminder fee whenever maintenance or Rent Board claims exist.',
         '25% VAT SAF-T double-entry vouchers compute exact integer ore and lock human approval behind SHA-256 hashes.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setScenarioId(PROPERTY_SCENARIOS[0].id);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -374,13 +424,43 @@ export default function PropertyStatutoryDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-6">
+          <TourCoachmark
+            visible={guideVisible}
+            step={PROPERTY_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={PROPERTY_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open Tenancy Sandbox"
+            onPrev={() => {
+              const prev = Math.max(0, guideStep - 1);
+              setGuideStep(prev);
+              setScenarioId(PROPERTY_SCENARIOS[prev].id);
+            }}
+            onNext={() => {
+              if (guideStep < PROPERTY_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                setScenarioId(PROPERTY_SCENARIOS[next].id);
+                if (next === 3) setInteractedSteps((p) => ({ ...p, 3: true }));
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {PROPERTY_SCENARIOS.map((sc) => (
+            {PROPERTY_SCENARIOS.map((sc, idx) => (
               <button
                 key={sc.id}
                 type="button"
-                onClick={() => setScenarioId(sc.id)}
-                className={`cursor-pointer rounded-xl border p-4 text-left transition-colors ${
+                onClick={() => {
+                  setScenarioId(sc.id);
+                  setGuideStep(idx);
+                  if (idx === 3) setInteractedSteps((p) => ({ ...p, 3: true }));
+                }}
+                className={`cursor-pointer rounded-xl border p-4 text-left ${
                   sc.id === active.id
                     ? 'border-[var(--demo-accent)] bg-[var(--demo-accent-soft)]'
                     : 'border-[var(--demo-border)] bg-[var(--demo-surface)] hover:bg-[var(--demo-surface-alt)]'
@@ -429,6 +509,75 @@ export default function PropertyStatutoryDemo() {
             </div>
 
             <p className="mt-4 text-sm text-[var(--demo-muted)]">{active.explanation}</p>
+
+            {/* Interactive Property Manager Action Bar */}
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] p-3">
+              {active.injectionDetected ? (
+                <span className="font-[var(--font-mono)] text-xs font-semibold text-[var(--demo-danger)]">
+                  Quarantined: Human Sign-Off Disabled (0 Ledger Writes)
+                </span>
+              ) : active.loopType === 'maintenance_oioubl' ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUndoPaused((v) => !v);
+                      setInteractedSteps((p) => ({ ...p, 2: true }));
+                    }}
+                    className="cursor-pointer rounded-lg bg-[var(--demo-accent)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-accent-fg)]"
+                  >
+                    {undoPaused ? 'Resume 15-Min Dispatch' : 'Pause 15-Min Dispatch'}
+                  </button>
+                  <span className="text-xs text-[var(--demo-fg)]">
+                    {undoPaused
+                      ? 'Paused by Property Manager before contractor dispatch.'
+                      : 'Active: reversible 15-minute emergency contractor queue.'}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const bytes = new TextEncoder().encode(`${active.id}:${active.tenancyId}:${active.feeOre}`);
+                      const digest = await crypto.subtle.digest('SHA-256', bytes);
+                      const hex = Array.from(new Uint8Array(digest))
+                        .map((b) => b.toString(16).padStart(2, '0'))
+                        .join('')
+                        .slice(0, 24);
+                      setSignedSceneMap((m) => ({ ...m, [active.id]: hex }));
+                      setTamperedSceneMap((m) => ({ ...m, [active.id]: false }));
+                      setInteractedSteps((p) => ({ ...p, [guideStep]: true }));
+                    }}
+                    className="cursor-pointer rounded-lg bg-[var(--demo-accent)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-accent-fg)]"
+                  >
+                    Sign &amp; Lock Notice (SHA-256)
+                  </button>
+                  {signedSceneMap[active.id] && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTamperedSceneMap((m) => ({ ...m, [active.id]: true }));
+                        setInteractedSteps((p) => ({ ...p, [guideStep]: true }));
+                      }}
+                      className="cursor-pointer rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--demo-fg)] hover:border-[var(--demo-danger)]"
+                    >
+                      Simulate Post-Sign Edit
+                    </button>
+                  )}
+                  {signedSceneMap[active.id] && !tamperedSceneMap[active.id] && (
+                    <span className="font-[var(--font-mono)] text-[11px] text-[var(--demo-success)]">
+                      Locked SHA-256: {signedSceneMap[active.id]}...
+                    </span>
+                  )}
+                  {tamperedSceneMap[active.id] && (
+                    <span className="font-[var(--font-mono)] text-[11px] text-[var(--demo-danger)]">
+                      HALTED: Draft modified after signature; re-approval required.
+                    </span>
+                  )}
+                </>
+              )}
+            </div>
 
             <pre tabIndex={0} className="mt-4 overflow-x-auto rounded-lg border border-[var(--demo-border)] bg-[var(--demo-code-bg)] p-3 text-xs text-[var(--demo-fg)]">
               {active.rawText}

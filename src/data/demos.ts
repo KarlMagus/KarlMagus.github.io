@@ -18,6 +18,11 @@ export type DemoAccent =
   | 'violet'
   | 'cobalt';
 
+export interface WelcomePillar {
+  title: string;
+  detail: string;
+}
+
 export interface DemoCatalogItem {
   slug: DemoSlug;
   demoId: string;
@@ -33,6 +38,10 @@ export interface DemoCatalogItem {
   legacyPaths: string[];
   coldReaderSituation: string;
   coldReaderBottleneck: string;
+  welcomeBadge: string;
+  welcomeSummary: string;
+  welcomePillars: [WelcomePillar, WelcomePillar, WelcomePillar];
+  tourCtaLabel: string;
 }
 
 export const DEMO_CATALOG: DemoCatalogItem[] = [
@@ -53,6 +62,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'A European D2C home-care team handles Dutch, German, and English tickets spanning tracking, returns, and surface-safety questions.',
     coldReaderBottleneck:
       'Generic chatbots hallucinate refund approvals or unsafe chemical mixes, while rigid templates break across languages and mixed requests.',
+    welcomeBadge: 'Zero-Login Interactive Proof-of-Work · 60s Tour',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Instead of sending a static slide deck, this 60-second interactive walkthrough shows how to rank automation candidates across e-commerce teams, pair n8n routing with sub-millisecond Python safety gates, ground NL/DE/EN replies in verified policies, and audit a frozen 30-ticket run honestly.',
+    welcomePillars: [
+      {
+        title: '1. Review Any Language',
+        detail:
+          'Review Dutch or German replies in English with parity-checked order IDs, EUR amounts, and verbatim policy quotes.',
+      },
+      {
+        title: '2. Instant Safety Stops',
+        detail:
+          'Chemical-mixing questions and prompt-injection tricks stop in under 1 ms with $0 AI spend and escalate to a specialist.',
+      },
+      {
+        title: '3. Honest Frozen Eval',
+        detail:
+          'Evaluated on 30 unseen synthetic tickets (9/9 safety escalated, $0.00025/ticket) with every real miss documented alongside its fix.',
+      },
+    ],
+    tourCtaLabel: 'Start 60-Second Guided Tour',
   },
   {
     slug: 'property-statutory-gate',
@@ -71,6 +101,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'A Copenhagen residential property desk processes tenant emails, PSD2 bank feeds, Rent Board notices, and contractor e-invoices in Danish and English.',
     coldReaderBottleneck:
       'Allowing an AI to compute statutory deadlines, issue 335.00 DKK reminder fees during defect disputes, or book general-ledger entries creates legal exposure.',
+    welcomeBadge: 'Zero-Login Interactive Walkthrough · 4 Scenes',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Step into the Property Manager seat across four daily events: unpaid rent with a heating claim, a 14-day Rent Board notice, a 22:41 burst pipe, and a hostile rent-waiver email. See how AI triages and drafts while hard Danish law and accounting code guard every binding call.',
+    welcomePillars: [
+      {
+        title: '1. Danish Rent Law Guard',
+        detail:
+          'Blocks invalid 335.00 DKK late fees whenever a tenant raises an active repair dispute or statutory deadline.',
+      },
+      {
+        title: '2. Human Sign-Off Lock',
+        detail:
+          'Urgent leaks move inside a 15-minute undo window; binding legal replies require SHA-256 human signature.',
+      },
+      {
+        title: '3. Exact Krone Ledgers',
+        detail:
+          'Every contractor e-invoice splits 25% Danish VAT in integer ore with zero floating-point or AI arithmetic.',
+      },
+    ],
+    tourCtaLabel: 'Start 4-Scene Guided Tour',
   },
   {
     slug: 'dealflow-crm-sync',
@@ -89,6 +140,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'European venture and PE teams review EN, FR, and IT founder board packs, pitch memos, and SFDR questionnaires containing sensitive tax and LP identifiers.',
     coldReaderBottleneck:
       'Direct LLM uploads leak European PII, generative math invents false cash runway, and blind CRM webhooks overwrite partner ownership records.',
+    welcomeBadge: 'Zero-Login Reference Accelerator · 4 Scenes',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Standalone chatbot tabs leave investment teams copy-pasting confidential files between cloud folders and Affinity-style CRM. In four interactive scenes, see how a governed pipeline turns EN/FR/IT decks, board packs, and DDQs into clean CRM updates and cited LP answers with zero PII leakage.',
+    welcomePillars: [
+      {
+        title: '1. AI Where It Adds Edge',
+        detail:
+          'Turns FR/IT/EN pitch decks, board packs, and DDQs into Partner diligence briefs, KPI alerts, and cited LP answers.',
+      },
+      {
+        title: '2. GDPR Vault & Plain Math',
+        detail:
+          'Strips SIRET, P.IVA, IBANs, and LP names locally while pure code computes exact cash runway and ARR checks.',
+      },
+      {
+        title: '3. Safe CRM Governance',
+        detail:
+          'Pauses CRM writes automatically on restated ARR conflicts, SFDR exclusions, or 503 model outages.',
+      },
+    ],
+    tourCtaLabel: 'Start 4-Scene Guided Tour',
   },
   {
     slug: 'clinical-intake-clearance',
@@ -107,6 +179,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'Regional vascular clinics across the Netherlands, Denmark, UK, Sweden, and Norway screen daily referrals against distinct insurer and clinical safety criteria.',
     coldReaderBottleneck:
       'Static forms fail on free-text notes across five languages, while prompt-only AI risks leaking national IDs or clearing anticoagulated patients silently.',
+    welcomeBadge: 'Zero-Login Interactive Demo · 60s Walkthrough',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Between an ultrasound scan and surgery booking across European clinics, Denmark, the Netherlands, the UK, Sweden, and Norway each enforce distinct insurer rules. In 60 seconds, inspect how local PII masking, multilingual extraction, and auditable country billing rules clear bookings safely.',
+    welcomePillars: [
+      {
+        title: '1. Delete Steps First',
+        detail:
+          'Cuts 4 manual coordinator-to-finance lookup and re-typing handoffs before touching an AI model.',
+      },
+      {
+        title: '2. GDPR & Plain Math',
+        detail:
+          'Strips CPR, BSN, and NHS IDs locally inside the clinic vault. Plain code handles all tariffs and thresholds.',
+      },
+      {
+        title: '3. Safe Staff Control',
+        detail:
+          'Blood thinners, missing pre-auth codes, guest roles, or AI outages pause safely for clinic staff.',
+      },
+    ],
+    tourCtaLabel: 'Start 60-Second Guided Tour',
   },
   {
     slug: 'sql-generation',
@@ -125,6 +218,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'Banking migration analysts write source-to-target mapping rules in Excel, forcing engineers to hand-code multi-table joins under strict zero-cloud data governance.',
     coldReaderBottleneck:
       'Small untrained local models drop ON join conditions and corrupt CASE expressions, while external APIs are barred from seeing production financial schemas.',
+    welcomeBadge: 'Zero-Login On-Premise AI Demo · 3 Cases',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Banking migration analysts author source-to-target rules in spreadsheets where cloud LLMs are barred from seeing production schemas. Step through three real migration patterns to compare untrained small-model failures against deterministic normalization + 8-bit LoRA Mistral-7B.',
+    welcomePillars: [
+      {
+        title: '1. Base vs. Adapted SQL',
+        detail:
+          'Inspect side-by-side diffs across COALESCE fallbacks, 3-table sequential joins, and implicit foreign keys.',
+      },
+      {
+        title: '2. Rule Normalizer',
+        detail:
+          'Expands analyst shorthand into canonical expressions deterministically before local 7B decoding.',
+      },
+      {
+        title: '3. 8.5 GB On-Prem Budget',
+        detail:
+          'Runs on a single local GPU with $0 external API cost and 100% financial schema confidentiality.',
+      },
+    ],
+    tourCtaLabel: 'Start 3-Case Guided Tour',
   },
   {
     slug: 'spark-etl-compiler',
@@ -143,6 +257,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'Enterprise data teams spend weeks authoring multi-stage Spark orchestration JSONs and risk breaking verified jobs whenever analysts add new source tables mid-sprint.',
     coldReaderBottleneck:
       'Manual JSON editing introduces alias mismatches and broken DAG dependencies that only surface after expensive cluster failures.',
+    welcomeBadge: 'Zero-Login Pipeline Compiler · 3 Steps',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Enterprise data teams lose weeks hand-maintaining multi-stage Apache Spark orchestration JSONs. Walk through how structured mapping rows or natural-language briefs compile into a 7-stage Spark DAG protected by 10 deterministic pre-flight validation checks.',
+    welcomePillars: [
+      {
+        title: '1. 7-Stage Spark DAG',
+        detail:
+          'Generates ingestion, trim/cast standardization, join assembly, target SQL, reconciliation, and audit stages.',
+      },
+      {
+        title: '2. 10 Pre-Flight Checks',
+        detail:
+          'Catches missing join keys, orphan table aliases, and cyclic dependencies before Spark cluster submission.',
+      },
+      {
+        title: '3. Downloadable JSON',
+        detail:
+          'Exports deterministic pipeline configs or compiles plain-English analyst briefs via schema-locked extraction.',
+      },
+    ],
+    tourCtaLabel: 'Start 3-Step Guided Tour',
   },
   {
     slug: 'classroom-analytics',
@@ -161,6 +296,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'Training coordinators hold hundreds of hours of recorded lectures with no scalable, objective audit trail for attendance or learner engagement.',
     coldReaderBottleneck:
       'Manual proctor video scrubbing takes hours per cohort and yields subjective, inconsistent notes.',
+    welcomeBadge: 'Zero-Login Computer Vision Demo · 3 Steps',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Training coordinators hold hundreds of hours of recorded sessions with no scalable way to audit attendance or engagement. Scrub a synthetic 30 FPS lecture stream to see how multi-model computer vision produces transparent, frame-indexed behavioural telemetry.',
+    welcomePillars: [
+      {
+        title: '1. 30 FPS Multi-Model CV',
+        detail:
+          'Synchronizes person tracking, gaze vectors, posture, note-taking, and phone distraction overlays.',
+      },
+      {
+        title: '2. Transparent Formula',
+        detail:
+          'Computes cohort attentiveness with adjustable mathematical weights rather than opaque black-box scores.',
+      },
+      {
+        title: '3. Frame JSON Export',
+        detail:
+          'Emits structured second-by-second telemetry payloads ready for downstream reporting pipelines.',
+      },
+    ],
+    tourCtaLabel: 'Start 3-Step Guided Tour',
   },
   {
     slug: 'm365-power-platform',
@@ -184,6 +340,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       'Operations teams inside Microsoft 365 suffer 9-second Canvas App loads, truncated 500-row searches, email approval bottlenecks, and repetitive Teams policy interruptions.',
     coldReaderBottleneck:
       'Non-delegable Power Fx queries hit client caps silently, and ungrounded chatbots risk inventing HR or expense rules.',
+    welcomeBadge: 'Zero-Login M365 Architecture Suite · 3 Steps',
+    welcomeSummary:
+      'Built by Ishraq Ahmad. Operations teams inside Microsoft 365 routinely hit slow Canvas App loads, 500-row delegation caps, silent flow failures, and repetitive HR/IT questions. Walk through four production-grade Power Platform patterns unified into one interactive workbench.',
+    welcomePillars: [
+      {
+        title: '1. 9.0s -> 2.9s App Rescue',
+        detail:
+          'Replaces N+1 LookUp loops and non-delegable filters with Concurrent() preload and server-side indexing.',
+      },
+      {
+        title: '2. 5-List & Try/Catch Flows',
+        detail:
+          'Separates SharePoint lists cleanly and routes Power Automate connector failures into structured error logs.',
+      },
+      {
+        title: '3. Dataverse & Policy Bot',
+        detail:
+          'Models 1:N RBAC onboarding tasks and answers Teams policy questions strictly from cited handbook clauses.',
+      },
+    ],
+    tourCtaLabel: 'Start 3-Step Guided Tour',
   },
 ];
 

@@ -9,6 +9,7 @@ import {
   Play,
 } from 'lucide-react';
 import { DemoShell, ProvenanceBadge } from '@/components/DemoShell';
+import { TourCoachmark, type CoachmarkStep } from '@/components/TourCoachmark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getDemoBySlug } from '@/data/demos';
 import { trackPortfolioEvent } from '@/lib/analytics';
@@ -29,9 +30,40 @@ const SESSION_STUDENTS: StudentBox[] = [
   { id: 'STU_04', x: 746, y: 172, w: 150, h: 175, baseEmotion: 'Focused' },
 ];
 
+const CV_COACHMARK_STEPS: CoachmarkStep[] = [
+  {
+    badge: 'Try It | Step 1',
+    title: 'Jump to 00:16 Phone Distraction to watch real-time CV detection',
+    instruction:
+      'Click "00:16 Phone Distraction" (or press Play) below to see YOLOv8 object tracking flag STU_03 and drop cohort attentiveness.',
+    completedHint:
+      'Verified: phone distraction bounding box fires on STU_03 and updates the live cohort score immediately.',
+  },
+  {
+    badge: 'Try It | Step 2',
+    title: 'Compare 00:28 Sleeping Alert vs. 00:38 Hand Raised',
+    instruction:
+      'Click "00:28 Sleeping Alert" then "00:38 Hand Raised" to see multi-frame head-pose triggers vs. active participation.',
+    completedHint:
+      'Verified: sustained head-pose roll/pitch triggers sleep alerts without false positives on brief glances.',
+  },
+  {
+    badge: 'Try It | Step 3',
+    title: 'Tune the mathematical formula weights in the Sandbox',
+    instruction:
+      'Click Open Scoring Weight Sandbox below to adjust emotion, gaze, and distraction penalty sliders live.',
+    completedHint:
+      'Tour complete! Open the Scoring Weight Sandbox to test custom coordinator thresholds.',
+  },
+];
+
 export default function ClassroomAnalyticsDemo() {
   const demo = getDemoBySlug('classroom-analytics')!;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [activeTab, setActiveTab] = useState('guided');
+  const [guideVisible, setGuideVisible] = useState(true);
+  const [guideStep, setGuideStep] = useState(0);
+  const [interactedSteps, setInteractedSteps] = useState<Record<number, boolean>>({});
   const [timeSec, setTimeSec] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [weightEmotion, setWeightEmotion] = useState(0.6);
@@ -178,6 +210,8 @@ export default function ClassroomAnalyticsDemo() {
 
   const jumpTo = (sec: number) => {
     setTimeSec(sec);
+    if (sec === 16) setInteractedSteps((p) => ({ ...p, 0: true }));
+    if (sec === 28 || sec === 38) setInteractedSteps((p) => ({ ...p, 1: true }));
     trackPortfolioEvent('demo_interaction', {
       event_category: 'demo_engagement',
       event_label: `cv_jump_${sec}s`,
@@ -238,8 +272,14 @@ export default function ClassroomAnalyticsDemo() {
         'Multi-frame sleep trigger requires eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg.',
         'H.264 annotated streams persist on private AWS S3 and play over expiring 1-hour pre-signed URLs.',
       ]}
+      onStartGuidedTour={() => {
+        setActiveTab('guided');
+        setGuideStep(0);
+        setGuideVisible(true);
+      }}
+      onSkipGuidedTour={() => setGuideVisible(false)}
     >
-      <Tabs defaultValue="guided">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList>
           <TabsTrigger value="guided">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
@@ -256,6 +296,27 @@ export default function ClassroomAnalyticsDemo() {
         </TabsList>
 
         <TabsContent value="guided" className="space-y-5">
+          <TourCoachmark
+            visible={guideVisible}
+            step={CV_COACHMARK_STEPS[guideStep]}
+            stepIndex={guideStep}
+            totalSteps={CV_COACHMARK_STEPS.length}
+            interacted={Boolean(interactedSteps[guideStep])}
+            finalCtaLabel="Open Scoring Weight Sandbox"
+            onPrev={() => setGuideStep((s) => Math.max(0, s - 1))}
+            onNext={() => {
+              if (guideStep < CV_COACHMARK_STEPS.length - 1) {
+                const next = guideStep + 1;
+                setGuideStep(next);
+                if (next === 1) jumpTo(28);
+              } else {
+                setActiveTab('sandbox');
+              }
+            }}
+            onClose={() => setGuideVisible(false)}
+            onReopen={() => setGuideVisible(true)}
+          />
+
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-7">
               <div className="overflow-hidden rounded-xl border border-[var(--demo-border)] bg-[#141210]">
