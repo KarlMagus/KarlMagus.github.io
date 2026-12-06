@@ -79,7 +79,7 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
       {
         title: '3. Honest Frozen Eval',
         detail:
-          'Evaluated on 30 unseen synthetic tickets (9/9 safety escalated, $0.00025/ticket) with every real miss documented alongside its fix.',
+          'Locked v2.1-frozen 30-ticket suite (9/9 safety escalated, $0.00025 LLM token cost/ticket) with observed injection misses logged for v2.2.',
       },
     ],
     tourCtaLabel: 'Start 60-Second Guided Tour',
@@ -150,9 +150,9 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
           'Turns FR/IT/EN pitch decks, board packs, and DDQs into Partner diligence briefs, KPI alerts, and cited LP answers.',
       },
       {
-        title: '2. GDPR Vault & Plain Math',
+        title: '2. Local Regex PII Masking',
         detail:
-          'Strips SIRET, P.IVA, IBANs, and LP names locally while pure code computes exact cash runway and ARR checks.',
+          'Strips SIRET, P.IVA, IBANs, and labeled LP names locally via regex while pure code computes exact cash runway and ARR checks.',
       },
       {
         title: '3. Safe CRM Governance',
@@ -189,9 +189,9 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
           'Cuts 4 manual coordinator-to-finance lookup and re-typing handoffs before touching an AI model.',
       },
       {
-        title: '2. GDPR & Plain Math',
+        title: '2. Regex ID Masking & Rules',
         detail:
-          'Strips CPR, BSN, and NHS IDs locally inside the clinic vault. Plain code handles all tariffs and thresholds.',
+          'Masks CPR, BSN, and NHS IDs locally via regex. Plain country code enforces CEAP, reflux, and split-billing rules (admin PoC).',
       },
       {
         title: '3. Safe Staff Control',
@@ -293,27 +293,27 @@ export const DEMO_CATALOG: DemoCatalogItem[] = [
     hasLiveWorker: false,
     legacyPaths: ['/demo-classroom-cv.html'],
     coldReaderSituation:
-      'Training coordinators hold hundreds of hours of recorded lectures with no scalable, objective audit trail for attendance or learner engagement.',
+      'Training coordinators hold hundreds of hours of recorded lectures with no scalable way to review attendance or classroom distraction patterns without manual scrubbing.',
     coldReaderBottleneck:
-      'Manual proctor video scrubbing takes hours per cohort and yields subjective, inconsistent notes.',
+      'Manual proctor video scrubbing takes hours per cohort; meanwhile, automated engagement metrics are review heuristics rather than objective psychological measurements.',
     welcomeBadge: 'Zero-Login Computer Vision Demo · 3 Steps',
     welcomeSummary:
-      'Built by Ishraq Ahmad. Training coordinators hold hundreds of hours of recorded sessions with no scalable way to audit attendance or engagement. Scrub a synthetic 30 FPS lecture stream to see how multi-model computer vision produces transparent, frame-indexed behavioural telemetry.',
+      'Built by Ishraq Ahmad. Training coordinators hold hundreds of hours of recorded sessions with no scalable way to review attendance or distraction patterns. Scrub a synthetic 30 FPS lecture stream to see how computer vision separates attendance matching, physical posture/drowsiness alerts, and configurable engagement heuristics (biometric emotion inference in EU classrooms is restricted under EU AI Act Art. 5(1)(f)).',
     welcomePillars: [
       {
-        title: '1. 30 FPS Multi-Model CV',
+        title: '1. Multi-Signal CV Overlay',
         detail:
-          'Synchronizes person tracking, gaze vectors, posture, note-taking, and phone distraction overlays.',
+          'Separates face-matched attendance, physical posture/drowsiness alerts, and phone distraction overlays.',
       },
       {
-        title: '2. Transparent Formula',
+        title: '2. Transparent Heuristic',
         detail:
-          'Computes cohort attentiveness with adjustable mathematical weights rather than opaque black-box scores.',
+          'Computes a configurable engagement heuristic with explicit adjustable weights for human review.',
       },
       {
         title: '3. Frame JSON Export',
         detail:
-          'Emits structured second-by-second telemetry payloads ready for downstream reporting pipelines.',
+          'Emits structured second-by-second telemetry payloads with privacy and jurisdictional review notes.',
       },
     ],
     tourCtaLabel: 'Start 3-Step Guided Tour',

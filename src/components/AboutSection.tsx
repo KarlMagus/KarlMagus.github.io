@@ -29,7 +29,9 @@ export function AboutSection() {
             <dl className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
               <div className="flex justify-between gap-2">
                 <dt className="text-[var(--text-muted)]">Current Role</dt>
-                <dd className="text-right font-medium text-[var(--text-primary)]">Codersarts (Aug 2024 - Present)</dd>
+                <dd className="text-right font-medium text-[var(--text-primary)]">
+                  AI &amp; ML Engineer, Codersarts (Aug 2024 - Present)
+                </dd>
               </div>
               <div className="flex justify-between gap-2">
                 <dt className="text-[var(--text-muted)]">Education</dt>
@@ -55,7 +57,8 @@ export function AboutSection() {
             <p>
               Based in New Delhi and working with founders, department leads, and operations teams globally (including
               clients across the US, UK, UAE, Europe, and Canada), I bridge business analysis and hands-on technical
-              delivery across employment, consulting, and implementation partnerships.
+              delivery across employment, consulting, and implementation partnerships. I am available for remote
+              international collaboration and relocation.
             </p>
             <p>
               Across the 16 projects documented below, I worked directly on client-oriented engagements across varied

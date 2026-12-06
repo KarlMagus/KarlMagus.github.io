@@ -668,13 +668,13 @@ export default function ClinicalIntakeDemo() {
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-5">
               <p className="font-[var(--font-mono)] text-xs uppercase text-[var(--demo-muted)]">
-                5-Country Evaluation Suite
+                5-Country Synthetic Rule Suite
               </p>
               <p className="mt-1 font-[var(--font-display)] text-3xl font-medium text-[var(--demo-accent-text)]">
                 25 / 25 Passed
               </p>
               <p className="mt-1 text-xs text-[var(--demo-muted)]">
-                5 cases per country (NL, DK, UK, SE, NO) · 0 unmasked ID leaks
+                24 offline rule-engine/parser + 1 simulated 503 hold · 0 observed ID leaks (admin PoC; not clinical validation)
               </p>
             </div>
             <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-5">

@@ -55,6 +55,7 @@
   const consentSubscribers = new Set();
   let isBootstrapped = false;
   let initialPageViewTracked = false;
+  let consentedPageViewSent = false;
 
   function readConsentStatus() {
     try {
@@ -106,6 +107,7 @@
   }
 
   function setConsentStatus(nextStatus) {
+    pendingQueue.length = 0;
     consentStatus = nextStatus;
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, nextStatus);
@@ -118,6 +120,13 @@
     applyConsentToGtag(nextStatus);
     if (nextStatus === 'accepted') {
       injectGtagScriptIfPermitted();
+      if (!consentedPageViewSent) {
+        consentedPageViewSent = true;
+        trackEvent('page_view', {
+          page_path: window.location.pathname || '/',
+          page_title: document.title || '',
+        });
+      }
       flushQueue();
     }
     consentSubscribers.forEach((cb) => {
@@ -537,6 +546,9 @@
 
   if (!initialPageViewTracked) {
     initialPageViewTracked = true;
+    if (consentStatus === 'accepted') {
+      consentedPageViewSent = true;
+    }
     trackEvent('page_view', {
       page_path: window.location.pathname || '/',
       page_title: document.title || '',

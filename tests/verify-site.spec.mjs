@@ -189,10 +189,30 @@ function runStaticScans() {
   for (const slug of PROJECT_SLUGS) {
     assert(llmsTxt.includes(slug), `llms.txt missing project ${slug}`);
   }
+  assert(
+    llmsTxt.includes('(Production Deployment)') &&
+      llmsTxt.includes('(Client Delivery)') &&
+      llmsTxt.includes('(Proof of Concept)'),
+    'llms.txt missing implementation maturity labels'
+  );
   for (const dSlug of DEMO_SLUGS) {
     assert(llmsTxt.includes(`/demos/${dSlug}/`), `llms.txt missing demo /demos/${dSlug}/`);
     assert(sitemapXml.includes(`/demos/${dSlug}/`), `sitemap.xml missing demo /demos/${dSlug}/`);
   }
+
+  // Verify Person.sameAs excludes product URLs and SSR demo HTML includes welcomeSummary
+  const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  const personSameAsMatch = homeHtml.match(/"sameAs":\[([^\]]+)\]/);
+  assert(personSameAsMatch, 'Person.sameAs missing in dist/index.html JSON-LD');
+  assert(
+    !personSameAsMatch[1].includes('compelion.com') && !personSameAsMatch[1].includes('quizentia.com'),
+    `Product URLs should not appear in Person.sameAs: ${personSameAsMatch[1]}`
+  );
+  const supportDemoHtml = fs.readFileSync(path.join(distDir, 'demos', 'support-copilot', 'index.html'), 'utf8');
+  assert(
+    supportDemoHtml.includes('1. Review Any Language') && supportDemoHtml.includes('3. Honest Frozen Eval'),
+    'SSR demo fallback missing welcomePillars static content'
+  );
 }
 
 async function runBrowserChecks(baseUrl) {
@@ -311,6 +331,19 @@ async function runBrowserChecks(baseUrl) {
     ]);
     await page.getByRole('button', { name: 'Accept Analytics' }).click();
     assert.equal(await page.evaluate(() => window.PortfolioConsent?.getStatus()), 'accepted');
+    const acceptedPageViews = await page.evaluate(() =>
+      (window.PortfolioAnalytics?.getSessionLog() || []).filter(
+        (e) => e.name === 'page_view' && e.params?.consent_status === 'accepted'
+      ).length
+    );
+    assert.equal(acceptedPageViews, 1, 'Accepting consent should record exactly 1 consented landing page_view');
+    await page.evaluate(() => window.PortfolioConsent?.accept());
+    const acceptedPageViewsAfterRepeat = await page.evaluate(() =>
+      (window.PortfolioAnalytics?.getSessionLog() || []).filter(
+        (e) => e.name === 'page_view' && e.params?.consent_status === 'accepted'
+      ).length
+    );
+    assert.equal(acceptedPageViewsAfterRepeat, 1, 'Repeating accept() must not duplicate landing page_view');
 
     await page.getByRole('button', { name: 'Privacy & Analytics' }).click();
     await page.getByRole('button', { name: 'Withdraw Consent' }).click();
@@ -336,6 +369,18 @@ async function runBrowserChecks(baseUrl) {
     await searchInput.fill('Dataverse');
     await page.waitForTimeout(100);
     assert.equal(await page.locator('[data-project-id]').count(), 1);
+    for (const businessQuery of [
+      'reduce administrative workload',
+      'automate employee requests',
+      'process financial documents',
+      'handle repetitive customer enquiries',
+      'improve existing software',
+    ]) {
+      await searchInput.fill(businessQuery);
+      await page.waitForTimeout(80);
+      const matches = await page.locator('[data-project-id]').count();
+      assert(matches >= 1, `Expected >= 1 match for business query "${businessQuery}", got ${matches}`);
+    }
     await searchInput.fill('');
     await page.waitForTimeout(100);
     assert.equal(await page.locator('[data-project-id]').count(), 16);
@@ -349,10 +394,29 @@ async function runBrowserChecks(baseUrl) {
       await page.screenshot({ path: path.join(artifactDir, 'verify_desktop_grid.png'), fullPage: false });
     }
 
+    // Strict Formspree confirmation: HTTP 200 without { ok: true } must NOT fire generate_lead
+    await context.unroute('https://formspree.io/**');
+    await context.route('https://formspree.io/**', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: false, errors: [{ message: 'Unconfirmed submission' }] }),
+      })
+    );
     await page.fill('#contactName', 'Secret Reviewer');
     await page.fill('#contactEmail', 'secret.reviewer@example.org');
     await page.selectOption('#contactEnquiryType', 'Consulting & implementation');
     await page.fill('#contactBrief', 'We would like to discuss workflow automation across our finance operations.');
+    await page.getByRole('button', { name: 'Send Message' }).click();
+    await page.waitForTimeout(150);
+    const rejectedLeadLog = await page.evaluate(() => JSON.stringify(window.PortfolioAnalytics?.getSessionLog() || []));
+    assert(!rejectedLeadLog.includes('generate_lead'), 'generate_lead must not fire when Formspree ok !== true');
+
+    // Confirmed Formspree { ok: true } fires generate_lead exactly once without PII
+    await context.unroute('https://formspree.io/**');
+    await context.route('https://formspree.io/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) })
+    );
     await page.getByRole('button', { name: 'Send Message' }).click();
     await page.waitForTimeout(200);
     const statusText = await page.locator('#formStatus').innerText();

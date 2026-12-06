@@ -559,13 +559,13 @@ export default function DealflowCrmDemo() {
             </div>
             <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-5">
               <p className="font-[var(--font-mono)] text-xs uppercase text-[var(--demo-muted)]">
-                Privacy & CRM Integrity
+                Regex Masking &amp; CRM Integrity
               </p>
               <p className="mt-1 font-[var(--font-display)] text-3xl font-medium text-[var(--demo-fg)]">
-                0 PII Leaks
+                0 / 18 Observed Leaks
               </p>
               <p className="mt-1 text-xs text-[var(--demo-muted)]">
-                0.0% unapproved CRM mutations · 100% SHA-256 duplicate pack prevention
+                8-pattern local regex masker (0 observed leaks in 18 synthetic cases; organizational GDPR controls still required)
               </p>
             </div>
             <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-5">

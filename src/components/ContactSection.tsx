@@ -68,7 +68,7 @@ export function ContactSection() {
       });
 
       const body = await response.json().catch(() => null);
-      const isConfirmed = response.ok && (!body || body.ok !== false);
+      const isConfirmed = response.ok && Boolean(body && body.ok === true);
       if (!isConfirmed) {
         const msg =
           Array.isArray(body?.errors) && body.errors.length > 0

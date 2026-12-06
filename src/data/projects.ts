@@ -1,6 +1,6 @@
 export type ImplementationMaturity =
   | 'Production Deployment'
-  | 'Client Implementation'
+  | 'Client Delivery'
   | 'Proof of Concept';
 
 export type DemoMechanism =
@@ -69,7 +69,17 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Replaces days of manual query writing during banking data migrations by letting analysts upload Excel mapping sheets to generate structured ANSI SQL locally with full on-premise privacy.',
     cardHighlight: 'On-premise single-GPU deployment (8.5 GB peak VRAM)',
     categories: ['AI & Agents', 'Data & Pipelines', 'Workflow & Automation'],
-    searchTerms: ['banking', 'data migration', 'excel to sql', 'mistral', 'lora', 'on-premise', 'privacy'],
+    searchTerms: [
+      'banking',
+      'data migration',
+      'excel to sql',
+      'mistral',
+      'lora',
+      'on-premise',
+      'privacy',
+      'process financial documents',
+      'reduce administrative workload',
+    ],
     domain: 'Banking Data Migrations, On-Premise AI & Schema Normalization',
     technologies: [
       'Mistral-7B-Instruct-v0.3',
@@ -80,7 +90,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'FastAPI',
       'ANSI SQL',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/sql-generation/',
     demoTitle: 'From Business Mapping to SQL',
     demoDesc:
@@ -96,10 +106,10 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Benchmarked base Gemma 2B on 50 samples, adapted Mistral-7B-Instruct-v0.3 across 900 JSONL pairs with 8-bit LoRA (r=8, alpha=16), added deterministic pre-inference rule normalization and foreign-key resolution, and built a FastAPI upload portal.',
       result:
-        'Reduced cross-entropy training loss from 1.049 to 0.184 (min 0.173 at step 500), replaced slow manual translation with a local browser workflow, and handed over weights and runbooks.',
+        'Reduced cross-entropy training loss from 1.049 to 0.184 (min 0.173 at step 500) inside an 8.5 GB local GPU budget, replaced manual spreadsheet-to-SQL drafting with an analyst-reviewed local browser workflow, and handed over weights and runbooks.',
     },
     technicalEvaluations: [
-      'Training cross-entropy loss dropped from 1.049 (step 10) to 0.184 (step 700), reaching 0.173 at step 500 across 900 JSONL pairs.',
+      'Training cross-entropy loss dropped from 1.049 (step 10) to 0.184 (step 700), reaching 0.173 at step 500 across 900 JSONL pairs (convergence metric; generated SQL remains analyst-reviewed prior to migration execution).',
       'Quantized 8-bit LoRA (r=8, alpha=16) executes cleanly inside an 8.5 GB peak VRAM envelope with zero external API calls.',
     ],
     deliveredCapabilities: [
@@ -138,14 +148,25 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
   },
   {
     id: 'enterprise-json-query-enhancer',
-    title: 'Automated Data Pipeline Builder',
+    title: 'Spark ETL Config & Validation Compiler',
     summary:
-      'Compiles analyst mapping spreadsheets into 7-stage Apache Spark DAG configs and safely patches newly requested tables into live ETL workflows.',
+      'Turns analyst mapping spreadsheets into validated 7-stage Apache Spark configuration manifests and safely patches new tables into live workflows without hand-editing JSON.',
     shortDesc:
-      'Compresses weeks of manual Spark ETL JSON configuration into seconds and protects existing production flows with an Incremental Schema Enhancer and 10 pre-flight validation checks.',
-    cardHighlight: '6 to 8 day sprint · 10 automated pre-flight checks',
+      'Automates Spark ETL JSON configuration and SQL generation from mapping workbooks while protecting existing flows with an Incremental Schema Enhancer and 10 pre-flight structural checks.',
+    cardHighlight: 'Config & SQL compiler · 10 pre-flight checks',
     categories: ['Data & Pipelines', 'Workflow & Automation', 'AI & Agents'],
-    searchTerms: ['etl', 'spark', 'dag', 'data pipeline', 'schema', 'excel', 'gemini', 'flask'],
+    searchTerms: [
+      'etl',
+      'spark',
+      'dag',
+      'data pipeline',
+      'schema',
+      'excel',
+      'gemini',
+      'flask',
+      'reduce administrative workload',
+      'process financial documents',
+    ],
     domain: 'Enterprise Data Engineering & Automated ETL Configuration',
     technologies: [
       'Google Gemini 2.0 / 2.5 Flash',
@@ -156,7 +177,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'AST & JSON Schema Validation',
       'ANSI SQL',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/spark-etl-compiler/',
     demoTitle: 'From Mapping Documents to Data Pipelines',
     demoDesc:
@@ -166,9 +187,9 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Runs a deterministic client-side pipeline compiler in your browser over sample mapping tables without connecting to an external Spark cluster.',
     starSummary: {
       situation:
-        'Enterprise migration teams spent 2 to 4 weeks hand-writing multi-stage Spark DAG JSON files and risked regression failures whenever analysts added new source tables mid-project.',
+        'Enterprise migration teams typically spent 2 to 4 weeks hand-writing multi-stage Spark DAG JSON configuration files and risked regression failures whenever analysts added new source tables mid-project.',
       task:
-        'Deliver a self-serve compiler generating valid 7-stage Spark DAG manifests from spreadsheets and safely delta-patching schema updates.',
+        'Deliver a self-serve configuration compiler generating validated 7-stage Spark DAG manifests and SQL from spreadsheets while safely delta-patching schema updates (without replacing the underlying Spark cluster runtime).',
       action:
         'Built a Python/Flask service combining Gemini Flash extraction with Pandas parsing, deterministic 7-stage DAG assembly, Incremental Schema patching, and 10 pre-flight structural checks within a 6 to 8 day sprint.',
       result:
@@ -206,12 +227,21 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'ai-classroom-monitor',
     title: 'Classroom Attendance & Engagement Monitor',
     summary:
-      'Automates recorded lecture review with student face matching, phone and sleeping distraction alerts, annotated video overlays, and a 0 to 100 attentiveness scorecard.',
+      'Automates recorded lecture review with student attendance face matching, posture and phone distraction alerts, annotated video overlays, and a weighted behavioural engagement heuristic.',
     shortDesc:
-      'Replaces hours of manual lecture video scrubbing by matching enrolled students, spotting distractions, rendering color-coded H.264 overlays, and streaming audited sessions via S3 pre-signed URLs.',
-    cardHighlight: '0 to 100 objective attentiveness & distraction telemetry',
+      'Replaces hours of manual lecture video scrubbing by matching enrolled students, spotting physical distractions, rendering color-coded H.264 overlays, and streaming audited sessions via S3 pre-signed URLs.',
+    cardHighlight: 'Automated lecture review & distraction telemetry',
     categories: ['AI & Agents', 'Data & Pipelines', 'Web Platforms & SaaS'],
-    searchTerms: ['computer vision', 'video analytics', 'classroom', 'attendance', 'aws rekognition', 'opencv', 'django'],
+    searchTerms: [
+      'computer vision',
+      'video analytics',
+      'classroom',
+      'attendance',
+      'aws rekognition',
+      'opencv',
+      'django',
+      'reduce administrative workload',
+    ],
     domain: 'Computer Vision, Cloud Media Processing & Behavioral Analytics',
     technologies: [
       'AWS Rekognition Video',
@@ -223,7 +253,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'SQLite',
       'Preact / Vite',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/classroom-analytics/',
     demoTitle: 'From Classroom Video to Behavioural Insights',
     demoDesc:
@@ -233,18 +263,19 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Uses synthetic classroom time-series telemetry and the implemented attentiveness scoring formula in your browser; zero real student footage or AWS calls occur.',
     starSummary: {
       situation:
-        'Training administrators had hundreds of hours of recorded classes and no scalable, objective way to audit student attendance or engagement without manual proctor review.',
+        'Training administrators had hundreds of hours of recorded classes and no scalable way to review attendance or classroom distraction patterns without manual video scrubbing.',
       task:
-        'Create a two-step web portal where staff enroll reference photos once, upload lecture recordings, and review annotated video alongside structured scores.',
+        'Create a two-step web portal where staff enroll reference photos once, upload lecture recordings, and review annotated video alongside configurable behavioural heuristics and human oversight.',
       action:
-        'Built a Django 5 and Preact/Vite platform integrating AWS Rekognition Video (75% confidence face match), OpenCV/MoviePy video overlay rendering, weighted attentiveness scoring, and DynamoDB/S3 signed streaming.',
+        'Built a Django 5 and Preact/Vite platform integrating AWS Rekognition Video (75% confidence face match), OpenCV/MoviePy video overlay rendering, separate physical posture/drowsiness and facial-expression heuristics, and DynamoDB/S3 signed streaming.',
       result:
-        'Replaced manual lecture scrubbing with automated face matching, timestamped phone/sleeping alerts, and HTTP Range playback across S3-hosted annotated videos.',
+        'Replaced manual lecture scrubbing with automated face matching, timestamped phone/drowsiness alerts, and HTTP Range playback across S3-hosted annotated videos for human coordinator review.',
     },
     deliveredCapabilities: [
       'Matches enrolled student faces against AWS Rekognition Face Collections at a 75% confidence threshold with IoU deduplication for unrecognized visitors.',
-      'Computes objective 0 to 100 attentiveness scores (60% facial emotion + 40% forward gaze minus phone distraction penalties).',
-      'Multi-frame sleeping alert logic (eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg).',
+      'Computes a configurable 0 to 100 behavioural engagement heuristic (60% facial expression + 40% forward gaze minus phone distraction penalties) as a review indicator subject to lighting, angle, and false-positive limits, not an objective psychological measure.',
+      'Multi-frame physical drowsiness alert logic (eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg), kept distinct from emotion inference.',
+      'Deployment governance note: biometric emotion inference in educational institutions and workplaces is prohibited in the EU under EU AI Act Article 5(1)(f) (applicable Feb 2025, outside narrow medical/safety exceptions); physical fatigue/posture signals remain distinct under Recital 18 and still require jurisdictional legal and privacy review.',
       'Renders H.264 overlay video stored on AWS S3 and streamed via 1-hour pre-signed URLs with DynamoDB frame telemetry.',
     ],
     relatedIds: ['ai-healthcare-scribe', 'ai-quiz-generation-saas'],
@@ -273,12 +304,23 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'ai-healthcare-scribe',
     title: 'AI-Powered Clinical Reception & Care Coordination',
     summary:
-      'Automates 24/7 patient phone scheduling over SIP telephony, WhatsApp confirmations via n8n, and instant lab-to-doctor alerts across three role-restricted portals.',
+      'Automates 24/7 patient phone booking, WhatsApp appointment reminders, and secure lab-to-doctor report handoffs across three role-restricted clinic portals.',
     shortDesc:
-      'Connects a 24/7 conversational AI phone receptionist to HL7 FHIR R4 scheduling APIs, automated n8n WhatsApp workflows, and separate Doctor, Diagnostic Lab, and Operations portals.',
-    cardHighlight: '24/7 SIP scheduling, n8n WhatsApp flows & HL7 FHIR R4',
+      'Working clinical operations application connecting 24/7 AI voice scheduling, automated WhatsApp follow-ups, emergency call transfers, and separate Doctor, Diagnostic Lab, and Operations portals.',
+    cardHighlight: '24/7 voice booking, WhatsApp reminders & role-scoped portals',
     categories: ['AI & Agents', 'Workflow & Automation', 'Web Platforms & SaaS'],
-    searchTerms: ['healthcare', 'clinic', 'voice ai', 'telephony', 'whatsapp', 'n8n', 'fhir', 'doctor portal'],
+    searchTerms: [
+      'healthcare',
+      'clinic',
+      'voice ai',
+      'telephony',
+      'whatsapp',
+      'n8n',
+      'fhir',
+      'doctor portal',
+      'handle repetitive customer enquiries',
+      'reduce administrative workload',
+    ],
     domain: 'Healthcare Operations, Voice Scheduling & Clinical Interoperability',
     technologies: [
       'FastAPI',
@@ -293,7 +335,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'AWS S3',
       'Docker',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     starSummary: {
       situation:
         'Specialty clinics lost bookings to unanswered reception phone lines while staff spent hours manually dispatching WhatsApp reminders and doctors chased diagnostic PDFs across email threads.',
@@ -302,7 +344,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Integrated ElevenLabs SIP voice scheduling with FastAPI slot locks and multi-factor caller checks, wired n8n WhatsApp/alert pipelines, and built three Next.js portals backed by HL7 FHIR R4 models and PostgreSQL Row-Level Security.',
       result:
-        'Unified inbound call handling, automated WhatsApp confirmations, emergency symptom handoffs, and restricted diagnostic lab uploads inside one auditable platform.',
+        'Delivered a working clinical operations application unifying inbound call handling, automated WhatsApp confirmations, emergency symptom handoffs, and restricted diagnostic lab uploads (architecture and working build; not deployed in a live hospital environment).',
     },
     deliveredCapabilities: [
       '24/7 AI voice scheduling over SIP telephony with temporary slot locking and phone + name + DOB caller verification.',
@@ -362,15 +404,15 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       task:
         'Design and launch a live multi-format assessment platform supporting source parsing, inline editing, interactive practice, exports, and account metering.',
       action:
-        'Built five FastAPI ingestion pipelines paired with Pydantic-validated GPT-4o and Vision generation, JWT HTTP-only refresh auth, MySQL 8.0 weekly tier quotas, and a React 19 editor.',
+        'Built five FastAPI ingestion pipelines paired with Pydantic-validated GPT-4o and Vision generation, JWT HTTP-only refresh auth, MySQL 8.0 account tier quotas (Free 20 lifetime, Starter 400/month, Pro 1,200/month), and a React 19 editor.',
       result:
-        'Shipped live to production at https://quizentia.com with five supported source types, four interactive exportable question formats, and automated tier usage tracking.',
+        'Shipped live to production as a client-facing web product at https://quizentia.com with five supported source types, four interactive exportable question formats, and automated tier usage tracking.',
     },
     deliveredCapabilities: [
       'Five ingestion pipelines: multi-page PDFs (PyMuPDF), up to 5 diagrams/photos (Vision + EasyOCR), YouTube video transcripts, web articles (Playwright/Trafilatura), and raw text.',
       'Generates four editable question formats (MCQ, True/False, Fill in the Blanks, Matching Pairs) validated against Pydantic schemas.',
       'Interactive Practice Mode with instant grading, inline question editing, and jsPDF/JSON/TXT export.',
-      'Production SaaS metering with JWT refresh cookie rotation, SlowAPI rate limits, free/paid weekly quotas in MySQL 8.0, and GeoLite2 telemetry.',
+      'Production SaaS metering with JWT refresh cookie rotation, SlowAPI rate limits, lifetime/monthly tier quotas in MySQL 8.0, and GeoLite2 telemetry.',
     ],
     relatedIds: ['enterprise-pms-innovation-analytics', 'docuchat-enterprise-agentic-rag'],
     relatedCapabilityIds: ['solution-architecture-delivery', 'ai-implementation-engineering'],
@@ -386,7 +428,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         contentHtml: `
           <ul>
             <li><strong>Structured Ingestion:</strong> Repairs PDF hyphenation breaks, extracts text from slides and handwritten diagrams via Vision + OCR, and normalizes video or article transcripts within token limits.</li>
-            <li><strong>Commercial Tier Readiness:</strong> Enforces weekly quota allowances in Dockerized MySQL 8.0 alongside HTTP-only refresh token rotation and SlowAPI rate guards.</li>
+            <li><strong>Commercial Tier Readiness:</strong> Enforces lifetime and monthly quota allowances (Free 20 lifetime, Starter 400/month, Pro 1,200/month) in Dockerized MySQL 8.0 alongside HTTP-only refresh token rotation and SlowAPI rate guards.</li>
           </ul>
         `,
       },
@@ -424,7 +466,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Built the Django REST + PostgreSQL backend and React 18 frontend modeling a 6-level organizational hierarchy, 3 RBAC tiers, Azure MSAL SSO, 5 Gemini workflows, SPC and FLAML analytics, WebSocket/Excalidraw rooms, and an English/Arabic CMS.',
       result:
-        'Launched live in production at https://compelion.com with Swagger/OpenAPI docs, Stripe billing, and unified visibility from executive strategy to departmental execution.',
+        'Launched live in production as a client-facing enterprise product at https://compelion.com with Swagger/OpenAPI docs, Stripe billing, and unified visibility from executive strategy to departmental execution.',
     },
     deliveredCapabilities: [
       '6-level nested organizational model (Organizations, Divisions, Departments, Strategic Themes, Teams, Roles) governed by 3 RBAC tiers.',
@@ -457,12 +499,21 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'autonomous-social-content-engine',
     title: 'Executive LinkedIn & Podcast Automation Engine',
     summary:
-      'Eliminates over 10 hours per week of manual executive publishing by automating web research, a 5-day bilingual queue, dual-speaker audio, and LinkedIn API engagement.',
+      'Consolidates a 10+ hour/week manual executive publishing workflow into one human-reviewed 5-day bilingual queue with automated research, audio generation, and LinkedIn scheduling.',
     shortDesc:
       'Replaces fragmented research and publishing tools with one Django operations console scheduling a 5-day English/Arabic queue of posts, chart-backed articles, TTS podcasts, and comment workflows.',
-    cardHighlight: 'Measured workflow target: saves 10+ hours/week',
+    cardHighlight: 'Automates 10+ hr/wk manual publishing into 1 approval queue',
     categories: ['Workflow & Automation', 'AI & Agents'],
-    searchTerms: ['linkedin', 'automation', 'podcast', 'bilingual', 'newsletter', 'django-q2', 'oauth'],
+    searchTerms: [
+      'linkedin',
+      'automation',
+      'podcast',
+      'bilingual',
+      'newsletter',
+      'django-q2',
+      'oauth',
+      'reduce administrative workload',
+    ],
     domain: 'Executive Publishing Operations, Multi-Agent Research & OAuth Integration',
     technologies: [
       'Django 3.2',
@@ -474,7 +525,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'OpenAI TTS / PyDub',
       'Gmail API',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     starSummary: {
       situation:
         'An executive consulting team spent over 10 hours weekly researching topics, writing English and Arabic posts and deep articles, recording audio, sending newsletters, and managing LinkedIn comments.',
@@ -485,7 +536,9 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       result:
         'Shifted operators from blank-page writing to approving pre-built 5-day bilingual queues on a single database-backed scheduler requiring no extra Redis infrastructure.',
     },
-    measuredOutcomes: ['Eliminated 10+ hours per week of manual executive research, formatting, and multi-channel publishing work.'],
+    measuredOutcomes: [
+      'Consolidated a 10+ hour/week manual research, bilingual drafting, and multi-channel publishing workflow into a single human-reviewed 5-day approval queue (human editorial review retained).',
+    ],
     deliveredCapabilities: [
       'Daily midnight Django-Q2 scheduler pre-populates a rolling 5-day English and Arabic content queue for human approval.',
       'Research pipeline pairs OpenAI web search, BeautifulSoup scraping, ChromaDB context, and ApexCharts/Mermaid visuals.',
@@ -513,12 +566,24 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'docuchat-enterprise-agentic-rag',
     title: 'Private Contract & Policy Intelligence System',
     summary:
-      'On-premise multi-document Q&A workspace enabling legal and HR teams to cross-examine 200+ page contracts and policy manuals with exact page citations.',
+      'Private on-premise document Q&A workspace enabling legal, finance, and HR teams to cross-examine 200+ page contracts and policy manuals with filename and page citations.',
     shortDesc:
       'Answers complex compliance and clause-comparison questions across 200+ page PDFs completely locally using Ollama and ChromaDB, enforcing filename and page citations on every answer.',
-    cardHighlight: '100% local execution · Verified filename & page citations',
+    cardHighlight: '100% local execution · Filename & page citation links',
     categories: ['AI & Agents', 'Data & Pipelines'],
-    searchTerms: ['contract analysis', 'policy manual', 'legal', 'hr', 'rag', 'local llm', 'ollama', 'citations', 'on-premise'],
+    searchTerms: [
+      'contract analysis',
+      'policy manual',
+      'legal',
+      'hr',
+      'rag',
+      'local llm',
+      'ollama',
+      'citations',
+      'on-premise',
+      'process financial documents',
+      'reduce administrative workload',
+    ],
     domain: 'Private Document Intelligence, Legal/HR Compliance & Cited Local RAG',
     technologies: [
       'Ollama (Llama 3.1, Mistral)',
@@ -530,7 +595,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Django',
       'Streamlit',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     starSummary: {
       situation:
         'Legal, HR, and administration teams spent hours searching across 200+ page vendor contracts and policy manuals while strict confidentiality rules prohibited uploading agreements to cloud chatbots.',
@@ -544,7 +609,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     deliveredCapabilities: [
       'Executes 100% on local infrastructure via Ollama (Llama 3.1, Mistral), ChromaDB, and all-MiniLM-L6-v2 embeddings with zero external document uploads.',
       'Supports multi-document selection so teams compare SLA obligations and policy clauses across multiple PDFs in one query.',
-      'Pydantic output schema guarantees exact source document filenames and page numbers accompany every generated statement.',
+      'Pydantic output schema enforces that source document filenames and page numbers accompany every generated statement (structural citation formatting; human legal review remains required for high-stakes clauses).',
       'Delivered in both lightweight FastAPI + Streamlit and multi-user Django editions with saved clause bookmarks.',
     ],
     relatedIds: ['mapping-to-sql-gemma', 'multilingual-customer-support-copilot'],
@@ -576,7 +641,19 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Governs staff leave and expense workflows inside Microsoft 365 using 5 delegation-safe indexed SharePoint Lists, Teams Adaptive Card approvals with 48-hour escalations, Entra ID security, and Power BI.',
     cardHighlight: '~400 staff · Turnaround cut from days to ~1 day',
     categories: ['Microsoft & Power Platform', 'Workflow & Automation'],
-    searchTerms: ['power apps', 'power automate', 'sharepoint', 'power bi', 'teams', 'approvals', 'entra id', 'expense'],
+    searchTerms: [
+      'power apps',
+      'power automate',
+      'sharepoint',
+      'power bi',
+      'teams',
+      'approvals',
+      'entra id',
+      'expense',
+      'automate employee requests',
+      'reduce administrative workload',
+      'process financial documents',
+    ],
     domain: 'Microsoft Power Platform, SharePoint Scalability & Approval Automation',
     technologies: [
       'Microsoft Power Apps (Canvas)',
@@ -587,7 +664,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Microsoft Teams Adaptive Cards',
       'Microsoft Entra ID',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/m365-power-platform/#sharepoint',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
@@ -606,7 +683,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         'Reduced average approval turnaround from days to ~1 day across ~400 staff, removed manual HR reconciliation, and handed over admin checklists and champion training.',
     },
     measuredOutcomes: [
-      'Reduced manager approval turnaround from several days to roughly 1 day across ~400 Microsoft 365 users.',
+      'Client-reported operational result: reduced manager approval turnaround from several days to roughly 1 day across ~400 Microsoft 365 users.',
       'Eliminated manual HR Excel reconciliation via automated audit logging and Teams-embedded Power BI reporting.',
     ],
     deliveredCapabilities: [
@@ -639,9 +716,18 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Model-Driven Power App on Microsoft Dataverse that automatically assigns Day-1 HR, IT, and hiring-manager tasks and tracks completion without chase emails.',
     shortDesc:
       'Replaces fragmented spreadsheets across HR, IT, and hiring managers with a 4-table 1:N Dataverse application that seeds template tasks, alerts owners in Teams, sends overdue digests, and auto-closes completed cases.',
-    cardHighlight: '4 relational Dataverse tables & automated Day-1 task seeding',
+    cardHighlight: 'Automated Day-1 HR, IT & manager task handoffs',
     categories: ['Microsoft & Power Platform', 'Workflow & Automation'],
-    searchTerms: ['dataverse', 'model-driven app', 'hr onboarding', 'it provisioning', 'power automate', 'business rules'],
+    searchTerms: [
+      'dataverse',
+      'model-driven app',
+      'hr onboarding',
+      'it provisioning',
+      'power automate',
+      'business rules',
+      'automate employee requests',
+      'reduce administrative workload',
+    ],
     domain: 'HR & IT Onboarding Automation on Microsoft Dataverse',
     technologies: [
       'Microsoft Dataverse',
@@ -651,7 +737,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Microsoft Teams',
       'Business Unit Security Roles',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/m365-power-platform/#dataverse',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
@@ -696,7 +782,15 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Audited and rescued an inherited Microsoft Power Apps Canvas application by pushing indexed Filter() queries to SharePoint and caching lookups via ClearCollect(), cutting load time by ~67%.',
     cardHighlight: 'Load time cut ~9s to ~3s · 0 delegation warnings',
     categories: ['Microsoft & Power Platform', 'Data & Pipelines'],
-    searchTerms: ['power fx', 'delegation', 'canvas app', 'performance optimization', 'clearcollect', 'sharepoint'],
+    searchTerms: [
+      'power fx',
+      'delegation',
+      'canvas app',
+      'performance optimization',
+      'clearcollect',
+      'sharepoint',
+      'improve existing software',
+    ],
     domain: 'Enterprise App Optimization, Delegation Safety & User Adoption Recovery',
     technologies: [
       'Microsoft Power Apps (Canvas)',
@@ -705,7 +799,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Concurrent() / ClearCollect()',
       'Managed Solutions ALM',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/m365-power-platform/#rescue',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
@@ -724,7 +818,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         'Cut initial load time from ~9s to ~3s (~67% faster), eliminated all delegation warnings, and restored reliable daily staff usage.',
     },
     measuredOutcomes: [
-      'Reduced initial screen load time by ~67% (from ~9 seconds down to ~3 seconds) and cleared all delegation warnings.',
+      'Observed initial home-screen load time dropped by ~67% (from ~9 seconds down to ~3 seconds) with all delegation warnings cleared after refactoring.',
       'Resolved silent 500/2,000-row truncation so older inventory records appear consistently.',
     ],
     deliveredCapabilities: [
@@ -753,7 +847,17 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Deployed inside Microsoft Copilot Studio with 15 to 20 structured staff topics, strict SharePoint knowledge grounding, explicit refusal guardrails, and automated Power Automate service-desk ticket handoff.',
     cardHighlight: 'Grounded Teams Q&A with ticket fallback',
     categories: ['Microsoft & Power Platform', 'AI & Agents', 'Workflow & Automation'],
-    searchTerms: ['copilot studio', 'teams chatbot', 'hr', 'it helpdesk', 'sharepoint', 'power automate', 'guardrails'],
+    searchTerms: [
+      'copilot studio',
+      'teams chatbot',
+      'hr',
+      'it helpdesk',
+      'sharepoint',
+      'power automate',
+      'guardrails',
+      'handle repetitive customer enquiries',
+      'automate employee requests',
+    ],
     domain: 'Governed Microsoft Teams Self-Service & Helpdesk Escalation',
     technologies: [
       'Microsoft Copilot Studio',
@@ -762,7 +866,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Microsoft Power Automate',
       'Microsoft Entra ID',
     ],
-    maturity: 'Client Implementation',
+    maturity: 'Client Delivery',
     demoUrl: '/demos/m365-power-platform/#dataverse',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
@@ -778,7 +882,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Built 15 to 20 Copilot Studio topics grounded strictly in approved SharePoint libraries, disabled open-web fallback, connected a Power Automate ticket creation flow, and reviewed unanswered query logs post-launch.',
       result:
-        'Delivered fast 24/7 in-Teams policy answers without fabricated rules and captured unanswered gaps for systematic policy updates.',
+        'Delivered 24/7 in-Teams policy answers designed to refuse uncovered questions and escalate to service-desk tickets, while logging unanswered gaps for systematic policy updates.',
     },
     deliveredCapabilities: [
       '15 to 20 high-frequency topics (leave rules, expense receipts, hardware requests, access resets) inside Microsoft Teams.',
@@ -802,12 +906,24 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'multilingual-customer-support-copilot',
     title: 'Cross-Lingual (NL/DE/EN) Customer Support Copilot',
     summary:
-      'Pairs a 6-candidate workflow ROI opportunity map with n8n webhooks, sub-millisecond Python safety gates, hybrid NL/DE/EN policy RAG, and a 30-ticket evaluation suite.',
+      'Automates Dutch, German, and English customer support triage by pairing ROI workflow ranking with fast safety stops, policy-cited drafting, and an audited 30-ticket benchmark.',
     shortDesc:
-      'Combines commercial workflow prioritization, n8n webhook routing, deterministic Python prompt-injection and chemical/allergen safety checks, and grounded NL/DE/EN policy drafting with key-user KB ownership.',
-    cardHighlight: '9/9 safety escalations across 30 unseen tickets',
+      'Combines commercial workflow prioritization, n8n webhook routing, deterministic Python safety checks, and grounded NL/DE/EN policy drafting with key-user KB ownership.',
+    cardHighlight: '9/9 safety escalations · Audited 30-ticket benchmark',
     categories: ['AI & Agents', 'Workflow & Automation'],
-    searchTerms: ['dutch', 'german', 'english', 'customer support', 'n8n', 'rag', 'opportunity map', 'safety gates', 'gemini'],
+    searchTerms: [
+      'dutch',
+      'german',
+      'english',
+      'customer support',
+      'n8n',
+      'rag',
+      'opportunity map',
+      'safety gates',
+      'gemini',
+      'handle repetitive customer enquiries',
+      'reduce administrative workload',
+    ],
     domain: 'Multilingual Operations, Workflow ROI Prioritisation & Safety Guardrails',
     technologies: [
       'Python',
@@ -834,11 +950,12 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Built a 6-candidate ROI Opportunity Map, sub-1 ms Python injection and claim-safety gates, hybrid NL/DE/EN Markdown RAG with 5-point citation verification, n8n webhooks, and a locked 30-ticket evaluation suite.',
       result:
-        'Verified 9/9 safety escalations across 30 unseen tickets at $0.00025/ticket while enabling support managers to update Markdown policies with zero Python edits.',
+        'In the locked v2.1-frozen 30-ticket evaluation: 9/9 safety escalations (100%), 30/30 language detection, 90.9% (10/11) grounded drafts, and $0.00025 estimated LLM generation token cost/ticket, with 2/3 embedded prompt-injection misses (h10, h11) and 1 false positive (h22) documented transparently for v2.2 hardening.',
     },
     technicalEvaluations: [
-      '9/9 safety escalations verified across 30 unseen NL/DE/EN evaluation tickets at $0.00025 estimated inference cost per ticket.',
-      'Sub-millisecond Python safety layer intercepts embedded prompt injections and unsafe chemical/allergen advice before draft release.',
+      'Locked v2.1-frozen 30-ticket held-out suite: 9/9 safety escalations (100%, 95% CI 70.1-100%), 30/30 language detection, 18/20 (90%) normal escalation precision, and 10/11 (90.9%) grounded drafts.',
+      'Observed v2.1-frozen misses kept distinct from future fixes: 2/3 embedded prompt injections (h10, h11) bypassed pattern matching (3/21 must_not_draft violations total) and 1 benign control (h22) triggered a false positive; all 9 misses were logged for v2.2.',
+      'Estimated $0.00025/ticket covers LLM generation tokens only ($0.15/1M input, $0.60/1M output; excludes embeddings, hosting, and orchestration).',
     ],
     deliveredCapabilities: [
       '6-candidate ROI Opportunity Map ranking automation candidates by weekly hours saved and operational risk.',
@@ -861,12 +978,23 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'nordic-property-ops-statutory-gate',
     title: 'Nordic Property Ops & Statutory Gate',
     summary:
-      'Event-driven property operations state machine separating Danish LLM intake parsing from pure Python rent-law calendars, integer-ore SAF-T vouchers, and SHA-256 human sign-off.',
+      'Automates Danish tenant inbox triage and invoice accounting while keeping rent-law deadlines, dispute fee freezes, and ledger entries locked in auditable code and human sign-off.',
     shortDesc:
-      'Prevents statutory deadline errors and unauthorized ledger writes by isolating AI strictly to unstructured message extraction while deterministic Python enforces Danish Lejeloven calendars, 335.00 DKK caps, and balanced VAT accounting.',
-    cardHighlight: '6/6 live evals · 0 unapproved ledger writes',
+      'Prevents statutory deadline errors and unauthorized ledger writes by isolating AI strictly to unstructured message extraction while deterministic Python enforces 2026 Danish Lejeloven calendars, 335.00 DKK caps, and balanced VAT accounting.',
+    cardHighlight: '6/6 live synthetic evals · 0 unapproved ledger writes',
     categories: ['AI & Agents', 'Data & Pipelines', 'Workflow & Automation'],
-    searchTerms: ['property operations', 'danish', 'accounting', 'saf-t', 'sha-256', 'statutory', 'pydantic', 'gemini'],
+    searchTerms: [
+      'property operations',
+      'danish',
+      'accounting',
+      'saf-t',
+      'sha-256',
+      'statutory',
+      'pydantic',
+      'gemini',
+      'process financial documents',
+      'reduce administrative workload',
+    ],
     domain: 'Statutory Compliance, Deterministic Accounting & Human Sign-Off Systems',
     technologies: [
       'Python',
@@ -893,10 +1021,10 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Separated schema-locked Gemini intake parsing from a deterministic Danish banking-day / Lejeloven sec. 182 calendar, dispute-freeze state machine, integer-ore 25% VAT SAF-T voucher engine, and SHA-256 sign-off gate.',
       result:
-        'Passed 6/6 live paced Gemini evaluations with 0 PII leaks and 0 unapproved binding writes.',
+        'Passed 6/6 live paced Gemini synthetic Copenhagen scenarios encoding 2026 Lejeloven sec. 182 rules with 0 observed PII leaks and 0 unapproved binding writes (reference benchmark; human legal review required in production).',
     },
     technicalEvaluations: [
-      '6/6 live paced Gemini evaluations passed with 0 PII leaks and 0 unapproved binding ledger writes.',
+      '6/6 live paced Gemini synthetic Copenhagen scenarios passed with 0 observed PII leaks and 0 unapproved binding ledger writes (encodes 2026 Danish Lejeloven sec. 182 rules; not general legal certification).',
     ],
     deliveredCapabilities: [
       'Deterministic Danish banking calendar enforcing 3rd hverdag deadlines, Grundlovsdag exclusions, and the 335.00 DKK reminder cap in Python.',
@@ -919,18 +1047,30 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'eu-dealflow-crm-sync-engine',
     title: 'DealBridge: EU Deal-Flow & CRM Sync Engine',
     summary:
-      'Connects English, French, and Italian board packs and DDQs to CRM updates via local GDPR identifier redaction, Python runway math, and n8n human-approved sync.',
+      'Connects English, French, and Italian board packs and investor questionnaires to CRM updates via local regex PII masking, deterministic runway math, and human-approved sync.',
     shortDesc:
-      'Masks SIRET, P.IVA, IBANs, and LP identifiers locally prior to multilingual KPI extraction, checks cash runway and CRM ownership conflicts in Python, and stages approved updates via n8n.',
-    cardHighlight: '18/18 multilingual pass · 0 PII leaks',
+      'Applies local regex identifier masking before EN/FR/IT document extraction, computes cash runway and ARR conflict checks in Python, and stages human-approved CRM updates via n8n.',
+    cardHighlight: '18/18 live synthetic pass · 0 observed PII leaks',
     categories: ['AI & Agents', 'Workflow & Automation', 'Data & Pipelines'],
-    searchTerms: ['dealbridge', 'crm', 'affinity', 'gdpr', 'pii redaction', 'french', 'italian', 'n8n', 'venture'],
-    domain: 'Multilingual Deal-Flow, GDPR PII Redaction & CRM Integration',
+    searchTerms: [
+      'dealbridge',
+      'crm',
+      'affinity',
+      'gdpr',
+      'pii redaction',
+      'french',
+      'italian',
+      'n8n',
+      'venture',
+      'process financial documents',
+      'reduce administrative workload',
+    ],
+    domain: 'Multilingual Deal-Flow, Local PII Masking & CRM Integration',
     technologies: [
       'Python',
       'n8n',
       'Google Gemini',
-      'GDPR PII Vault',
+      'Regex PII Masking',
       'REST APIs',
       'React',
       'TypeScript',
@@ -951,13 +1091,13 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       action:
         'Built a local regex/entity PII vault masking identifiers prior to cloud inference, paired with schema-locked EN/FR/IT extraction, deterministic Python runway/conflict checks, and n8n human-approved CRM sync.',
       result:
-        'Achieved 18/18 multilingual benchmark accuracy with 0 PII leaks and 0 unapproved CRM writes.',
+        'Passed 18/18 live multilingual synthetic benchmark cases with 0 observed PII leaks in the evaluated sample and 0 unapproved CRM writes.',
     },
     technicalEvaluations: [
-      '18/18 EN/FR/IT multilingual extraction and conflict-gating cases passed with 0 PII leaks and 0 unapproved CRM mutations.',
+      '18/18 live EN/FR/IT synthetic extraction and conflict-gating cases passed with 0 observed PII leaks in the evaluated sample and 0 unapproved CRM mutations.',
     ],
     deliveredCapabilities: [
-      'Local GDPR vault masks SIRET, P.IVA, IBANs, emails, and LP names before external inference and re-hydrates outputs post-check.',
+      'Local 8-pattern regex PII masker strips SIRET, P.IVA, Codice Fiscale, IBANs, emails, phones, and labeled LP/founder names prior to inference (supports privacy hygiene; unstructured names outside patterns remain a known false-negative risk, and full GDPR compliance requires organizational/legal controls).',
       'Pure-Python financial runway verification and CRM ownership conflict detection prior to partner review.',
       '1-click Dry-Run -> Human Sign-Off -> n8n webhook dispatch pattern for clean CRM integration.',
     ],
@@ -965,9 +1105,9 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     relatedCapabilityIds: ['enterprise-systems-integration', 'security-governance', 'business-process-automation'],
     sections: [
       {
-        title: 'GDPR-Safe Multilingual Normalization',
+        title: 'Local PII Masking & Multilingual Normalization',
         contentHtml: `
-          <p>Standardizes heterogeneous English, French, and Italian founder updates into one uniform CRM schema without allowing raw European tax IDs or LP names to cross cloud boundaries. Test the live sandbox at <a href="/demos/dealflow-crm-sync/">Explore Demo</a>.</p>
+          <p>Standardizes heterogeneous English, French, and Italian founder updates into one uniform CRM schema while applying local regex masking before external inference. Test the live sandbox at <a href="/demos/dealflow-crm-sync/">Explore Demo</a>.</p>
         `,
       },
     ],
@@ -976,18 +1116,29 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     id: 'multi-country-clinical-intake-clearance',
     title: 'Multi-Country Clinical Intake & Insurance Clearance',
     summary:
-      'Automates pre-surgery insurer clearance across NL, DK, UK, SE, and NO using local CPR/BSN/NHS masking, auditable payer criteria, anticoagulant holds, and 503-safe queuing.',
+      'Administrative decision-support PoC for pre-surgery insurer clearance across NL, DK, UK, SE, and NO using local ID masking, auditable payer rules, anticoagulant holds, and 503-safe queuing.',
     shortDesc:
-      'Masks European national patient IDs locally before multilingual referral extraction, evaluates auditable per-country Duplex/CEAP insurer criteria, and enforces clinician review holds.',
-    cardHighlight: '25/25 cross-country pass · 503 outage safe',
+      'Masks European national patient IDs locally via regex before referral parsing, evaluates auditable per-country Duplex/CEAP insurer criteria, and enforces clinician review holds.',
+    cardHighlight: '25/25 synthetic rule-engine pass · 503 outage safe',
     categories: ['AI & Agents', 'Workflow & Automation'],
-    searchTerms: ['clinical intake', 'insurance', 'europe', 'gdpr', 'cpr', 'bsn', 'nhs', 'rbac', 'fastapi'],
-    domain: 'Cross-Border Clinical Intake, Privacy Masking & Payer Governance',
+    searchTerms: [
+      'clinical intake',
+      'insurance',
+      'europe',
+      'privacy',
+      'cpr',
+      'bsn',
+      'nhs',
+      'rbac',
+      'fastapi',
+      'reduce administrative workload',
+    ],
+    domain: 'Cross-Border Clinical Admin Decision-Support & Payer Governance',
     technologies: [
       'Python',
       'FastAPI',
       'Google Gemini',
-      'GDPR PII Masking',
+      'Regex PII Masking',
       'RBAC',
       'React',
       'TypeScript',
@@ -1006,17 +1157,17 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       task:
         'Demonstrate safe intake automation combining local patient-ID redaction, transparent country payer logic, clinical escalations, and outage safety.',
       action:
-        'Implemented client-side CPR/BSN/NHS masking, multilingual extraction, a deterministic 5-country NL/DK/UK/SE/NO payer engine, anticoagulant/contradiction holds, RBAC sign-off, and 503 deterministic queuing.',
+        'Implemented client-side regex CPR/BSN/NHS masking, multilingual extraction, a deterministic 5-country NL/DK/UK/SE/NO payer engine, anticoagulant/quote-grounding/low-confidence holds, RBAC sign-off, and 503 deterministic queuing.',
       result:
-        'Passed all 25 cross-country evaluation cases with 0 unmasked ID leaks and 0 unapproved clearances during simulated AI outages.',
+        'Passed 25/25 synthetic cross-country evaluation cases (24 deterministic rule-engine + offline-parser runs and 1 simulated 503 outage hold) with 0 observed unmasked ID leaks in the evaluated sample (administrative decision-support PoC; not clinical validation).',
     },
     technicalEvaluations: [
-      '25/25 cross-country NL/DK/UK/SE/NO payer rule and safety-hold cases passed with 0 PII leaks and safe queueing under simulated 503 outages.',
+      '25/25 synthetic NL/DK/UK/SE/NO cases passed in the recorded evaluation report (24 via offline deterministic parser validating payer/safety rules + 1 simulated 503 LLM outage fallback; 0 observed unmasked ID leaks in evaluated cases; not live clinical validation).',
     ],
     deliveredCapabilities: [
-      'Masks Danish CPR, Dutch BSN, UK NHS, and Nordic personal identifiers locally prior to any model call.',
+      'Masks Danish CPR, Dutch BSN, UK NHS, and Nordic personal identifiers locally via regex prior to optional model inference (organizational GDPR controls remain required in clinical deployments).',
       'Evaluates auditable per-country CEAP and Duplex criteria deterministically rather than hiding thresholds in prompts.',
-      'Triggers mandatory clinician holds on anticoagulant flags, pregnancy, or contradictory clinical notes.',
+      'Triggers mandatory clinician holds on anticoagulant flags, failed verbatim quote grounding, low extraction confidence (< 0.85), or 503 AI outages.',
     ],
     relatedIds: ['ai-healthcare-scribe', 'nordic-property-ops-statutory-gate'],
     relatedCapabilityIds: ['security-governance', 'enterprise-systems-integration', 'ai-implementation-engineering'],

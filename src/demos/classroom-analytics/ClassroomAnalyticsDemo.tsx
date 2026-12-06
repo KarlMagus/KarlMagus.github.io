@@ -35,9 +35,9 @@ const CV_COACHMARK_STEPS: CoachmarkStep[] = [
     badge: 'Try It | Step 1',
     title: 'Jump to 00:16 Phone Distraction to watch real-time CV detection',
     instruction:
-      'Click "00:16 Phone Distraction" (or press Play) below to see YOLOv8 object tracking flag STU_03 and drop cohort attentiveness.',
+      'Click "00:16 Phone Distraction" (or press Play) below to see computer vision object detection flag STU_03 and adjust the cohort engagement heuristic.',
     completedHint:
-      'Verified: phone distraction bounding box fires on STU_03 and updates the live cohort score immediately.',
+      'Verified: phone distraction bounding box fires on STU_03 and updates the review heuristic immediately.',
   },
   {
     badge: 'Try It | Step 2',
@@ -269,8 +269,8 @@ export default function ClassroomAnalyticsDemo() {
       underTheHoodContent={drawerContent}
       architectureHighlights={[
         'AWS Rekognition Face Collections match enrolled students at 75% confidence with IoU visitor deduplication.',
-        'Multi-frame sleep trigger requires eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg.',
-        'H.264 annotated streams persist on private AWS S3 and play over expiring 1-hour pre-signed URLs.',
+        'Multi-frame physical drowsiness alert requires eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg (distinct from emotion inference).',
+        'EU AI Act Art. 5(1)(f) prohibits biometric emotion inference in EU classrooms/workplaces (effective Feb 2025); scores are review heuristics requiring jurisdictional legal and privacy compliance.',
       ]}
       onStartGuidedTour={() => {
         setActiveTab('guided');

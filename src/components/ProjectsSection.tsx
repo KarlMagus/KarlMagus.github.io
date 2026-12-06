@@ -171,24 +171,34 @@ export function ProjectsSection() {
 
   const categoryCounts = useMemo(() => getCategoryCounts(), []);
 
+  const matchesProjectQuery = (project: ProjectRecord, rawQuery: string) => {
+    const tokens = rawQuery
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (tokens.length === 0) return true;
+    const haystack = [
+      project.title,
+      project.summary,
+      project.shortDesc,
+      project.domain,
+      project.maturity,
+      project.cardHighlight || '',
+      ...project.technologies,
+      ...(project.searchTerms || []),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return tokens.every((tok) => haystack.includes(tok));
+  };
+
   const filteredProjects = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
     return PORTFOLIO_PROJECTS.filter((project) => {
       const matchesCategory =
         activeCategory === 'All' || project.categories.includes(activeCategory);
       if (!matchesCategory) return false;
-      if (!query) return true;
-      const haystack = [
-        project.title,
-        project.summary,
-        project.shortDesc,
-        project.domain,
-        ...project.technologies,
-        ...(project.searchTerms || []),
-      ]
-        .join(' ')
-        .toLowerCase();
-      return haystack.includes(query);
+      return matchesProjectQuery(project, searchQuery);
     });
   }, [activeCategory, searchQuery]);
 
@@ -215,18 +225,7 @@ export function ProjectsSection() {
       const count = PORTFOLIO_PROJECTS.filter((project) => {
         const matchesCat = activeCategory === 'All' || project.categories.includes(activeCategory);
         if (!matchesCat) return false;
-        if (!q) return true;
-        return [
-          project.title,
-          project.summary,
-          project.shortDesc,
-          project.domain,
-          ...project.technologies,
-          ...(project.searchTerms || []),
-        ]
-          .join(' ')
-          .toLowerCase()
-          .includes(q);
+        return matchesProjectQuery(project, q);
       }).length;
       trackProjectSearchSummary(count, Boolean(q));
     }, 600);

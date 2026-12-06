@@ -54,8 +54,6 @@ function buildHomeJsonLd() {
         sameAs: [
           'https://www.linkedin.com/in/ishraqahmad/',
           'https://github.com/KarlMagus/',
-          'https://compelion.com',
-          'https://quizentia.com',
         ],
         knowsAbout: [
           'Business Process Optimisation',
@@ -286,9 +284,9 @@ const llmsLines = [
   '- GitHub: https://github.com/KarlMagus/',
   '- Live Products: https://compelion.com , https://quizentia.com',
   '',
-  '## Selected Work & Case Studies (16 Client-Oriented Implementations)',
+  '## Selected Work & Case Studies (16 Client Engagements)',
   ...PORTFOLIO_PROJECTS.map(
-    (p) => `- [${p.title}](${siteUrl}/projects/${p.id}/): ${p.summary}`
+    (p) => `- [${p.title}](${siteUrl}/projects/${p.id}/) (${p.maturity}): ${p.summary}`
   ),
   '',
   '## Interactive Solution Demonstrations',

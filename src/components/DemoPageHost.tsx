@@ -17,8 +17,22 @@ function DemoLoadingFallback({ demoSlug }: { demoSlug: DemoSlug }) {
   if (!demo) return null;
   return (
     <DemoShell demo={demo}>
-      <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-6 text-sm text-[var(--demo-muted)]">
-        Loading interactive workbench modules for <strong className="text-[var(--demo-fg)]">{demo.title}</strong>...
+      <div className="space-y-4 rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-6 text-sm text-[var(--demo-muted)]">
+        <p className="text-sm leading-relaxed text-[var(--demo-fg)]">{demo.welcomeSummary}</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {demo.welcomePillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="rounded-lg border border-[var(--demo-border)] bg-[var(--demo-surface-alt)] p-3.5"
+            >
+              <p className="text-xs font-semibold text-[var(--demo-fg)]">{pillar.title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--demo-muted)]">{pillar.detail}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-[var(--demo-muted)]">
+          Loading interactive workbench modules for <strong className="text-[var(--demo-fg)]">{demo.title}</strong>...
+        </p>
       </div>
     </DemoShell>
   );

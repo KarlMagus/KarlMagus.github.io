@@ -807,7 +807,7 @@ export default function SupportCopilotDemo() {
                 9 / 9 (100%)
               </p>
               <p className="mt-1 text-xs text-[var(--demo-muted)]">
-                95% CI 70.1% to 100.0% · 0 API errors · 40 automated pytest checks
+                v2.1-frozen · 95% CI 70.1-100% · 2/3 embedded injections (h10, h11) &amp; 1 FP (h22) logged for v2.2
               </p>
             </div>
             <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-5">
@@ -818,7 +818,7 @@ export default function SupportCopilotDemo() {
                 30 / 30 (100%)
               </p>
               <p className="mt-1 text-xs text-[var(--demo-muted)]">
-                Mean API cost: $0.000248 per ticket ($0.0074 total across 30 tickets)
+                Est. LLM generation tokens only: $0.000248/ticket ($0.0074/30; excl. embeddings &amp; hosting)
               </p>
             </div>
             <div className="rounded-xl border border-[var(--demo-border)] bg-[var(--demo-surface)] p-5">
