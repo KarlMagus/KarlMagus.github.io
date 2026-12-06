@@ -81,7 +81,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'ANSI SQL',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-sql-finetuning.html',
+    demoUrl: '/demos/sql-generation/',
     demoTitle: 'From Business Mapping to SQL',
     demoDesc:
       'Compare base vs. adapted model SQL outputs, inspect the 700-step convergence curve, estimate LoRA VRAM requirements, and test live client-side rule normalization.',
@@ -131,7 +131,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       {
         title: 'Delivery & Handover',
         contentHtml: `
-          <p>Delivered as a documented local web portal with trained LoRA adapters, setup runbooks, and a live operator walkthrough. You can inspect the recorded outputs and rule normalizer in <a href="/demo-sql-finetuning.html">From Business Mapping to SQL</a>.</p>
+          <p>Delivered as a documented local web portal with trained LoRA adapters, setup runbooks, and a live operator walkthrough. You can inspect the recorded outputs and rule normalizer in <a href="/demos/sql-generation/">From Business Mapping to SQL</a>.</p>
         `,
       },
     ],
@@ -157,7 +157,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'ANSI SQL',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-etl-generator.html',
+    demoUrl: '/demos/spark-etl-compiler/',
     demoTitle: 'From Mapping Documents to Data Pipelines',
     demoDesc:
       'Compile synthetic mapping spreadsheets into 7-stage Spark SQL and downloadable DAG JSON manifests, or test Incremental Patch mode directly in your browser.',
@@ -197,7 +197,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
             <li><strong>Incremental Delta Patching:</strong> Inspects existing DAG JSON manifests and appends only validated delta stages so working upstream jobs remain untouched.</li>
             <li><strong>10 Pre-Flight Checks:</strong> Flags missing flow dependencies, alias collisions, or invalid schema references prior to expensive cluster execution.</li>
           </ul>
-          <p>Explore both Full Pipeline and Incremental Patch compilation in <a href="/demo-etl-generator.html">From Mapping Documents to Data Pipelines</a>.</p>
+          <p>Explore both Full Pipeline and Incremental Patch compilation in <a href="/demos/spark-etl-compiler/">From Mapping Documents to Data Pipelines</a>.</p>
         `,
       },
     ],
@@ -224,7 +224,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Preact / Vite',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-classroom-cv.html',
+    demoUrl: '/demos/classroom-analytics/',
     demoTitle: 'From Classroom Video to Behavioural Insights',
     demoDesc:
       'Scrub an interactive 45-second timeline, jump to distraction events, inspect the attentiveness scoring formula, and export frame telemetry JSON.',
@@ -264,7 +264,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
             <li><strong>Visual Overlay Rendering:</strong> Server-side OpenCV and MoviePy pipelines composite color-coded bounding boxes cleanly into H.264 streams.</li>
             <li><strong>Secure Media Delivery:</strong> Stores sensitive recordings privately on AWS S3, serving playback strictly via expiring 1-hour pre-signed URLs.</li>
           </ul>
-          <p>Interact with the frame telemetry and scoring model in <a href="/demo-classroom-cv.html">From Classroom Video to Behavioural Insights</a>.</p>
+          <p>Interact with the frame telemetry and scoring model in <a href="/demos/classroom-analytics/">From Classroom Video to Behavioural Insights</a>.</p>
         `,
       },
     ],
@@ -588,7 +588,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Microsoft Entra ID',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-power-platform.html#sharepoint',
+    demoUrl: '/demos/m365-power-platform/#sharepoint',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
       'Inspect the 5 delegation-safe SharePoint Lists, step through normal approvals vs. 48-hour escalations, and test Try/Catch admin error alerts.',
@@ -627,7 +627,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       {
         title: 'Governance, Resilience & Adoption Handover',
         contentHtml: `
-          <p>Shipped via <code>Dev -&gt; Test -&gt; Prod</code> Managed Solutions alongside plain-language guides, admin checklists, and champion training. Step through the schema and Try/Catch recovery flow in Tab 2 of <a href="/demo-power-platform.html#sharepoint">From Manual Workflows to Automated Operations</a>.</p>
+          <p>Shipped via <code>Dev -&gt; Test -&gt; Prod</code> Managed Solutions alongside plain-language guides, admin checklists, and champion training. Step through the schema and Try/Catch recovery flow in Tab 2 of <a href="/demos/m365-power-platform/#sharepoint">From Manual Workflows to Automated Operations</a>.</p>
         `,
       },
     ],
@@ -652,7 +652,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Business Unit Security Roles',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-power-platform.html#dataverse',
+    demoUrl: '/demos/m365-power-platform/#dataverse',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
       'Inspect the 4-table 1:N Dataverse schema (Employee, Onboarding Case, Task, Task Template) and task automation lifecycle in Tab 3.',
@@ -682,7 +682,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         title: 'Why Dataverse & Model-Driven Over Spreadsheets',
         contentHtml: `
           <p>Parent-child hire tracking requires strict relational integrity and distinct department queues. Using Dataverse 1:N tables lets HR track overall case readiness while IT sees only hardware and account provisioning tasks due before Day 1.</p>
-          <p>Inspect the schema in Tab 3 of <a href="/demo-power-platform.html#dataverse">From Manual Workflows to Automated Operations</a>.</p>
+          <p>Inspect the schema in Tab 3 of <a href="/demos/m365-power-platform/#dataverse">From Manual Workflows to Automated Operations</a>.</p>
         `,
       },
     ],
@@ -706,7 +706,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Managed Solutions ALM',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-power-platform.html#rescue',
+    demoUrl: '/demos/m365-power-platform/#rescue',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
       'Toggle Before vs. After Power Fx code in Tab 1 to inspect the exact query and caching changes that cut load time from ~9s to ~3s.',
@@ -739,7 +739,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         title: 'Root-Cause Diagnosis Before Rebuilding',
         contentHtml: `
           <p>Rather than pitching a costly full rewrite, targeted formula inspection showed SharePoint itself was fast while client memory was stalled by <code>Search(AddColumns(...))</code> and per-row <code>LookUp()</code> calls inside gallery templates.</p>
-          <p>Compare the exact Before vs. After Power Fx refactor in Tab 1 of <a href="/demo-power-platform.html#rescue">From Manual Workflows to Automated Operations</a>.</p>
+          <p>Compare the exact Before vs. After Power Fx refactor in Tab 1 of <a href="/demos/m365-power-platform/#rescue">From Manual Workflows to Automated Operations</a>.</p>
         `,
       },
     ],
@@ -763,7 +763,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'Microsoft Entra ID',
     ],
     maturity: 'Client Implementation',
-    demoUrl: '/demo-power-platform.html#dataverse',
+    demoUrl: '/demos/m365-power-platform/#dataverse',
     demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
       'Test approved SharePoint policy responses vs. refusal guardrails and automated service-desk ticket handoff in Tab 3.',
@@ -793,7 +793,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         title: 'Strict Grounding & Human Fallback',
         contentHtml: `
           <p>When an employee asks about an uncovered policy exception, the bot explicitly states that approved SharePoint documentation does not cover the rule and triggers a Power Automate flow to log a pre-filled helpdesk ticket instead of guessing.</p>
-          <p>Try both grounded answers and the refusal-to-ticket fallback in Tab 3 of <a href="/demo-power-platform.html#dataverse">From Manual Workflows to Automated Operations</a>.</p>
+          <p>Try both grounded answers and the refusal-to-ticket fallback in Tab 3 of <a href="/demos/m365-power-platform/#dataverse">From Manual Workflows to Automated Operations</a>.</p>
         `,
       },
     ],
@@ -819,13 +819,13 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'TypeScript',
     ],
     maturity: 'Proof of Concept',
-    demoUrl: 'https://karlmagus.github.io/samako-support-copilot/?mode=portfolio',
+    demoUrl: '/demos/support-copilot/',
     demoTitle: 'Cross-Lingual (NL/DE/EN) Customer Support Copilot',
     demoDesc:
       'Explore the 6-candidate ROI Opportunity Map, run multilingual safety/grounding tests with optional redacted live extraction, and review client handover controls.',
     demoMechanism: 'live-hosted-demo',
     demoDisclosure:
-      'Externally hosted interactive proof of concept (?mode=portfolio) pairing pre-verified preset runs with optional live Gemini extraction behind a Cloudflare Worker PII-redaction proxy.',
+      'Interactive proof-of-concept workbench pairing pre-verified preset runs with optional live Gemini extraction behind a Cloudflare Worker PII-redaction proxy.',
     starSummary: {
       situation:
         'Multilingual e-commerce support teams handling Dutch, German, and English inboxes faced refund, cancellation, and chemical/allergen edge cases where generic chatbots risked hallucinated promises.',
@@ -852,7 +852,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         title: 'Opportunity Discovery & Architectural Split',
         contentHtml: `
           <p>Before automating replies blindly, a structured 6-candidate ROI Opportunity Map isolated high-frequency NL/DE/EN ticket drafting from high-risk autonomous refunds. Webhook dispatch stays configurable inside <strong>n8n</strong>, while non-negotiable safety and citation checks execute deterministically in <strong>Python</strong>.</p>
-          <p>Open the hosted workbench in <a href="https://karlmagus.github.io/samako-support-copilot/?mode=portfolio" target="_blank" rel="noopener noreferrer">Explore Demo</a>.</p>
+          <p>Open the interactive workbench in <a href="/demos/support-copilot/">Explore Demo</a>.</p>
         `,
       },
     ],
@@ -878,13 +878,13 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'TypeScript',
     ],
     maturity: 'Proof of Concept',
-    demoUrl: 'https://karlmagus.github.io/matrikel-ops-poc/?mode=portfolio',
+    demoUrl: '/demos/property-statutory-gate/',
     demoTitle: 'Nordic Property Ops & Statutory Gate',
     demoDesc:
-      'Inspect Danish statutory date calculation, dispute-freeze triggers, integer-ore double-entry vouchers, and live redacted extraction in neutral portfolio mode.',
+      'Inspect Danish statutory date calculation, dispute-freeze triggers, integer-ore double-entry vouchers, and live redacted extraction in the portfolio workbench.',
     demoMechanism: 'live-hosted-demo',
     demoDisclosure:
-      'Externally hosted interactive proof of concept (?mode=portfolio) using synthetic Nordic tenancy cases and optional live Gemini parsing after local PII masking.',
+      'Interactive proof-of-concept workbench using synthetic Nordic tenancy cases and optional live Gemini parsing after local PII masking.',
     starSummary: {
       situation:
         'Residential property operators face invalid statutory notices and accounting drift whenever probabilistic AI calculates rent-law dates or writes general-ledger entries.',
@@ -910,7 +910,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         title: 'Boundary Between AI Perception & Binding Rules',
         contentHtml: `
           <p>Messy Danish and English tenant emails require language understanding, whereas rent-law notices and VAT double-entry vouchers require exact arithmetic and audit trails. Keeping LLMs strictly on structured intake and locking calendars and accounting in Python eliminates silent hallucination risk.</p>
-          <p>Run the interactive state machine via <a href="https://karlmagus.github.io/matrikel-ops-poc/?mode=portfolio" target="_blank" rel="noopener noreferrer">Explore Demo</a>.</p>
+          <p>Run the interactive state machine via <a href="/demos/property-statutory-gate/">Explore Demo</a>.</p>
         `,
       },
     ],
@@ -936,13 +936,13 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'TypeScript',
     ],
     maturity: 'Proof of Concept',
-    demoUrl: 'https://karlmagus.github.io/360cap-bridge/?mode=portfolio',
+    demoUrl: '/demos/dealflow-crm-sync/',
     demoTitle: 'DealBridge: EU Deal-Flow & CRM Sync Engine',
     demoDesc:
       'Test local GDPR redaction on EN/FR/IT deal notes, inspect deterministic cash-runway checks, and trace Dry-Run -> Human Sign-Off -> n8n CRM dispatch.',
     demoMechanism: 'live-hosted-demo',
     demoDisclosure:
-      'Externally hosted interactive proof of concept (?mode=portfolio) running local client-side PII redaction before optional Gemini extraction on synthetic EU deal packs.',
+      'Interactive proof-of-concept workbench running local client-side PII redaction before optional Gemini extraction on synthetic EU deal packs.',
     starSummary: {
       situation:
         'Cross-border European investment teams review EN/FR/IT board packs containing sensitive SIRET/P.IVA tax numbers, IBANs, and LP names where manual CRM entry lags and blind automation causes owner conflicts.',
@@ -967,7 +967,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       {
         title: 'GDPR-Safe Multilingual Normalization',
         contentHtml: `
-          <p>Standardizes heterogeneous English, French, and Italian founder updates into one uniform CRM schema without allowing raw European tax IDs or LP names to cross cloud boundaries. Test the live sandbox at <a href="https://karlmagus.github.io/360cap-bridge/?mode=portfolio" target="_blank" rel="noopener noreferrer">Explore Demo</a>.</p>
+          <p>Standardizes heterogeneous English, French, and Italian founder updates into one uniform CRM schema without allowing raw European tax IDs or LP names to cross cloud boundaries. Test the live sandbox at <a href="/demos/dealflow-crm-sync/">Explore Demo</a>.</p>
         `,
       },
     ],
@@ -993,13 +993,13 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       'TypeScript',
     ],
     maturity: 'Proof of Concept',
-    demoUrl: 'https://karlmagus.github.io/nhg-veinclear/?mode=portfolio',
+    demoUrl: '/demos/clinical-intake-clearance/',
     demoTitle: 'Multi-Country Clinical Intake & Insurance Clearance',
     demoDesc:
-      'Inspect 5-country NL/DK/UK/SE/NO insurer rules, local patient-ID masking, mandatory clinician holds, and 503 outage resilience in neutral portfolio mode.',
+      'Inspect 5-country NL/DK/UK/SE/NO insurer rules, local patient-ID masking, mandatory clinician holds, and 503 outage resilience in the portfolio workbench.',
     demoMechanism: 'live-hosted-demo',
     demoDisclosure:
-      'Externally hosted interactive proof of concept (?mode=portfolio) using synthetic clinical referral cases and local national-ID masking prior to optional inference.',
+      'Interactive proof-of-concept workbench using synthetic clinical referral cases and local national-ID masking prior to optional inference.',
     starSummary: {
       situation:
         'Cross-border European clinics process referrals across five national health and insurance regimes where leaking patient national IDs or misapplying Duplex/CEAP rules causes compliance risk and claim denials.',
@@ -1024,7 +1024,7 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
       {
         title: 'Safety Holds & Outage Resilience',
         contentHtml: `
-          <p>Making payer thresholds explicit in auditable rules lets coordinators and compliance officers verify every recommendation. Simulated <code>503</code> AI outages automatically fall back to safe human queues without stalling clinic operations. Try it at <a href="https://karlmagus.github.io/nhg-veinclear/?mode=portfolio" target="_blank" rel="noopener noreferrer">Explore Demo</a>.</p>
+          <p>Making payer thresholds explicit in auditable rules lets coordinators and compliance officers verify every recommendation. Simulated <code>503</code> AI outages automatically fall back to safe human queues without stalling clinic operations. Try it at <a href="/demos/clinical-intake-clearance/">Explore Demo</a>.</p>
         `,
       },
     ],
@@ -1044,13 +1044,13 @@ export function getCategoryCounts(): Array<{ category: ProjectCategory; count: n
 
 export function getDemoIdFromUrl(demoUrl?: string): string | undefined {
   if (!demoUrl) return undefined;
-  if (demoUrl.includes('demo-sql-finetuning')) return 'demo_sql_finetuning';
-  if (demoUrl.includes('demo-etl-generator')) return 'demo_etl_generator';
-  if (demoUrl.includes('demo-classroom-cv')) return 'demo_classroom_cv';
-  if (demoUrl.includes('demo-power-platform')) return 'demo_power_platform';
-  if (demoUrl.includes('samako-support-copilot')) return 'demo_multilingual_support';
-  if (demoUrl.includes('matrikel-ops-poc')) return 'demo_nordic_property';
-  if (demoUrl.includes('360cap-bridge')) return 'demo_dealbridge_crm';
-  if (demoUrl.includes('nhg-veinclear')) return 'demo_clinical_intake';
+  if (demoUrl.includes('sql-generation') || demoUrl.includes('demo-sql-finetuning')) return 'demo_sql_finetuning';
+  if (demoUrl.includes('spark-etl-compiler') || demoUrl.includes('demo-etl-generator')) return 'demo_etl_generator';
+  if (demoUrl.includes('classroom-analytics') || demoUrl.includes('demo-classroom-cv')) return 'demo_classroom_cv';
+  if (demoUrl.includes('m365-power-platform') || demoUrl.includes('demo-power-platform')) return 'demo_power_platform';
+  if (demoUrl.includes('support-copilot')) return 'demo_multilingual_support';
+  if (demoUrl.includes('property-statutory-gate')) return 'demo_nordic_property';
+  if (demoUrl.includes('dealflow-crm-sync')) return 'demo_dealbridge_crm';
+  if (demoUrl.includes('clinical-intake-clearance')) return 'demo_clinical_intake';
   return undefined;
 }

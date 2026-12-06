@@ -8,7 +8,7 @@ const distDir = path.join(rootDir, 'dist');
 const ssrEntryPath = path.join(rootDir, '.ssr', 'entry-server.js');
 const siteUrl = 'https://karlmagus.github.io';
 
-const { renderRoute, PORTFOLIO_PROJECTS } = await import(pathToFileURL(ssrEntryPath).href);
+const { renderRoute, PORTFOLIO_PROJECTS, DEMO_CATALOG } = await import(pathToFileURL(ssrEntryPath).href);
 const templateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
 const gscVerification = process.env.VITE_GSC_VERIFICATION || '';
@@ -186,7 +186,75 @@ for (const project of PORTFOLIO_PROJECTS) {
   fs.writeFileSync(path.join(projectDir, 'index.html'), projectHtml, 'utf8');
 }
 
-// 3. Preserve optional legacy redirect stub (/projects/enterprise-power-platform-suite/)
+// 3. Pre-render all 8 /demos/<slug>/index.html pages
+function buildDemoJsonLd(demo) {
+  const pageUrl = `${siteUrl}/demos/${demo.slug}/`;
+  const payload = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        '@id': `${pageUrl}#app`,
+        url: pageUrl,
+        name: `${demo.title} | Interactive Workbench | Ishraq Ahmad`,
+        description: demo.description,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        author: { '@id': `${siteUrl}/#person` },
+      },
+    ],
+  };
+  return `<script type="application/ld+json">${JSON.stringify(payload)}</script>`;
+}
+
+for (const demo of DEMO_CATALOG) {
+  const demoDir = path.join(distDir, 'demos', demo.slug);
+  fs.mkdirSync(demoDir, { recursive: true });
+
+  const demoUrl = `${siteUrl}/demos/${demo.slug}/`;
+  const demoMarkup = renderRoute(undefined, demo.slug);
+  const demoTitle = `${demo.title} | Interactive Workbench | Ishraq Ahmad`;
+
+  const demoHtml = templateHtml
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(demoTitle)}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+      `<meta name="description" content="${escapeHtml(demo.description)}" />`
+    )
+    .replace(
+      /<link rel="canonical" href="[^"]*" \/>/,
+      `<link rel="canonical" href="${demoUrl}" />`
+    )
+    .replace(
+      /<meta property="og:title" content="[^"]*" \/>/,
+      `<meta property="og:title" content="${escapeHtml(demoTitle)}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:description" content="${escapeHtml(demo.description)}" />`
+    )
+    .replace(
+      /<meta property="og:url" content="[^"]*" \/>/,
+      `<meta property="og:url" content="${demoUrl}" />`
+    )
+    .replace(
+      /<meta name="twitter:title" content="[^"]*" \/>/,
+      `<meta name="twitter:title" content="${escapeHtml(demoTitle)}" />`
+    )
+    .replace(
+      '<body>',
+      `<body data-demo-slug="${escapeHtml(demo.slug)}" data-project-id="${escapeHtml(demo.projectId)}">`
+    )
+    .replace(
+      '<!--HEAD_EXTRA-->',
+      [buildVerificationMeta(), buildDemoJsonLd(demo)].filter(Boolean).join('\n    ')
+    )
+    .replace('<!--SSR_OUTLET-->', demoMarkup);
+
+  fs.writeFileSync(path.join(demoDir, 'index.html'), demoHtml, 'utf8');
+}
+
+// 4. Preserve optional legacy redirect stub (/projects/enterprise-power-platform-suite/)
 const legacyStubDir = path.join(distDir, 'projects', 'enterprise-power-platform-suite');
 fs.mkdirSync(legacyStubDir, { recursive: true });
 fs.writeFileSync(
@@ -195,13 +263,10 @@ fs.writeFileSync(
   'utf8'
 );
 
-// 4. Generate sitemap.xml from authoritative dataset
+// 5. Generate sitemap.xml from authoritative dataset
 const sitemapUrls = [
   `${siteUrl}/`,
-  `${siteUrl}/demo-sql-finetuning.html`,
-  `${siteUrl}/demo-etl-generator.html`,
-  `${siteUrl}/demo-classroom-cv.html`,
-  `${siteUrl}/demo-power-platform.html`,
+  ...DEMO_CATALOG.map((d) => `${siteUrl}/demos/${d.slug}/`),
   ...PORTFOLIO_PROJECTS.map((p) => `${siteUrl}/projects/${p.id}/`),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
@@ -209,7 +274,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
-// 5. Generate experimental llms.txt from authoritative dataset
+// 6. Generate experimental llms.txt from authoritative dataset
 const llmsLines = [
   '# Ishraq Ahmad | AI Implementation & Automation Specialist',
   '',
@@ -227,10 +292,9 @@ const llmsLines = [
   ),
   '',
   '## Interactive Solution Demonstrations',
-  `- [From Business Mapping to SQL](${siteUrl}/demo-sql-finetuning.html)`,
-  `- [From Mapping Documents to Data Pipelines](${siteUrl}/demo-etl-generator.html)`,
-  `- [From Classroom Video to Behavioural Insights](${siteUrl}/demo-classroom-cv.html)`,
-  `- [From Manual Workflows to Automated Operations](${siteUrl}/demo-power-platform.html)`,
+  ...DEMO_CATALOG.map(
+    (d) => `- [${d.title}](${siteUrl}/demos/${d.slug}/): ${d.domainSubtitle}`
+  ),
   '',
 ];
 fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsLines.join('\n'), 'utf8');
@@ -238,4 +302,4 @@ fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsLines.join('\n'), 'utf8');
 // Clean up temporary .ssr bundle directory
 fs.rmSync(path.join(rootDir, '.ssr'), { recursive: true, force: true });
 
-console.log(`Pre-rendered homepage, ${PORTFOLIO_PROJECTS.length} project pages, sitemap.xml, and llms.txt into dist/.`);
+console.log(`Pre-rendered homepage, ${PORTFOLIO_PROJECTS.length} project pages, ${DEMO_CATALOG.length} demo pages, sitemap.xml, and llms.txt into dist/.`);

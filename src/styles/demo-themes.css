@@ -1,0 +1,169 @@
+/* ==========================================================================
+   SCOPED DEMO WORKBENCH DESIGN TOKENS (LIGHT + DARK x 8 DOMAIN ACCENTS)
+   Every text/surface pair satisfies >= 4.5:1 WCAG AA contrast while keeping
+   Newsreader (display), Geist (UI), and JetBrains Mono (telemetry/code).
+   ========================================================================== */
+
+[data-demo-theme="dark"] {
+  color-scheme: dark;
+  --demo-bg: #141210;
+  --demo-surface: #1c1916;
+  --demo-surface-alt: #24201c;
+  --demo-border: #3d3832;
+  --demo-fg: #ebe6de;
+  --demo-muted: #b3aca0;
+  --demo-code-bg: #100e0c;
+  --demo-success: #34d399;
+  --demo-success-soft: rgba(16, 185, 129, 0.14);
+  --demo-warning: #fbbf24;
+  --demo-warning-soft: rgba(245, 158, 11, 0.15);
+  --demo-danger: #f87171;
+  --demo-danger-soft: rgba(239, 68, 68, 0.14);
+}
+
+[data-demo-theme="light"] {
+  color-scheme: light;
+  --demo-bg: #f6f4ef;
+  --demo-surface: #ffffff;
+  --demo-surface-alt: #ece8df;
+  --demo-border: #cbc4b8;
+  --demo-fg: #181613;
+  --demo-muted: #524d45;
+  --demo-code-bg: #f1ede4;
+  --demo-success: #0f6b47;
+  --demo-success-soft: rgba(15, 107, 71, 0.1);
+  --demo-warning: #92400e;
+  --demo-warning-soft: rgba(180, 83, 9, 0.12);
+  --demo-danger: #991b1b;
+  --demo-danger-soft: rgba(153, 27, 27, 0.1);
+}
+
+/* Accent 1: Emerald (Support Copilot) */
+[data-demo-theme="dark"][data-demo-accent="emerald"] {
+  --demo-accent: #34d399;
+  --demo-accent-fg: #0b1611;
+  --demo-accent-text: #6ee7b7;
+  --demo-accent-soft: rgba(52, 211, 153, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="emerald"] {
+  --demo-accent: #047857;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #065f46;
+  --demo-accent-soft: rgba(4, 120, 87, 0.1);
+}
+
+/* Accent 2: Slate / Indigo (Property Statutory Gate) */
+[data-demo-theme="dark"][data-demo-accent="slate"] {
+  --demo-accent: #818cf8;
+  --demo-accent-fg: #0f1123;
+  --demo-accent-text: #a5b4fc;
+  --demo-accent-soft: rgba(129, 140, 248, 0.15);
+}
+[data-demo-theme="light"][data-demo-accent="slate"] {
+  --demo-accent: #3730a3;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #312e81;
+  --demo-accent-soft: rgba(55, 48, 163, 0.1);
+}
+
+/* Accent 3: Sapphire (EU Deal-Flow & CRM Sync) */
+[data-demo-theme="dark"][data-demo-accent="sapphire"] {
+  --demo-accent: #60a5fa;
+  --demo-accent-fg: #0a1424;
+  --demo-accent-text: #93c5fd;
+  --demo-accent-soft: rgba(96, 165, 250, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="sapphire"] {
+  --demo-accent: #1d4ed8;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #1e40af;
+  --demo-accent-soft: rgba(29, 78, 216, 0.1);
+}
+
+/* Accent 4: Clinical Teal (Multi-Country Clinical Intake) */
+[data-demo-theme="dark"][data-demo-accent="teal"] {
+  --demo-accent: #2dd4bf;
+  --demo-accent-fg: #071917;
+  --demo-accent-text: #5eead4;
+  --demo-accent-soft: rgba(45, 212, 191, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="teal"] {
+  --demo-accent: #0f766e;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #115e59;
+  --demo-accent-soft: rgba(15, 118, 110, 0.1);
+}
+
+/* Accent 5: Warm Brass (SQL Mapping Generation) */
+[data-demo-theme="dark"][data-demo-accent="brass"] {
+  --demo-accent: #c4a574;
+  --demo-accent-fg: #141210;
+  --demo-accent-text: #d4b88a;
+  --demo-accent-soft: rgba(196, 165, 116, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="brass"] {
+  --demo-accent: #7c5624;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #65451b;
+  --demo-accent-soft: rgba(124, 86, 36, 0.1);
+}
+
+/* Accent 6: Amber (Spark ETL Pipeline Compiler) */
+[data-demo-theme="dark"][data-demo-accent="amber"] {
+  --demo-accent: #fbbf24;
+  --demo-accent-fg: #1c1304;
+  --demo-accent-text: #fcd34d;
+  --demo-accent-soft: rgba(251, 191, 36, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="amber"] {
+  --demo-accent: #9a5108;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #7c3f06;
+  --demo-accent-soft: rgba(154, 81, 8, 0.1);
+}
+
+/* Accent 7: Violet (Classroom Computer Vision) */
+[data-demo-theme="dark"][data-demo-accent="violet"] {
+  --demo-accent: #a78bfa;
+  --demo-accent-fg: #130d24;
+  --demo-accent-text: #c4b5fd;
+  --demo-accent-soft: rgba(167, 139, 250, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="violet"] {
+  --demo-accent: #5b21b6;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #4c1d95;
+  --demo-accent-soft: rgba(91, 33, 182, 0.1);
+}
+
+/* Accent 8: Cobalt (M365 & Power Platform) */
+[data-demo-theme="dark"][data-demo-accent="cobalt"] {
+  --demo-accent: #38bdf8;
+  --demo-accent-fg: #081822;
+  --demo-accent-text: #7dd3fc;
+  --demo-accent-soft: rgba(56, 189, 248, 0.14);
+}
+[data-demo-theme="light"][data-demo-accent="cobalt"] {
+  --demo-accent: #0369a1;
+  --demo-accent-fg: #ffffff;
+  --demo-accent-text: #075985;
+  --demo-accent-soft: rgba(3, 105, 161, 0.1);
+}
+
+.demo-workbench-root {
+  background-color: var(--demo-bg);
+  color: var(--demo-fg);
+  font-family: var(--font-body);
+}
+
+.demo-workbench-root h1,
+.demo-workbench-root h2,
+.demo-workbench-root h3 {
+  font-family: var(--font-display);
+  color: var(--demo-fg);
+}
+
+.demo-workbench-root code,
+.demo-workbench-root pre {
+  font-family: var(--font-mono);
+}

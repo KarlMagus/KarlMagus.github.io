@@ -28,11 +28,15 @@
     ['copilot.microsoft.com', 'copilot.microsoft.com'],
   ]);
 
-  const EXTERNAL_SUBREPO_DEMOS = new Map([
-    ['/samako-support-copilot/', 'demo_multilingual_support'],
-    ['/matrikel-ops-poc/', 'demo_nordic_property'],
-    ['/360cap-bridge/', 'demo_dealbridge_crm'],
-    ['/nhg-veinclear/', 'demo_clinical_intake'],
+  const INTERNAL_DEMO_ROUTES = new Map([
+    ['/demos/sql-generation/', 'demo_sql_finetuning'],
+    ['/demos/spark-etl-compiler/', 'demo_etl_generator'],
+    ['/demos/classroom-analytics/', 'demo_classroom_cv'],
+    ['/demos/m365-power-platform/', 'demo_power_platform'],
+    ['/demos/support-copilot/', 'demo_multilingual_support'],
+    ['/demos/property-statutory-gate/', 'demo_nordic_property'],
+    ['/demos/dealflow-crm-sync/', 'demo_dealbridge_crm'],
+    ['/demos/clinical-intake-clearance/', 'demo_clinical_intake'],
   ]);
 
   const urlParams = new URLSearchParams(window.location.search || '');
@@ -421,15 +425,14 @@
 
     try {
       const parsed = new URL(anchor.href, window.location.origin);
-      for (const [subpath, demoId] of EXTERNAL_SUBREPO_DEMOS.entries()) {
+      for (const [subpath, demoId] of INTERNAL_DEMO_ROUTES.entries()) {
         if (parsed.pathname.startsWith(subpath)) {
           trackEvent('demo_launch', {
             event_category: 'demo_launch',
             event_label: `${demoId}_link`,
             demo_id: demoId,
-            demo_surface: 'external_subrepo_uninstrumented',
+            demo_surface: 'built_in_demo',
             link_url: parsed.href,
-            transport_type: 'beacon',
           });
           return;
         }
@@ -439,7 +442,7 @@
           event_category: 'demo_launch',
           event_label: parsed.pathname.replace(/\//g, ''),
           demo_id: normalizeIdentifier(parsed.pathname.replace(/^\//, '').replace(/\.html.*/, '')),
-          demo_surface: 'built_in_demo',
+          demo_surface: 'built_in_demo_redirect',
           link_url: parsed.href,
         });
         return;
