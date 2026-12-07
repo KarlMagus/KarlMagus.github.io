@@ -61,6 +61,67 @@ export interface ProjectRecord {
 
 export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
   {
+    id: 'enterprise-pms-innovation-analytics',
+    title: 'Compelion: Enterprise Strategy & Project Platform',
+    summary:
+      'Live multi-tenant management platform connecting executive strategic briefs to department execution, Statistical Process Control metrics, risk escalation, and bilingual insights.',
+    shortDesc:
+      'Live enterprise platform at compelion.com featuring Microsoft Azure MSAL SSO, a 6-level org hierarchy, 5 Gemini planning workflows, SPC analytics, and an English/Arabic CMS.',
+    cardHighlight: 'Live multi-tenant enterprise platform at compelion.com',
+    categories: ['Web Platforms & SaaS', 'Data & Pipelines', 'AI & Agents', 'Workflow & Automation'],
+    searchTerms: ['compelion', 'pmo', 'azure msal', 'sso', 'spc', 'analytics', 'rbac', 'bilingual cms', 'strategy'],
+    domain: 'Enterprise Project Governance, Process Analytics & Microsoft SSO',
+    technologies: [
+      'Django 4.2 / DRF',
+      'React 18 / Redux Toolkit',
+      'PostgreSQL',
+      'Azure MSAL OAuth 2.0',
+      'Google Gemini API',
+      'FLAML AutoML',
+      'Django Channels',
+      'Excalidraw',
+      'Stripe API',
+    ],
+    maturity: 'Production Deployment',
+    websiteUrl: 'https://compelion.com',
+    starSummary: {
+      situation:
+        'Enterprise leadership and PMO teams struggled to connect high-level strategic plans to departmental task execution, Statistical Process Control metrics, and blocker escalation across spreadsheets.',
+      task:
+        'Architect and ship a governed multi-tenant strategy and operations platform with Azure SSO, AI planning assistance, real-time collaboration, and bilingual executive publishing.',
+      action:
+        'Built the Django REST + PostgreSQL backend and React 18 frontend modeling a 6-level organizational hierarchy, 3 RBAC tiers, Azure MSAL SSO, 5 Gemini workflows, SPC and FLAML analytics, WebSocket/Excalidraw rooms, and an English/Arabic CMS.',
+      result:
+        'Launched live in production as a client-facing enterprise product at https://compelion.com with Swagger/OpenAPI docs, Stripe billing, and unified visibility from executive strategy to departmental execution.',
+    },
+    deliveredCapabilities: [
+      '6-level nested organizational model (Organizations, Divisions, Departments, Strategic Themes, Teams, Roles) governed by 3 RBAC tiers.',
+      'Microsoft Azure MSAL OAuth 2.0 and Google SSO integration alongside Stripe subscription management.',
+      '5 structured Gemini workflows (Problem Statement, Idea Generator, Task Breakdown, Scorecard, Executive Report) turning briefs into trackable execution.',
+      'Statistical Process Control (SPC) charts, Cost-Benefit Analysis (CBA), FLAML forecasts, automated risk matrix escalations, live Excalidraw collaboration, and EN/AR publishing.',
+    ],
+    relatedIds: ['autonomous-social-content-engine', 'power-apps-leave-expense-portal'],
+    relatedCapabilityIds: ['ai-strategy-advisory', 'enterprise-systems-integration', 'data-intelligence-decision-support'],
+    sections: [
+      {
+        title: 'Multi-Tenant Governance & Microsoft Identity',
+        contentHtml: `
+          <p>Live at <a href="https://compelion.com" target="_blank" rel="noopener noreferrer">compelion.com</a>, Compelion unifies executive planning and operational delivery under enterprise governance, supporting Microsoft Azure MSAL SSO, Google OAuth 2.0, and role-scoped access across six organizational levels.</p>
+        `,
+      },
+      {
+        title: 'Decision Support, AI Breakdown & Collaboration',
+        contentHtml: `
+          <ul>
+            <li><strong>Structured AI Planning:</strong> Five dedicated Gemini workflows decompose strategic briefs into department milestones, tasks, and risk-monitored scorecards.</li>
+            <li><strong>Quantitative Process Control:</strong> Built-in SPC charts, Cost-Benefit Analysis, and FLAML forecasting surface delivery variance before deadlines slip.</li>
+            <li><strong>Collaborative Workspaces & Bilingual CMS:</strong> Pairs WebSocket chat and embedded Excalidraw whiteboards with an English/Arabic insights publishing system.</li>
+          </ul>
+        `,
+      },
+    ],
+  },
+  {
     id: 'mapping-to-sql-gemma',
     title: 'Automated SQL Generation Tool',
     summary:
@@ -147,155 +208,148 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     ],
   },
   {
-    id: 'enterprise-json-query-enhancer',
-    title: 'Spark ETL Config & Validation Compiler',
+    id: 'power-apps-leave-expense-portal',
+    title: 'Leave & Expense Approval Portal',
     summary:
-      'Turns analyst mapping spreadsheets into validated 7-stage Apache Spark configuration manifests and safely patches new tables into live workflows without hand-editing JSON.',
+      'Internal Power Apps and Power Automate system for ~400 staff that replaced email threads and Excel reconciliation, cutting approval turnaround from days to ~1 day.',
     shortDesc:
-      'Automates Spark ETL JSON configuration and SQL generation from mapping workbooks while protecting existing flows with an Incremental Schema Enhancer and 10 pre-flight structural checks.',
-    cardHighlight: 'Config & SQL compiler · 10 pre-flight checks',
-    categories: ['Data & Pipelines', 'Workflow & Automation', 'AI & Agents'],
+      'Governs staff leave and expense workflows inside Microsoft 365 using 5 delegation-safe indexed SharePoint Lists, Teams Adaptive Card approvals with 48-hour escalations, Entra ID security, and Power BI.',
+    cardHighlight: '~400 staff · Turnaround cut from days to ~1 day',
+    categories: ['Microsoft & Power Platform', 'Workflow & Automation'],
     searchTerms: [
-      'etl',
-      'spark',
-      'dag',
-      'data pipeline',
-      'schema',
-      'excel',
-      'gemini',
-      'flask',
+      'power apps',
+      'power automate',
+      'sharepoint',
+      'power bi',
+      'teams',
+      'approvals',
+      'entra id',
+      'expense',
+      'automate employee requests',
       'reduce administrative workload',
       'process financial documents',
     ],
-    domain: 'Enterprise Data Engineering & Automated ETL Configuration',
+    domain: 'Microsoft Power Platform, SharePoint Scalability & Approval Automation',
     technologies: [
-      'Google Gemini 2.0 / 2.5 Flash',
-      'Python',
-      'Flask REST API',
-      'Pandas',
-      'Apache Spark DAG JSON',
-      'AST & JSON Schema Validation',
-      'ANSI SQL',
+      'Microsoft Power Apps (Canvas)',
+      'Power Fx',
+      'Microsoft Power Automate',
+      'SharePoint Lists',
+      'Power BI',
+      'Microsoft Teams Adaptive Cards',
+      'Microsoft Entra ID',
     ],
     maturity: 'Client Delivery',
-    demoUrl: '/demos/spark-etl-compiler/',
-    demoTitle: 'From Mapping Documents to Data Pipelines',
+    demoUrl: '/demos/m365-power-platform/#sharepoint',
+    demoTitle: 'From Manual Workflows to Automated Operations',
     demoDesc:
-      'Compile synthetic mapping spreadsheets into 7-stage Spark SQL and downloadable DAG JSON manifests, or test Incremental Patch mode directly in your browser.',
-    demoMechanism: 'browser-compiler',
+      'Inspect the 5 delegation-safe SharePoint Lists, step through normal approvals vs. 48-hour escalations, and test Try/Catch admin error alerts.',
+    demoMechanism: 'architecture-reconstruction',
     demoDisclosure:
-      'Runs a deterministic client-side pipeline compiler in your browser over sample mapping tables without connecting to an external Spark cluster.',
+      'Architectural reconstruction using sample records to replicate the delivered 5-list SharePoint schema, Power Automate approvals, and Try/Catch scopes without exposing confidential client Microsoft 365 tenant data.',
     starSummary: {
       situation:
-        'Enterprise migration teams typically spent 2 to 4 weeks hand-writing multi-stage Spark DAG JSON configuration files and risked regression failures whenever analysts added new source tables mid-project.',
+        'Roughly 400 staff submitted leave and expense requests across scattered emails and shared Excel sheets, causing lost approvals and hours of manual HR reconciliation.',
       task:
-        'Deliver a self-serve configuration compiler generating validated 7-stage Spark DAG manifests and SQL from spreadsheets while safely delta-patching schema updates (without replacing the underlying Spark cluster runtime).',
+        'Build a self-serve portal inside Microsoft 365 enforcing duplicate checks, manager approvals, strict item-level privacy, and turnaround visibility.',
       action:
-        'Built a Python/Flask service combining Gemini Flash extraction with Pandas parsing, deterministic 7-stage DAG assembly, Incremental Schema patching, and 10 pre-flight structural checks within a 6 to 8 day sprint.',
+        'Modeled 5 normalized SharePoint Lists indexed early past 5,000 items, built a role-based Canvas App, automated Teams Adaptive Card approvals with 48-hour escalation under Service Account Connection References, and embedded Power BI.',
       result:
-        'Eliminated manual Spark JSON authoring, caught broken column references pre-cluster, and handed over the repository and setup runbook via live walkthrough.',
+        'Reduced average approval turnaround from days to ~1 day across ~400 staff, removed manual HR reconciliation, and handed over admin checklists and champion training.',
     },
-    deliveredCapabilities: [
-      'Compiles Excel/CSV mapping sheets into standardized 7-stage Spark DAG JSON manifests in seconds.',
-      'Incremental Schema Enhancer patches newly added tables or columns into existing DAG configs without modifying verified upstream flows.',
-      '10 automated pre-flight validation checks verify DAG acyclicity, flow ordering, column bindings, and SQL syntax before cluster runs.',
-      'Partition scoping (Stage 1), parallel extraction (Stages 2 to 5), unified SQL joins with COALESCE handling (Stage 6), and target load (Stage 7).',
+    measuredOutcomes: [
+      'Client-reported operational result: reduced manager approval turnaround from several days to roughly 1 day across ~400 Microsoft 365 users.',
+      'Eliminated manual HR Excel reconciliation via automated audit logging and Teams-embedded Power BI reporting.',
     ],
-    relatedIds: ['mapping-to-sql-gemma', 'eu-dealflow-crm-sync-engine'],
-    relatedCapabilityIds: ['data-intelligence-decision-support', 'solution-architecture-delivery'],
+    deliveredCapabilities: [
+      '5 relational SharePoint Lists (Requests, Employees, Departments, Request Types, Audit/Log) with Status, Employee, and Created indexed ahead of 5,000 items.',
+      'Actionable Microsoft Teams Adaptive Cards and Outlook emails with automated 48-hour reminders and next-level escalation.',
+      'Try/Catch Power Automate error scopes under Service Account Connection References prevent broken flows during staff turnover.',
+      'Entra ID security groups paired with item-level permissions keep requests private to the requester, manager, and HR.',
+    ],
+    relatedIds: ['canvas-app-performance-rescue', 'dataverse-hr-onboarding-tracker', 'copilot-studio-hr-it-policy-bot'],
+    relatedCapabilityIds: ['enterprise-systems-integration', 'business-process-automation', 'ai-enablement-adoption'],
     sections: [
       {
-        title: 'Operational Bottleneck & Rapid Delivery Scope',
+        title: 'Data-First Design Past SharePoint Thresholds',
         contentHtml: `
-          <p>After automating individual SQL queries, data engineering teams needed full multi-stage Apache Spark orchestration manifests and a low-risk way to append newly requested source tables without rewriting tested production JSON by hand. Built over a focused 6 to 8 day sprint, this compiler generates cluster-ready manifests directly from mapping workbooks.</p>
+          <p>Before designing Canvas App screens, the underlying data layer was modeled across five normalized SharePoint Lists with Lookup and Choice columns, indexing <code>Status</code>, <code>Employee</code>, and <code>Created</code> up front so queries stay delegation-safe past SharePoint's 5,000-item threshold.</p>
         `,
       },
       {
-        title: 'Architecture & Safety Gates',
+        title: 'Governance, Resilience & Adoption Handover',
         contentHtml: `
-          <ul>
-            <li><strong>Deterministic 7-Stage Pipeline Structure:</strong> Separates execution date partition scoping, parallel dataframe extracts, multi-table null-safe joins, and target warehouse persistence.</li>
-            <li><strong>Incremental Delta Patching:</strong> Inspects existing DAG JSON manifests and appends only validated delta stages so working upstream jobs remain untouched.</li>
-            <li><strong>10 Pre-Flight Checks:</strong> Flags missing flow dependencies, alias collisions, or invalid schema references prior to expensive cluster execution.</li>
-          </ul>
-          <p>Explore both Full Pipeline and Incremental Patch compilation in <a href="/demos/spark-etl-compiler/">From Mapping Documents to Data Pipelines</a>.</p>
+          <p>Shipped via <code>Dev -&gt; Test -&gt; Prod</code> Managed Solutions alongside plain-language guides, admin checklists, and champion training. Step through the schema and Try/Catch recovery flow in Tab 2 of <a href="/demos/m365-power-platform/#sharepoint">From Manual Workflows to Automated Operations</a>.</p>
         `,
       },
     ],
   },
   {
-    id: 'ai-classroom-monitor',
-    title: 'Classroom Attendance & Engagement Monitor',
+    id: 'docuchat-enterprise-agentic-rag',
+    title: 'Private Contract & Policy Intelligence System',
     summary:
-      'Automates recorded lecture review with student attendance face matching, posture and phone distraction alerts, annotated video overlays, and a weighted behavioural engagement heuristic.',
+      'Private on-premise document Q&A workspace enabling legal, finance, and HR teams to cross-examine 200+ page contracts and policy manuals with filename and page citations.',
     shortDesc:
-      'Replaces hours of manual lecture video scrubbing by matching enrolled students, spotting physical distractions, rendering color-coded H.264 overlays, and streaming audited sessions via S3 pre-signed URLs.',
-    cardHighlight: 'Automated lecture review & distraction telemetry',
-    categories: ['AI & Agents', 'Data & Pipelines', 'Web Platforms & SaaS'],
+      'Answers complex compliance and clause-comparison questions across 200+ page PDFs completely locally using Ollama and ChromaDB, enforcing filename and page citations on every answer.',
+    cardHighlight: '100% local execution · Filename & page citation links',
+    categories: ['AI & Agents', 'Data & Pipelines'],
     searchTerms: [
-      'computer vision',
-      'video analytics',
-      'classroom',
-      'attendance',
-      'aws rekognition',
-      'opencv',
-      'django',
+      'contract analysis',
+      'policy manual',
+      'legal',
+      'hr',
+      'rag',
+      'local llm',
+      'ollama',
+      'citations',
+      'on-premise',
+      'process financial documents',
       'reduce administrative workload',
     ],
-    domain: 'Computer Vision, Cloud Media Processing & Behavioral Analytics',
+    domain: 'Private Document Intelligence, Legal/HR Compliance & Cited Local RAG',
     technologies: [
-      'AWS Rekognition Video',
-      'OpenCV',
-      'MoviePy',
-      'Django 5',
-      'AWS DynamoDB',
-      'AWS S3 (Pre-Signed URLs)',
-      'SQLite',
-      'Preact / Vite',
+      'Ollama (Llama 3.1, Mistral)',
+      'ChromaDB',
+      'Sentence Transformers (all-MiniLM-L6-v2)',
+      'PyPDF2',
+      'Pydantic',
+      'FastAPI',
+      'Django',
+      'Streamlit',
     ],
     maturity: 'Client Delivery',
-    demoUrl: '/demos/classroom-analytics/',
-    demoTitle: 'From Classroom Video to Behavioural Insights',
-    demoDesc:
-      'Scrub an interactive 45-second timeline, jump to distraction events, inspect the attentiveness scoring formula, and export frame telemetry JSON.',
-    demoMechanism: 'synthetic-telemetry',
-    demoDisclosure:
-      'Uses synthetic classroom time-series telemetry and the implemented attentiveness scoring formula in your browser; zero real student footage or AWS calls occur.',
     starSummary: {
       situation:
-        'Training administrators had hundreds of hours of recorded classes and no scalable way to review attendance or classroom distraction patterns without manual video scrubbing.',
+        'Legal, HR, and administration teams spent hours searching across 200+ page vendor contracts and policy manuals while strict confidentiality rules prohibited uploading agreements to cloud chatbots.',
       task:
-        'Create a two-step web portal where staff enroll reference photos once, upload lecture recordings, and review annotated video alongside configurable behavioural heuristics and human oversight.',
+        'Deliver a strictly local multi-document Q&A workspace supporting multi-PDF clause comparison with verifiable document and page attribution.',
       action:
-        'Built a Django 5 and Preact/Vite platform integrating AWS Rekognition Video (75% confidence face match), OpenCV/MoviePy video overlay rendering, separate physical posture/drowsiness and facial-expression heuristics, and DynamoDB/S3 signed streaming.',
+        'Built an overlapping PyPDF2 chunker preserving section headings and page numbers in ChromaDB, paired with local Ollama inference, Pydantic citation contracts, and dual FastAPI/Streamlit and Django deployments.',
       result:
-        'Replaced manual lecture scrubbing with automated face matching, timestamped phone/drowsiness alerts, and HTTP Range playback across S3-hosted annotated videos for human coordinator review.',
+        'Enabled second-level clause lookup across 200+ page manuals with zero external cloud exposure, enforced filename/page citations, and persistent audit bookmarks.',
     },
     deliveredCapabilities: [
-      'Matches enrolled student faces against AWS Rekognition Face Collections at a 75% confidence threshold with IoU deduplication for unrecognized visitors.',
-      'Computes a configurable 0 to 100 behavioural engagement heuristic (60% facial expression + 40% forward gaze minus phone distraction penalties) as a review indicator subject to lighting, angle, and false-positive limits, not an objective psychological measure.',
-      'Multi-frame physical drowsiness alert logic (eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg), kept distinct from emotion inference.',
-      'Deployment governance note: biometric emotion inference in educational institutions and workplaces is prohibited in the EU under EU AI Act Article 5(1)(f) (applicable Feb 2025, outside narrow medical/safety exceptions); physical fatigue/posture signals remain distinct under Recital 18 and still require jurisdictional legal and privacy review.',
-      'Renders H.264 overlay video stored on AWS S3 and streamed via 1-hour pre-signed URLs with DynamoDB frame telemetry.',
+      'Executes 100% on local infrastructure via Ollama (Llama 3.1, Mistral), ChromaDB, and all-MiniLM-L6-v2 embeddings with zero external document uploads.',
+      'Supports multi-document selection so teams compare SLA obligations and policy clauses across multiple PDFs in one query.',
+      'Pydantic output schema enforces that source document filenames and page numbers accompany every generated statement (structural citation formatting; human legal review remains required for high-stakes clauses).',
+      'Delivered in both lightweight FastAPI + Streamlit and multi-user Django editions with saved clause bookmarks.',
     ],
-    relatedIds: ['ai-healthcare-scribe', 'ai-quiz-generation-saas'],
-    relatedCapabilityIds: ['ai-implementation-engineering', 'solution-architecture-delivery'],
+    relatedIds: ['mapping-to-sql-gemma', 'multilingual-customer-support-copilot'],
+    relatedCapabilityIds: ['security-governance', 'ai-implementation-engineering', 'ai-strategy-advisory'],
     sections: [
       {
-        title: 'Workflow Simplification for Training Administrators',
+        title: 'Privacy & Auditability Requirements',
         contentHtml: `
-          <p>Manual lecture review creates a multi-hour bottleneck per cohort. The portal reduces administration to one-time reference photo enrollment followed by video upload, returning annotated playback and a structured session audit log.</p>
+          <p>Legal and HR reviewers cannot verify unattributed summaries or upload sensitive vendor agreements to public LLM endpoints. Preserving exact section headings and page numbers on every chunk inside local <code>ChromaDB</code> collections ensures reviewers jump straight to the underlying clause in seconds.</p>
         `,
       },
       {
-        title: 'Scoring Model & Cloud Video Pipeline',
+        title: 'Dual Deployment Options',
         contentHtml: `
           <ul>
-            <li><strong>Study vs. Distraction Grouping:</strong> Distinguishes laptops and notebooks (study cues) from mobile phones and earbuds (distraction penalties).</li>
-            <li><strong>Visual Overlay Rendering:</strong> Server-side OpenCV and MoviePy pipelines composite color-coded bounding boxes cleanly into H.264 streams.</li>
-            <li><strong>Secure Media Delivery:</strong> Stores sensitive recordings privately on AWS S3, serving playback strictly via expiring 1-hour pre-signed URLs.</li>
+            <li><strong>Single-Team Mode (FastAPI + Streamlit):</strong> Lightweight setup for immediate PDF indexing and side-by-side contract review.</li>
+            <li><strong>Enterprise Multi-User Mode (Django):</strong> Adds user authentication, persistent conversation history, and saved bookmarks for recurring audits.</li>
           </ul>
-          <p>Interact with the frame telemetry and scoring model in <a href="/demos/classroom-analytics/">From Classroom Video to Behavioural Insights</a>.</p>
         `,
       },
     ],
@@ -435,340 +489,78 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     ],
   },
   {
-    id: 'enterprise-pms-innovation-analytics',
-    title: 'Compelion: Enterprise Strategy & Project Platform',
+    id: 'enterprise-json-query-enhancer',
+    title: 'Spark ETL Config & Validation Compiler',
     summary:
-      'Live multi-tenant management platform connecting executive strategic briefs to department execution, Statistical Process Control metrics, risk escalation, and bilingual insights.',
+      'Turns analyst mapping spreadsheets into validated 7-stage Apache Spark configuration manifests and safely patches new tables into live workflows without hand-editing JSON.',
     shortDesc:
-      'Live enterprise platform at compelion.com featuring Microsoft Azure MSAL SSO, a 6-level org hierarchy, 5 Gemini planning workflows, SPC analytics, and an English/Arabic CMS.',
-    cardHighlight: 'Live multi-tenant enterprise platform at compelion.com',
-    categories: ['Web Platforms & SaaS', 'Data & Pipelines', 'AI & Agents', 'Workflow & Automation'],
-    searchTerms: ['compelion', 'pmo', 'azure msal', 'sso', 'spc', 'analytics', 'rbac', 'bilingual cms', 'strategy'],
-    domain: 'Enterprise Project Governance, Process Analytics & Microsoft SSO',
-    technologies: [
-      'Django 4.2 / DRF',
-      'React 18 / Redux Toolkit',
-      'PostgreSQL',
-      'Azure MSAL OAuth 2.0',
-      'Google Gemini API',
-      'FLAML AutoML',
-      'Django Channels',
-      'Excalidraw',
-      'Stripe API',
-    ],
-    maturity: 'Production Deployment',
-    websiteUrl: 'https://compelion.com',
-    starSummary: {
-      situation:
-        'Enterprise leadership and PMO teams struggled to connect high-level strategic plans to departmental task execution, Statistical Process Control metrics, and blocker escalation across spreadsheets.',
-      task:
-        'Architect and ship a governed multi-tenant strategy and operations platform with Azure SSO, AI planning assistance, real-time collaboration, and bilingual executive publishing.',
-      action:
-        'Built the Django REST + PostgreSQL backend and React 18 frontend modeling a 6-level organizational hierarchy, 3 RBAC tiers, Azure MSAL SSO, 5 Gemini workflows, SPC and FLAML analytics, WebSocket/Excalidraw rooms, and an English/Arabic CMS.',
-      result:
-        'Launched live in production as a client-facing enterprise product at https://compelion.com with Swagger/OpenAPI docs, Stripe billing, and unified visibility from executive strategy to departmental execution.',
-    },
-    deliveredCapabilities: [
-      '6-level nested organizational model (Organizations, Divisions, Departments, Strategic Themes, Teams, Roles) governed by 3 RBAC tiers.',
-      'Microsoft Azure MSAL OAuth 2.0 and Google SSO integration alongside Stripe subscription management.',
-      '5 structured Gemini workflows (Problem Statement, Idea Generator, Task Breakdown, Scorecard, Executive Report) turning briefs into trackable execution.',
-      'Statistical Process Control (SPC) charts, Cost-Benefit Analysis (CBA), FLAML forecasts, automated risk matrix escalations, live Excalidraw collaboration, and EN/AR publishing.',
-    ],
-    relatedIds: ['autonomous-social-content-engine', 'power-apps-leave-expense-portal'],
-    relatedCapabilityIds: ['ai-strategy-advisory', 'enterprise-systems-integration', 'data-intelligence-decision-support'],
-    sections: [
-      {
-        title: 'Multi-Tenant Governance & Microsoft Identity',
-        contentHtml: `
-          <p>Live at <a href="https://compelion.com" target="_blank" rel="noopener noreferrer">compelion.com</a>, Compelion unifies executive planning and operational delivery under enterprise governance, supporting Microsoft Azure MSAL SSO, Google OAuth 2.0, and role-scoped access across six organizational levels.</p>
-        `,
-      },
-      {
-        title: 'Decision Support, AI Breakdown & Collaboration',
-        contentHtml: `
-          <ul>
-            <li><strong>Structured AI Planning:</strong> Five dedicated Gemini workflows decompose strategic briefs into department milestones, tasks, and risk-monitored scorecards.</li>
-            <li><strong>Quantitative Process Control:</strong> Built-in SPC charts, Cost-Benefit Analysis, and FLAML forecasting surface delivery variance before deadlines slip.</li>
-            <li><strong>Collaborative Workspaces & Bilingual CMS:</strong> Pairs WebSocket chat and embedded Excalidraw whiteboards with an English/Arabic insights publishing system.</li>
-          </ul>
-        `,
-      },
-    ],
-  },
-  {
-    id: 'autonomous-social-content-engine',
-    title: 'Executive LinkedIn & Podcast Automation Engine',
-    summary:
-      'Consolidates a 10+ hour/week manual executive publishing workflow into one human-reviewed 5-day bilingual queue with automated research, audio generation, and LinkedIn scheduling.',
-    shortDesc:
-      'Replaces fragmented research and publishing tools with one Django operations console scheduling a 5-day English/Arabic queue of posts, chart-backed articles, TTS podcasts, and comment workflows.',
-    cardHighlight: 'Automates 10+ hr/wk manual publishing into 1 approval queue',
-    categories: ['Workflow & Automation', 'AI & Agents'],
+      'Automates Spark ETL JSON configuration and SQL generation from mapping workbooks while protecting existing flows with an Incremental Schema Enhancer and 10 pre-flight structural checks.',
+    cardHighlight: 'Config & SQL compiler · 10 pre-flight checks',
+    categories: ['Data & Pipelines', 'Workflow & Automation', 'AI & Agents'],
     searchTerms: [
-      'linkedin',
-      'automation',
-      'podcast',
-      'bilingual',
-      'newsletter',
-      'django-q2',
-      'oauth',
-      'reduce administrative workload',
-    ],
-    domain: 'Executive Publishing Operations, Multi-Agent Research & OAuth Integration',
-    technologies: [
-      'Django 3.2',
-      'OpenAI Responses API',
-      'PyAutoGen',
-      'ChromaDB',
-      'Django-Q2',
-      'LinkedIn OAuth 2.0',
-      'OpenAI TTS / PyDub',
-      'Gmail API',
-    ],
-    maturity: 'Client Delivery',
-    starSummary: {
-      situation:
-        'An executive consulting team spent over 10 hours weekly researching topics, writing English and Arabic posts and deep articles, recording audio, sending newsletters, and managing LinkedIn comments.',
-      task:
-        'Consolidate research, bilingual drafting, audio/newsletter production, and official LinkedIn API scheduling behind one human-reviewed operations dashboard.',
-      action:
-        'Built a Django console with OpenAI search + ChromaDB + PyAutoGen research, a midnight Django-Q2 5-day lookahead queue, dual-speaker PyDub podcasts, Gmail newsletters, and LinkedIn OAuth comment chains.',
-      result:
-        'Shifted operators from blank-page writing to approving pre-built 5-day bilingual queues on a single database-backed scheduler requiring no extra Redis infrastructure.',
-    },
-    measuredOutcomes: [
-      'Consolidated a 10+ hour/week manual research, bilingual drafting, and multi-channel publishing workflow into a single human-reviewed 5-day approval queue (human editorial review retained).',
-    ],
-    deliveredCapabilities: [
-      'Daily midnight Django-Q2 scheduler pre-populates a rolling 5-day English and Arabic content queue for human approval.',
-      'Research pipeline pairs OpenAI web search, BeautifulSoup scraping, ChromaDB context, and ApexCharts/Mermaid visuals.',
-      'Generates alternating two-speaker English/Arabic podcasts (OpenAI TTS + PyDub) and Gmail subscriber newsletters with signed unsubscribe links.',
-      'Official LinkedIn OAuth 2.0 integration monitors 60-day token health and runs duplicate-guarded 3-step comment chains linking back to compelion.com insights.',
-    ],
-    relatedIds: ['enterprise-pms-innovation-analytics', 'multilingual-customer-support-copilot'],
-    relatedCapabilityIds: ['business-process-automation', 'ai-implementation-engineering'],
-    sections: [
-      {
-        title: 'Editorial Consolidation & Lookahead Queue',
-        contentHtml: `
-          <p>Coordinating separate writing, design, podcast, and social scheduling tools consumed entire workdays. By pre-generating today plus four upcoming weekdays every midnight via database-backed <strong>Django-Q2</strong>, stakeholders open a pre-populated queue ready for final review without running a separate Redis broker.</p>
-        `,
-      },
-      {
-        title: 'Official API Compliance & Token Hygiene',
-        contentHtml: `
-          <p>Publishes strictly through official LinkedIn OAuth 2.0 APIs across personal and company pages, alerts admins prior to 60-day OAuth token expiration, cross-links related <a href="https://compelion.com" target="_blank" rel="noopener noreferrer">compelion.com</a> articles, and applies answered-ID deduplication across follow-up comment replies.</p>
-        `,
-      },
-    ],
-  },
-  {
-    id: 'docuchat-enterprise-agentic-rag',
-    title: 'Private Contract & Policy Intelligence System',
-    summary:
-      'Private on-premise document Q&A workspace enabling legal, finance, and HR teams to cross-examine 200+ page contracts and policy manuals with filename and page citations.',
-    shortDesc:
-      'Answers complex compliance and clause-comparison questions across 200+ page PDFs completely locally using Ollama and ChromaDB, enforcing filename and page citations on every answer.',
-    cardHighlight: '100% local execution · Filename & page citation links',
-    categories: ['AI & Agents', 'Data & Pipelines'],
-    searchTerms: [
-      'contract analysis',
-      'policy manual',
-      'legal',
-      'hr',
-      'rag',
-      'local llm',
-      'ollama',
-      'citations',
-      'on-premise',
-      'process financial documents',
-      'reduce administrative workload',
-    ],
-    domain: 'Private Document Intelligence, Legal/HR Compliance & Cited Local RAG',
-    technologies: [
-      'Ollama (Llama 3.1, Mistral)',
-      'ChromaDB',
-      'Sentence Transformers (all-MiniLM-L6-v2)',
-      'PyPDF2',
-      'Pydantic',
-      'FastAPI',
-      'Django',
-      'Streamlit',
-    ],
-    maturity: 'Client Delivery',
-    starSummary: {
-      situation:
-        'Legal, HR, and administration teams spent hours searching across 200+ page vendor contracts and policy manuals while strict confidentiality rules prohibited uploading agreements to cloud chatbots.',
-      task:
-        'Deliver a strictly local multi-document Q&A workspace supporting multi-PDF clause comparison with verifiable document and page attribution.',
-      action:
-        'Built an overlapping PyPDF2 chunker preserving section headings and page numbers in ChromaDB, paired with local Ollama inference, Pydantic citation contracts, and dual FastAPI/Streamlit and Django deployments.',
-      result:
-        'Enabled second-level clause lookup across 200+ page manuals with zero external cloud exposure, enforced filename/page citations, and persistent audit bookmarks.',
-    },
-    deliveredCapabilities: [
-      'Executes 100% on local infrastructure via Ollama (Llama 3.1, Mistral), ChromaDB, and all-MiniLM-L6-v2 embeddings with zero external document uploads.',
-      'Supports multi-document selection so teams compare SLA obligations and policy clauses across multiple PDFs in one query.',
-      'Pydantic output schema enforces that source document filenames and page numbers accompany every generated statement (structural citation formatting; human legal review remains required for high-stakes clauses).',
-      'Delivered in both lightweight FastAPI + Streamlit and multi-user Django editions with saved clause bookmarks.',
-    ],
-    relatedIds: ['mapping-to-sql-gemma', 'multilingual-customer-support-copilot'],
-    relatedCapabilityIds: ['security-governance', 'ai-implementation-engineering', 'ai-strategy-advisory'],
-    sections: [
-      {
-        title: 'Privacy & Auditability Requirements',
-        contentHtml: `
-          <p>Legal and HR reviewers cannot verify unattributed summaries or upload sensitive vendor agreements to public LLM endpoints. Preserving exact section headings and page numbers on every chunk inside local <code>ChromaDB</code> collections ensures reviewers jump straight to the underlying clause in seconds.</p>
-        `,
-      },
-      {
-        title: 'Dual Deployment Options',
-        contentHtml: `
-          <ul>
-            <li><strong>Single-Team Mode (FastAPI + Streamlit):</strong> Lightweight setup for immediate PDF indexing and side-by-side contract review.</li>
-            <li><strong>Enterprise Multi-User Mode (Django):</strong> Adds user authentication, persistent conversation history, and saved bookmarks for recurring audits.</li>
-          </ul>
-        `,
-      },
-    ],
-  },
-  {
-    id: 'power-apps-leave-expense-portal',
-    title: 'Leave & Expense Approval Portal',
-    summary:
-      'Internal Power Apps and Power Automate system for ~400 staff that replaced email threads and Excel reconciliation, cutting approval turnaround from days to ~1 day.',
-    shortDesc:
-      'Governs staff leave and expense workflows inside Microsoft 365 using 5 delegation-safe indexed SharePoint Lists, Teams Adaptive Card approvals with 48-hour escalations, Entra ID security, and Power BI.',
-    cardHighlight: '~400 staff · Turnaround cut from days to ~1 day',
-    categories: ['Microsoft & Power Platform', 'Workflow & Automation'],
-    searchTerms: [
-      'power apps',
-      'power automate',
-      'sharepoint',
-      'power bi',
-      'teams',
-      'approvals',
-      'entra id',
-      'expense',
-      'automate employee requests',
+      'etl',
+      'spark',
+      'dag',
+      'data pipeline',
+      'schema',
+      'excel',
+      'gemini',
+      'flask',
       'reduce administrative workload',
       'process financial documents',
     ],
-    domain: 'Microsoft Power Platform, SharePoint Scalability & Approval Automation',
+    domain: 'Enterprise Data Engineering & Automated ETL Configuration',
     technologies: [
-      'Microsoft Power Apps (Canvas)',
-      'Power Fx',
-      'Microsoft Power Automate',
-      'SharePoint Lists',
-      'Power BI',
-      'Microsoft Teams Adaptive Cards',
-      'Microsoft Entra ID',
+      'Google Gemini 2.0 / 2.5 Flash',
+      'Python',
+      'Flask REST API',
+      'Pandas',
+      'Apache Spark DAG JSON',
+      'AST & JSON Schema Validation',
+      'ANSI SQL',
     ],
     maturity: 'Client Delivery',
-    demoUrl: '/demos/m365-power-platform/#sharepoint',
-    demoTitle: 'From Manual Workflows to Automated Operations',
+    demoUrl: '/demos/spark-etl-compiler/',
+    demoTitle: 'From Mapping Documents to Data Pipelines',
     demoDesc:
-      'Inspect the 5 delegation-safe SharePoint Lists, step through normal approvals vs. 48-hour escalations, and test Try/Catch admin error alerts.',
-    demoMechanism: 'architecture-reconstruction',
+      'Compile synthetic mapping spreadsheets into 7-stage Spark SQL and downloadable DAG JSON manifests, or test Incremental Patch mode directly in your browser.',
+    demoMechanism: 'browser-compiler',
     demoDisclosure:
-      'Architectural reconstruction using sample records to replicate the delivered 5-list SharePoint schema, Power Automate approvals, and Try/Catch scopes without exposing confidential client Microsoft 365 tenant data.',
+      'Runs a deterministic client-side pipeline compiler in your browser over sample mapping tables without connecting to an external Spark cluster.',
     starSummary: {
       situation:
-        'Roughly 400 staff submitted leave and expense requests across scattered emails and shared Excel sheets, causing lost approvals and hours of manual HR reconciliation.',
+        'Enterprise migration teams typically spent 2 to 4 weeks hand-writing multi-stage Spark DAG JSON configuration files and risked regression failures whenever analysts added new source tables mid-project.',
       task:
-        'Build a self-serve portal inside Microsoft 365 enforcing duplicate checks, manager approvals, strict item-level privacy, and turnaround visibility.',
+        'Deliver a self-serve configuration compiler generating validated 7-stage Spark DAG manifests and SQL from spreadsheets while safely delta-patching schema updates (without replacing the underlying Spark cluster runtime).',
       action:
-        'Modeled 5 normalized SharePoint Lists indexed early past 5,000 items, built a role-based Canvas App, automated Teams Adaptive Card approvals with 48-hour escalation under Service Account Connection References, and embedded Power BI.',
+        'Built a Python/Flask service combining Gemini Flash extraction with Pandas parsing, deterministic 7-stage DAG assembly, Incremental Schema patching, and 10 pre-flight structural checks within a 6 to 8 day sprint.',
       result:
-        'Reduced average approval turnaround from days to ~1 day across ~400 staff, removed manual HR reconciliation, and handed over admin checklists and champion training.',
+        'Eliminated manual Spark JSON authoring, caught broken column references pre-cluster, and handed over the repository and setup runbook via live walkthrough.',
     },
-    measuredOutcomes: [
-      'Client-reported operational result: reduced manager approval turnaround from several days to roughly 1 day across ~400 Microsoft 365 users.',
-      'Eliminated manual HR Excel reconciliation via automated audit logging and Teams-embedded Power BI reporting.',
-    ],
     deliveredCapabilities: [
-      '5 relational SharePoint Lists (Requests, Employees, Departments, Request Types, Audit/Log) with Status, Employee, and Created indexed ahead of 5,000 items.',
-      'Actionable Microsoft Teams Adaptive Cards and Outlook emails with automated 48-hour reminders and next-level escalation.',
-      'Try/Catch Power Automate error scopes under Service Account Connection References prevent broken flows during staff turnover.',
-      'Entra ID security groups paired with item-level permissions keep requests private to the requester, manager, and HR.',
+      'Compiles Excel/CSV mapping sheets into standardized 7-stage Spark DAG JSON manifests in seconds.',
+      'Incremental Schema Enhancer patches newly added tables or columns into existing DAG configs without modifying verified upstream flows.',
+      '10 automated pre-flight validation checks verify DAG acyclicity, flow ordering, column bindings, and SQL syntax before cluster runs.',
+      'Partition scoping (Stage 1), parallel extraction (Stages 2 to 5), unified SQL joins with COALESCE handling (Stage 6), and target load (Stage 7).',
     ],
-    relatedIds: ['canvas-app-performance-rescue', 'dataverse-hr-onboarding-tracker', 'copilot-studio-hr-it-policy-bot'],
-    relatedCapabilityIds: ['enterprise-systems-integration', 'business-process-automation', 'ai-enablement-adoption'],
+    relatedIds: ['mapping-to-sql-gemma', 'eu-dealflow-crm-sync-engine'],
+    relatedCapabilityIds: ['data-intelligence-decision-support', 'solution-architecture-delivery'],
     sections: [
       {
-        title: 'Data-First Design Past SharePoint Thresholds',
+        title: 'Operational Bottleneck & Rapid Delivery Scope',
         contentHtml: `
-          <p>Before designing Canvas App screens, the underlying data layer was modeled across five normalized SharePoint Lists with Lookup and Choice columns, indexing <code>Status</code>, <code>Employee</code>, and <code>Created</code> up front so queries stay delegation-safe past SharePoint's 5,000-item threshold.</p>
+          <p>After automating individual SQL queries, data engineering teams needed full multi-stage Apache Spark orchestration manifests and a low-risk way to append newly requested source tables without rewriting tested production JSON by hand. Built over a focused 6 to 8 day sprint, this compiler generates cluster-ready manifests directly from mapping workbooks.</p>
         `,
       },
       {
-        title: 'Governance, Resilience & Adoption Handover',
+        title: 'Architecture & Safety Gates',
         contentHtml: `
-          <p>Shipped via <code>Dev -&gt; Test -&gt; Prod</code> Managed Solutions alongside plain-language guides, admin checklists, and champion training. Step through the schema and Try/Catch recovery flow in Tab 2 of <a href="/demos/m365-power-platform/#sharepoint">From Manual Workflows to Automated Operations</a>.</p>
-        `,
-      },
-    ],
-  },
-  {
-    id: 'dataverse-hr-onboarding-tracker',
-    title: 'Employee Onboarding Tracker',
-    summary:
-      'Model-Driven Power App on Microsoft Dataverse that automatically assigns Day-1 HR, IT, and hiring-manager tasks and tracks completion without chase emails.',
-    shortDesc:
-      'Replaces fragmented spreadsheets across HR, IT, and hiring managers with a 4-table 1:N Dataverse application that seeds template tasks, alerts owners in Teams, sends overdue digests, and auto-closes completed cases.',
-    cardHighlight: 'Automated Day-1 HR, IT & manager task handoffs',
-    categories: ['Microsoft & Power Platform', 'Workflow & Automation'],
-    searchTerms: [
-      'dataverse',
-      'model-driven app',
-      'hr onboarding',
-      'it provisioning',
-      'power automate',
-      'business rules',
-      'automate employee requests',
-      'reduce administrative workload',
-    ],
-    domain: 'HR & IT Onboarding Automation on Microsoft Dataverse',
-    technologies: [
-      'Microsoft Dataverse',
-      'Model-Driven Power Apps',
-      'Dataverse Business Rules',
-      'Microsoft Power Automate',
-      'Microsoft Teams',
-      'Business Unit Security Roles',
-    ],
-    maturity: 'Client Delivery',
-    demoUrl: '/demos/m365-power-platform/#dataverse',
-    demoTitle: 'From Manual Workflows to Automated Operations',
-    demoDesc:
-      'Inspect the 4-table 1:N Dataverse schema (Employee, Onboarding Case, Task, Task Template) and task automation lifecycle in Tab 3.',
-    demoMechanism: 'architecture-reconstruction',
-    demoDisclosure:
-      'Architectural reconstruction using sample onboarding entities to demonstrate the 4-table Dataverse model and Power Automate lifecycle while keeping confidential client tenant structures private.',
-    starSummary: {
-      situation:
-        'HR, IT, and hiring managers managed new-hire checklists independently across emails and trackers, leading to missed Day-1 laptop setups and constant status chasing.',
-      task:
-        'Create one structured system assigning role-specific onboarding tasks automatically with clear overdue visibility and Business Unit privacy.',
-      action:
-        'Designed a 4-table 1:N Dataverse schema (Employee, Onboarding Case, Task, Task Template) with Business Rules, role-scoped views, Business Unit security roles, and Power Automate task expansion/digest/auto-close flows.',
-      result:
-        'Gave HR, IT, and managers a single source of truth for every hire and shipped cleanly via Dev/Test/Prod Managed Solutions.',
-    },
-    deliveredCapabilities: [
-      '4-table 1:N Dataverse data model connecting Employee, Onboarding Case, Task, and reusable Task Template records.',
-      'Dataverse Business Rules enforce conditional fields and start-date SLA offsets directly at the data layer.',
-      'Power Automate seeds Day-1 HR/IT/manager tasks on case creation, posts Teams notifications, sends Outlook overdue digests, and auto-closes finished cases.',
-      'Business Unit security roles isolate confidential HR records across standard staff, managers, and HR admins.',
-    ],
-    relatedIds: ['power-apps-leave-expense-portal', 'copilot-studio-hr-it-policy-bot'],
-    relatedCapabilityIds: ['enterprise-systems-integration', 'business-process-automation'],
-    sections: [
-      {
-        title: 'Why Dataverse & Model-Driven Over Spreadsheets',
-        contentHtml: `
-          <p>Parent-child hire tracking requires strict relational integrity and distinct department queues. Using Dataverse 1:N tables lets HR track overall case readiness while IT sees only hardware and account provisioning tasks due before Day 1.</p>
-          <p>Inspect the schema in Tab 3 of <a href="/demos/m365-power-platform/#dataverse">From Manual Workflows to Automated Operations</a>.</p>
+          <ul>
+            <li><strong>Deterministic 7-Stage Pipeline Structure:</strong> Separates execution date partition scoping, parallel dataframe extracts, multi-table null-safe joins, and target warehouse persistence.</li>
+            <li><strong>Incremental Delta Patching:</strong> Inspects existing DAG JSON manifests and appends only validated delta stages so working upstream jobs remain untouched.</li>
+            <li><strong>10 Pre-Flight Checks:</strong> Flags missing flow dependencies, alias collisions, or invalid schema references prior to expensive cluster execution.</li>
+          </ul>
+          <p>Explore both Full Pipeline and Incremental Patch compilation in <a href="/demos/spark-etl-compiler/">From Mapping Documents to Data Pipelines</a>.</p>
         `,
       },
     ],
@@ -834,70 +626,6 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         contentHtml: `
           <p>Rather than pitching a costly full rewrite, targeted formula inspection showed SharePoint itself was fast while client memory was stalled by <code>Search(AddColumns(...))</code> and per-row <code>LookUp()</code> calls inside gallery templates.</p>
           <p>Compare the exact Before vs. After Power Fx refactor in Tab 1 of <a href="/demos/m365-power-platform/#rescue">From Manual Workflows to Automated Operations</a>.</p>
-        `,
-      },
-    ],
-  },
-  {
-    id: 'copilot-studio-hr-it-policy-bot',
-    title: 'HR & IT Service Desk Policy Bot',
-    summary:
-      'Microsoft Teams agent grounded strictly in approved SharePoint policy libraries that refuses unverified answers and opens service-desk tickets via Power Automate.',
-    shortDesc:
-      'Deployed inside Microsoft Copilot Studio with 15 to 20 structured staff topics, strict SharePoint knowledge grounding, explicit refusal guardrails, and automated Power Automate service-desk ticket handoff.',
-    cardHighlight: 'Grounded Teams Q&A with ticket fallback',
-    categories: ['Microsoft & Power Platform', 'AI & Agents', 'Workflow & Automation'],
-    searchTerms: [
-      'copilot studio',
-      'teams chatbot',
-      'hr',
-      'it helpdesk',
-      'sharepoint',
-      'power automate',
-      'guardrails',
-      'handle repetitive customer enquiries',
-      'automate employee requests',
-    ],
-    domain: 'Governed Microsoft Teams Self-Service & Helpdesk Escalation',
-    technologies: [
-      'Microsoft Copilot Studio',
-      'Microsoft Teams',
-      'SharePoint Knowledge Sources',
-      'Microsoft Power Automate',
-      'Microsoft Entra ID',
-    ],
-    maturity: 'Client Delivery',
-    demoUrl: '/demos/m365-power-platform/#dataverse',
-    demoTitle: 'From Manual Workflows to Automated Operations',
-    demoDesc:
-      'Test approved SharePoint policy responses vs. refusal guardrails and automated service-desk ticket handoff in Tab 3.',
-    demoMechanism: 'architecture-reconstruction',
-    demoDisclosure:
-      'Interactive sample conversation flow reconstructing the SharePoint grounding, refusal guardrail, and Power Automate ticket fallback while keeping internal client policy documents confidential.',
-    starSummary: {
-      situation:
-        'HR and IT teams fielded repetitive Teams messages asking questions already answered in SharePoint PDFs, while compliance banned ungrounded generative answers.',
-      task:
-        'Publish an in-Teams policy assistant strictly bound to approved SharePoint documents with seamless ticket escalation for uncovered edge cases.',
-      action:
-        'Built 15 to 20 Copilot Studio topics grounded strictly in approved SharePoint libraries, disabled open-web fallback, connected a Power Automate ticket creation flow, and reviewed unanswered query logs post-launch.',
-      result:
-        'Delivered 24/7 in-Teams policy answers designed to refuse uncovered questions and escalate to service-desk tickets, while logging unanswered gaps for systematic policy updates.',
-    },
-    deliveredCapabilities: [
-      '15 to 20 high-frequency topics (leave rules, expense receipts, hardware requests, access resets) inside Microsoft Teams.',
-      'Explicit refusal behavior prevents policy fabrication outside approved SharePoint sources.',
-      'Power Automate fallback logs a service-desk ticket under Service Account credentials containing user identity and chat transcript.',
-      'Post-launch optimization cadence turning unanswered query logs into SharePoint SOP updates.',
-    ],
-    relatedIds: ['dataverse-hr-onboarding-tracker', 'docuchat-enterprise-agentic-rag'],
-    relatedCapabilityIds: ['ai-enablement-adoption', 'enterprise-systems-integration', 'security-governance'],
-    sections: [
-      {
-        title: 'Strict Grounding & Human Fallback',
-        contentHtml: `
-          <p>When an employee asks about an uncovered policy exception, the bot explicitly states that approved SharePoint documentation does not cover the rule and triggers a Power Automate flow to log a pre-filled helpdesk ticket instead of guessing.</p>
-          <p>Try both grounded answers and the refusal-to-ticket fallback in Tab 3 of <a href="/demos/m365-power-platform/#dataverse">From Manual Workflows to Automated Operations</a>.</p>
         `,
       },
     ],
@@ -970,6 +698,73 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         contentHtml: `
           <p>Before automating replies blindly, a structured 6-candidate ROI Opportunity Map isolated high-frequency NL/DE/EN ticket drafting from high-risk autonomous refunds. Webhook dispatch stays configurable inside <strong>n8n</strong>, while non-negotiable safety and citation checks execute deterministically in <strong>Python</strong>.</p>
           <p>Open the interactive workbench in <a href="/demos/support-copilot/">Explore Demo</a>.</p>
+        `,
+      },
+    ],
+  },
+  {
+    id: 'autonomous-social-content-engine',
+    title: 'Executive LinkedIn & Podcast Automation Engine',
+    summary:
+      'Consolidates a 10+ hour/week manual executive publishing workflow into one human-reviewed 5-day bilingual queue with automated research, audio generation, and LinkedIn scheduling.',
+    shortDesc:
+      'Replaces fragmented research and publishing tools with one Django operations console scheduling a 5-day English/Arabic queue of posts, chart-backed articles, TTS podcasts, and comment workflows.',
+    cardHighlight: 'Automates 10+ hr/wk manual publishing into 1 approval queue',
+    categories: ['Workflow & Automation', 'AI & Agents'],
+    searchTerms: [
+      'linkedin',
+      'automation',
+      'podcast',
+      'bilingual',
+      'newsletter',
+      'django-q2',
+      'oauth',
+      'reduce administrative workload',
+    ],
+    domain: 'Executive Publishing Operations, Multi-Agent Research & OAuth Integration',
+    technologies: [
+      'Django 3.2',
+      'OpenAI Responses API',
+      'PyAutoGen',
+      'ChromaDB',
+      'Django-Q2',
+      'LinkedIn OAuth 2.0',
+      'OpenAI TTS / PyDub',
+      'Gmail API',
+    ],
+    maturity: 'Client Delivery',
+    starSummary: {
+      situation:
+        'An executive consulting team spent over 10 hours weekly researching topics, writing English and Arabic posts and deep articles, recording audio, sending newsletters, and managing LinkedIn comments.',
+      task:
+        'Consolidate research, bilingual drafting, audio/newsletter production, and official LinkedIn API scheduling behind one human-reviewed operations dashboard.',
+      action:
+        'Built a Django console with OpenAI search + ChromaDB + PyAutoGen research, a midnight Django-Q2 5-day lookahead queue, dual-speaker PyDub podcasts, Gmail newsletters, and LinkedIn OAuth comment chains.',
+      result:
+        'Shifted operators from blank-page writing to approving pre-built 5-day bilingual queues on a single database-backed scheduler requiring no extra Redis infrastructure.',
+    },
+    measuredOutcomes: [
+      'Consolidated a 10+ hour/week manual research, bilingual drafting, and multi-channel publishing workflow into a single human-reviewed 5-day approval queue (human editorial review retained).',
+    ],
+    deliveredCapabilities: [
+      'Daily midnight Django-Q2 scheduler pre-populates a rolling 5-day English and Arabic content queue for human approval.',
+      'Research pipeline pairs OpenAI web search, BeautifulSoup scraping, ChromaDB context, and ApexCharts/Mermaid visuals.',
+      'Generates alternating two-speaker English/Arabic podcasts (OpenAI TTS + PyDub) and Gmail subscriber newsletters with signed unsubscribe links.',
+      'Official LinkedIn OAuth 2.0 integration monitors 60-day token health and runs duplicate-guarded 3-step comment chains linking back to compelion.com insights.',
+    ],
+    relatedIds: ['enterprise-pms-innovation-analytics', 'multilingual-customer-support-copilot'],
+    relatedCapabilityIds: ['business-process-automation', 'ai-implementation-engineering'],
+    sections: [
+      {
+        title: 'Editorial Consolidation & Lookahead Queue',
+        contentHtml: `
+          <p>Coordinating separate writing, design, podcast, and social scheduling tools consumed entire workdays. By pre-generating today plus four upcoming weekdays every midnight via database-backed <strong>Django-Q2</strong>, stakeholders open a pre-populated queue ready for final review without running a separate Redis broker.</p>
+        `,
+      },
+      {
+        title: 'Official API Compliance & Token Hygiene',
+        contentHtml: `
+          <p>Publishes strictly through official LinkedIn OAuth 2.0 APIs across personal and company pages, alerts admins prior to 60-day OAuth token expiration, cross-links related <a href="https://compelion.com" target="_blank" rel="noopener noreferrer">compelion.com</a> articles, and applies answered-ID deduplication across follow-up comment replies.</p>
         `,
       },
     ],
@@ -1113,6 +908,134 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
     ],
   },
   {
+    id: 'dataverse-hr-onboarding-tracker',
+    title: 'Employee Onboarding Tracker',
+    summary:
+      'Model-Driven Power App on Microsoft Dataverse that automatically assigns Day-1 HR, IT, and hiring-manager tasks and tracks completion without chase emails.',
+    shortDesc:
+      'Replaces fragmented spreadsheets across HR, IT, and hiring managers with a 4-table 1:N Dataverse application that seeds template tasks, alerts owners in Teams, sends overdue digests, and auto-closes completed cases.',
+    cardHighlight: 'Automated Day-1 HR, IT & manager task handoffs',
+    categories: ['Microsoft & Power Platform', 'Workflow & Automation'],
+    searchTerms: [
+      'dataverse',
+      'model-driven app',
+      'hr onboarding',
+      'it provisioning',
+      'power automate',
+      'business rules',
+      'automate employee requests',
+      'reduce administrative workload',
+    ],
+    domain: 'HR & IT Onboarding Automation on Microsoft Dataverse',
+    technologies: [
+      'Microsoft Dataverse',
+      'Model-Driven Power Apps',
+      'Dataverse Business Rules',
+      'Microsoft Power Automate',
+      'Microsoft Teams',
+      'Business Unit Security Roles',
+    ],
+    maturity: 'Client Delivery',
+    demoUrl: '/demos/m365-power-platform/#dataverse',
+    demoTitle: 'From Manual Workflows to Automated Operations',
+    demoDesc:
+      'Inspect the 4-table 1:N Dataverse schema (Employee, Onboarding Case, Task, Task Template) and task automation lifecycle in Tab 3.',
+    demoMechanism: 'architecture-reconstruction',
+    demoDisclosure:
+      'Architectural reconstruction using sample onboarding entities to demonstrate the 4-table Dataverse model and Power Automate lifecycle while keeping confidential client tenant structures private.',
+    starSummary: {
+      situation:
+        'HR, IT, and hiring managers managed new-hire checklists independently across emails and trackers, leading to missed Day-1 laptop setups and constant status chasing.',
+      task:
+        'Create one structured system assigning role-specific onboarding tasks automatically with clear overdue visibility and Business Unit privacy.',
+      action:
+        'Designed a 4-table 1:N Dataverse schema (Employee, Onboarding Case, Task, Task Template) with Business Rules, role-scoped views, Business Unit security roles, and Power Automate task expansion/digest/auto-close flows.',
+      result:
+        'Gave HR, IT, and managers a single source of truth for every hire and shipped cleanly via Dev/Test/Prod Managed Solutions.',
+    },
+    deliveredCapabilities: [
+      '4-table 1:N Dataverse data model connecting Employee, Onboarding Case, Task, and reusable Task Template records.',
+      'Dataverse Business Rules enforce conditional fields and start-date SLA offsets directly at the data layer.',
+      'Power Automate seeds Day-1 HR/IT/manager tasks on case creation, posts Teams notifications, sends Outlook overdue digests, and auto-closes finished cases.',
+      'Business Unit security roles isolate confidential HR records across standard staff, managers, and HR admins.',
+    ],
+    relatedIds: ['power-apps-leave-expense-portal', 'copilot-studio-hr-it-policy-bot'],
+    relatedCapabilityIds: ['enterprise-systems-integration', 'business-process-automation'],
+    sections: [
+      {
+        title: 'Why Dataverse & Model-Driven Over Spreadsheets',
+        contentHtml: `
+          <p>Parent-child hire tracking requires strict relational integrity and distinct department queues. Using Dataverse 1:N tables lets HR track overall case readiness while IT sees only hardware and account provisioning tasks due before Day 1.</p>
+          <p>Inspect the schema in Tab 3 of <a href="/demos/m365-power-platform/#dataverse">From Manual Workflows to Automated Operations</a>.</p>
+        `,
+      },
+    ],
+  },
+  {
+    id: 'copilot-studio-hr-it-policy-bot',
+    title: 'HR & IT Service Desk Policy Bot',
+    summary:
+      'Microsoft Teams agent grounded strictly in approved SharePoint policy libraries that refuses unverified answers and opens service-desk tickets via Power Automate.',
+    shortDesc:
+      'Deployed inside Microsoft Copilot Studio with 15 to 20 structured staff topics, strict SharePoint knowledge grounding, explicit refusal guardrails, and automated Power Automate service-desk ticket handoff.',
+    cardHighlight: 'Grounded Teams Q&A with ticket fallback',
+    categories: ['Microsoft & Power Platform', 'AI & Agents', 'Workflow & Automation'],
+    searchTerms: [
+      'copilot studio',
+      'teams chatbot',
+      'hr',
+      'it helpdesk',
+      'sharepoint',
+      'power automate',
+      'guardrails',
+      'handle repetitive customer enquiries',
+      'automate employee requests',
+    ],
+    domain: 'Governed Microsoft Teams Self-Service & Helpdesk Escalation',
+    technologies: [
+      'Microsoft Copilot Studio',
+      'Microsoft Teams',
+      'SharePoint Knowledge Sources',
+      'Microsoft Power Automate',
+      'Microsoft Entra ID',
+    ],
+    maturity: 'Client Delivery',
+    demoUrl: '/demos/m365-power-platform/#dataverse',
+    demoTitle: 'From Manual Workflows to Automated Operations',
+    demoDesc:
+      'Test approved SharePoint policy responses vs. refusal guardrails and automated service-desk ticket handoff in Tab 3.',
+    demoMechanism: 'architecture-reconstruction',
+    demoDisclosure:
+      'Interactive sample conversation flow reconstructing the SharePoint grounding, refusal guardrail, and Power Automate ticket fallback while keeping internal client policy documents confidential.',
+    starSummary: {
+      situation:
+        'HR and IT teams fielded repetitive Teams messages asking questions already answered in SharePoint PDFs, while compliance banned ungrounded generative answers.',
+      task:
+        'Publish an in-Teams policy assistant strictly bound to approved SharePoint documents with seamless ticket escalation for uncovered edge cases.',
+      action:
+        'Built 15 to 20 Copilot Studio topics grounded strictly in approved SharePoint libraries, disabled open-web fallback, connected a Power Automate ticket creation flow, and reviewed unanswered query logs post-launch.',
+      result:
+        'Delivered 24/7 in-Teams policy answers designed to refuse uncovered questions and escalate to service-desk tickets, while logging unanswered gaps for systematic policy updates.',
+    },
+    deliveredCapabilities: [
+      '15 to 20 high-frequency topics (leave rules, expense receipts, hardware requests, access resets) inside Microsoft Teams.',
+      'Explicit refusal behavior prevents policy fabrication outside approved SharePoint sources.',
+      'Power Automate fallback logs a service-desk ticket under Service Account credentials containing user identity and chat transcript.',
+      'Post-launch optimization cadence turning unanswered query logs into SharePoint SOP updates.',
+    ],
+    relatedIds: ['dataverse-hr-onboarding-tracker', 'docuchat-enterprise-agentic-rag'],
+    relatedCapabilityIds: ['ai-enablement-adoption', 'enterprise-systems-integration', 'security-governance'],
+    sections: [
+      {
+        title: 'Strict Grounding & Human Fallback',
+        contentHtml: `
+          <p>When an employee asks about an uncovered policy exception, the bot explicitly states that approved SharePoint documentation does not cover the rule and triggers a Power Automate flow to log a pre-filled helpdesk ticket instead of guessing.</p>
+          <p>Try both grounded answers and the refusal-to-ticket fallback in Tab 3 of <a href="/demos/m365-power-platform/#dataverse">From Manual Workflows to Automated Operations</a>.</p>
+        `,
+      },
+    ],
+  },
+  {
     id: 'multi-country-clinical-intake-clearance',
     title: 'Multi-Country Clinical Intake & Insurance Clearance',
     summary:
@@ -1176,6 +1099,83 @@ export const PORTFOLIO_PROJECTS: ProjectRecord[] = [
         title: 'Safety Holds & Outage Resilience',
         contentHtml: `
           <p>Making payer thresholds explicit in auditable rules lets coordinators and compliance officers verify every recommendation. Simulated <code>503</code> AI outages automatically fall back to safe human queues without stalling clinic operations. Try it at <a href="/demos/clinical-intake-clearance/">Explore Demo</a>.</p>
+        `,
+      },
+    ],
+  },
+  {
+    id: 'ai-classroom-monitor',
+    title: 'Classroom Attendance & Engagement Monitor',
+    summary:
+      'Automates recorded lecture review with student attendance face matching, posture and phone distraction alerts, annotated video overlays, and a weighted behavioural engagement heuristic.',
+    shortDesc:
+      'Replaces hours of manual lecture video scrubbing by matching enrolled students, spotting physical distractions, rendering color-coded H.264 overlays, and streaming audited sessions via S3 pre-signed URLs.',
+    cardHighlight: 'Automated lecture review & distraction telemetry',
+    categories: ['AI & Agents', 'Data & Pipelines', 'Web Platforms & SaaS'],
+    searchTerms: [
+      'computer vision',
+      'video analytics',
+      'classroom',
+      'attendance',
+      'aws rekognition',
+      'opencv',
+      'django',
+      'reduce administrative workload',
+    ],
+    domain: 'Computer Vision, Cloud Media Processing & Behavioral Analytics',
+    technologies: [
+      'AWS Rekognition Video',
+      'OpenCV',
+      'MoviePy',
+      'Django 5',
+      'AWS DynamoDB',
+      'AWS S3 (Pre-Signed URLs)',
+      'SQLite',
+      'Preact / Vite',
+    ],
+    maturity: 'Client Delivery',
+    demoUrl: '/demos/classroom-analytics/',
+    demoTitle: 'From Classroom Video to Behavioural Insights',
+    demoDesc:
+      'Scrub an interactive 45-second timeline, jump to distraction events, inspect the attentiveness scoring formula, and export frame telemetry JSON.',
+    demoMechanism: 'synthetic-telemetry',
+    demoDisclosure:
+      'Uses synthetic classroom time-series telemetry and the implemented attentiveness scoring formula in your browser; zero real student footage or AWS calls occur.',
+    starSummary: {
+      situation:
+        'Training administrators had hundreds of hours of recorded classes and no scalable way to review attendance or classroom distraction patterns without manual video scrubbing.',
+      task:
+        'Create a two-step web portal where staff enroll reference photos once, upload lecture recordings, and review annotated video alongside configurable behavioural heuristics and human oversight.',
+      action:
+        'Built a Django 5 and Preact/Vite platform integrating AWS Rekognition Video (75% confidence face match), OpenCV/MoviePy video overlay rendering, separate physical posture/drowsiness and facial-expression heuristics, and DynamoDB/S3 signed streaming.',
+      result:
+        'Replaced manual lecture scrubbing with automated face matching, timestamped phone/drowsiness alerts, and HTTP Range playback across S3-hosted annotated videos for human coordinator review.',
+    },
+    deliveredCapabilities: [
+      'Matches enrolled student faces against AWS Rekognition Face Collections at a 75% confidence threshold with IoU deduplication for unrecognized visitors.',
+      'Computes a configurable 0 to 100 behavioural engagement heuristic (60% facial expression + 40% forward gaze minus phone distraction penalties) as a review indicator subject to lighting, angle, and false-positive limits, not an objective psychological measure.',
+      'Multi-frame physical drowsiness alert logic (eye closure >= 80% paired with sustained |Roll| >= 45 deg or |Pitch| >= 35 deg), kept distinct from emotion inference.',
+      'Deployment governance note: biometric emotion inference in educational institutions and workplaces is prohibited in the EU under EU AI Act Article 5(1)(f) (applicable Feb 2025, outside narrow medical/safety exceptions); physical fatigue/posture signals remain distinct under Recital 18 and still require jurisdictional legal and privacy review.',
+      'Renders H.264 overlay video stored on AWS S3 and streamed via 1-hour pre-signed URLs with DynamoDB frame telemetry.',
+    ],
+    relatedIds: ['ai-healthcare-scribe', 'ai-quiz-generation-saas'],
+    relatedCapabilityIds: ['ai-implementation-engineering', 'solution-architecture-delivery'],
+    sections: [
+      {
+        title: 'Workflow Simplification for Training Administrators',
+        contentHtml: `
+          <p>Manual lecture review creates a multi-hour bottleneck per cohort. The portal reduces administration to one-time reference photo enrollment followed by video upload, returning annotated playback and a structured session audit log.</p>
+        `,
+      },
+      {
+        title: 'Scoring Model & Cloud Video Pipeline',
+        contentHtml: `
+          <ul>
+            <li><strong>Study vs. Distraction Grouping:</strong> Distinguishes laptops and notebooks (study cues) from mobile phones and earbuds (distraction penalties).</li>
+            <li><strong>Visual Overlay Rendering:</strong> Server-side OpenCV and MoviePy pipelines composite color-coded bounding boxes cleanly into H.264 streams.</li>
+            <li><strong>Secure Media Delivery:</strong> Stores sensitive recordings privately on AWS S3, serving playback strictly via expiring 1-hour pre-signed URLs.</li>
+          </ul>
+          <p>Interact with the frame telemetry and scoring model in <a href="/demos/classroom-analytics/">From Classroom Video to Behavioural Insights</a>.</p>
         `,
       },
     ],

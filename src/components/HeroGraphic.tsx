@@ -1,83 +1,56 @@
 export function HeroGraphic() {
-  const proofStats = [
-    { value: '2', label: 'Live SaaS Products', detail: 'quizentia.com & compelion.com' },
-    { value: '8', label: 'Interactive Demos', detail: 'Try workflows in browser' },
-    { value: '16', label: 'Documented Builds', detail: 'Scope to team handover' },
-  ];
-
   const stages = [
     {
       num: '01',
-      title: 'Scope the Bottleneck',
-      desc: 'Map where manual work, handoffs, or approvals break down.',
+      title: 'Discover',
+      desc: 'Understand business processes and operational challenges.',
     },
     {
       num: '02',
-      title: 'Build vs. Buy Check',
-      desc: 'Weigh cost, privacy, and risk before writing a line of code.',
+      title: 'Evaluate',
+      desc: 'Assess opportunities, feasibility, cost and risk objectively.',
     },
     {
       num: '03',
-      title: 'Build & Integrate',
-      desc: 'Ship the AI workflow, API, or internal app end to end.',
+      title: 'Implement',
+      desc: 'Select, build and integrate appropriate technologies independently.',
     },
     {
       num: '04',
-      title: 'Roll Out & Hand Over',
-      desc: 'Train the team, leave plain-language guides, and measure use.',
+      title: 'Realise Value',
+      desc: 'Support adoption, evaluate effectiveness and refine in use.',
     },
   ];
 
   return (
-    <figure className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-        <span className="font-[var(--font-mono)] text-xs font-medium uppercase tracking-wider text-[var(--accent-bright)]">
-          Proof &amp; Delivery Flow
+    <figure className="border-t border-[var(--border-subtle)] pt-8 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
+        <span className="font-[var(--font-mono)] text-xs font-medium uppercase tracking-widest text-[var(--accent-bright)]">
+          Implementation Lifecycle
         </span>
         <span className="font-[var(--font-mono)] text-xs text-[var(--text-muted)]">
-          Tool-Agnostic Ownership
+          Technology-Agnostic Delivery
         </span>
       </div>
 
-      <div className="mb-4 grid grid-cols-3 gap-2.5">
-        {proofStats.map((stat) => (
-          <a
-            key={stat.label}
-            href="#projects"
-            className="group rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 transition-colors hover:border-[var(--accent-border)]"
-          >
-            <p className="font-[var(--font-display)] text-2xl font-medium leading-none text-[var(--accent-bright)]">
-              {stat.value}
-            </p>
-            <p className="mt-1.5 text-xs font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-bright)]">
-              {stat.label}
-            </p>
-            <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">{stat.detail}</p>
-          </a>
-        ))}
-      </div>
-
-      <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      <ol className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
         {stages.map((stage) => (
-          <li
-            key={stage.num}
-            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3"
-          >
-            <div className="mb-1 flex items-center gap-2">
-              <span className="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent-bright)]">
-                {stage.num}
-              </span>
-              <span className="font-[var(--font-display)] text-base font-medium text-[var(--text-primary)]">
+          <li key={stage.num} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-3 py-4">
+            <span className="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent-bright)]">
+              {stage.num}
+            </span>
+            <div>
+              <p className="font-[var(--font-display)] text-lg font-medium leading-snug text-[var(--text-primary)]">
                 {stage.title}
-              </span>
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">{stage.desc}</p>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{stage.desc}</p>
           </li>
         ))}
       </ol>
 
-      <figcaption className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-        I choose process fixes or standard automation whenever AI is not the right answer.
+      <figcaption className="pt-4 text-xs leading-relaxed text-[var(--text-muted)]">
+        Approach adapts to each business context, choosing process fixes or standard automation whenever AI is not the right answer.
       </figcaption>
     </figure>
   );

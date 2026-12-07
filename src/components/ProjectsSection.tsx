@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Play, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Play, Search, X } from 'lucide-react';
 import {
-  getCategoryCounts,
   getDemoIdFromUrl,
   PORTFOLIO_PROJECTS,
-  type ProjectCategory,
   type ProjectRecord,
 } from '@/data/projects';
 import { Button } from '@/components/ui/button';
@@ -16,8 +14,6 @@ import {
   trackProjectSearchSummary,
   trackProjectSelection,
 } from '@/lib/analytics';
-
-type ActiveFilter = 'All' | ProjectCategory;
 
 interface ProjectCardItemProps {
   project: ProjectRecord;
@@ -166,16 +162,11 @@ function ProjectCardItem({ project, gridPosition, listContext }: ProjectCardItem
 }
 
 export function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState<ActiveFilter>('All');
-  const [interactiveOnly, setInteractiveOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isExpanded, setIsExpanded] = useState(false);
   const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const categoryCounts = useMemo(() => getCategoryCounts(), []);
-  const interactiveProofCount = useMemo(
-    () => PORTFOLIO_PROJECTS.filter((p) => Boolean(p.demoUrl || p.websiteUrl)).length,
-    []
-  );
+  const isSearching = searchQuery.trim().length > 0;
 
   const matchesProjectQuery = (project: ProjectRecord, rawQuery: string) => {
     const tokens = rawQuery
@@ -200,40 +191,19 @@ export function ProjectsSection() {
   };
 
   const filteredProjects = useMemo(() => {
-    return PORTFOLIO_PROJECTS.filter((project) => {
-      const matchesCategory =
-        activeCategory === 'All' || project.categories.includes(activeCategory);
-      if (!matchesCategory) return false;
-      if (interactiveOnly && !project.demoUrl && !project.websiteUrl) return false;
-      return matchesProjectQuery(project, searchQuery);
-    });
-  }, [activeCategory, interactiveOnly, searchQuery]);
+    if (!isSearching) return PORTFOLIO_PROJECTS;
+    return PORTFOLIO_PROJECTS.filter((project) => matchesProjectQuery(project, searchQuery));
+  }, [isSearching, searchQuery]);
 
-  const listContext: 'default' | 'filtered' | 'search' = searchQuery.trim()
-    ? 'search'
-    : activeCategory !== 'All' || interactiveOnly
-      ? 'filtered'
-      : 'default';
-
-  const handleSelectCategory = (cat: ActiveFilter) => {
-    setActiveCategory(cat);
-    trackPortfolioEvent('project_filter', {
-      event_category: 'project_discovery',
-      event_label: cat,
-      filter_group: cat,
-    });
-  };
+  const featuredProjects = useMemo(() => PORTFOLIO_PROJECTS.slice(0, 6), []);
+  const additionalProjects = useMemo(() => PORTFOLIO_PROJECTS.slice(6), []);
 
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
     searchDebounceRef.current = setTimeout(() => {
       const q = value.trim().toLowerCase();
-      const count = PORTFOLIO_PROJECTS.filter((project) => {
-        const matchesCat = activeCategory === 'All' || project.categories.includes(activeCategory);
-        if (!matchesCat) return false;
-        return matchesProjectQuery(project, q);
-      }).length;
+      const count = PORTFOLIO_PROJECTS.filter((project) => matchesProjectQuery(project, q)).length;
       trackProjectSearchSummary(count, Boolean(q));
     }, 600);
   };
@@ -246,127 +216,112 @@ export function ProjectsSection() {
             Client-Oriented Implementations
           </p>
           <h2 className="font-[var(--font-display)] text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            Selected Work &amp; Case Studies
+            Selected Work
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-            All the projects below are client requirement based that I built independently using AI-assisted
-            development. They cover different industries, tools, and project stages, and you can filter by category,
-            search by the problem, or jump straight to live apps and demos.
+            A selection of solutions I&apos;ve designed and built across industries, from enterprise AI systems and
+            business process automation to end-to-end software products. Explore the work by business problem, industry
+            or technology.
           </p>
         </div>
 
-        {/* Discovery Controls */}
-        <div className="mt-8 flex flex-col gap-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full sm:max-w-md">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
-                aria-hidden="true"
-              />
-              <Input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search by use case, industry, or technology..."
-                aria-label="Search projects by use case, industry, or technology"
-                className="pl-9 pr-9"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => handleSearchChange('')}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-sm p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-
-            <p className="text-xs text-[var(--text-muted)]" role="status" aria-live="polite">
-              Showing {filteredProjects.length} of {PORTFOLIO_PROJECTS.length} projects
-            </p>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Optional category convenience filters"
-          >
-            <button
-              type="button"
-              onClick={() => handleSelectCategory('All')}
-              aria-pressed={activeCategory === 'All'}
-              data-analytics-manual="true"
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${activeCategory === 'All'
-                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--raw-ink-950)]'
-                : 'border-[var(--border-bold)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                }`}
-            >
-              All ({PORTFOLIO_PROJECTS.length})
-            </button>
-
-            {categoryCounts.map(({ category, count }) => (
+        {/* Search across all 16 projects */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative w-full sm:max-w-md">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Search by problem, industry or technology..."
+              aria-label="Search by problem, industry or technology"
+              className="pl-9 pr-9"
+            />
+            {searchQuery && (
               <button
-                key={category}
                 type="button"
-                onClick={() => handleSelectCategory(category)}
-                aria-pressed={activeCategory === category}
-                data-analytics-manual="true"
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${activeCategory === category
-                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--raw-ink-950)]'
-                  : 'border-[var(--border-bold)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                  }`}
+                onClick={() => handleSearchChange('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-sm p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               >
-                {category} ({count})
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-            ))}
-
-            <button
-              type="button"
-              onClick={() => setInteractiveOnly((prev) => !prev)}
-              aria-pressed={interactiveOnly}
-              data-analytics-manual="true"
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${interactiveOnly
-                ? 'border-[var(--status-success-text)] bg-[var(--status-success-text)] text-[var(--raw-ink-950)]'
-                : 'border-[var(--accent-border)] bg-[var(--bg-primary)] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                }`}
-            >
-              Live &amp; Interactive ({interactiveProofCount})
-            </button>
+            )}
           </div>
+
+          <p className="text-xs text-[var(--text-muted)]" role="status" aria-live="polite">
+            {isSearching
+              ? filteredProjects.length === 1
+                ? '1 matching project'
+                : `${filteredProjects.length} matching projects`
+              : ''}
+          </p>
         </div>
 
-        {/* Equal-Footing Project Grid */}
-        {filteredProjects.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, index) => (
-              <ProjectCardItem
-                key={project.id}
-                project={project}
-                gridPosition={index + 1}
-                listContext={listContext}
-              />
-            ))}
-          </div>
+        {isSearching ? (
+          filteredProjects.length > 0 ? (
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project, index) => (
+                <ProjectCardItem
+                  key={project.id}
+                  project={project}
+                  gridPosition={index + 1}
+                  listContext="search"
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 text-center">
+              <p className="text-sm text-[var(--text-secondary)]">No projects match your search.</p>
+              <Button variant="outline" size="sm" className="mt-4" onClick={() => handleSearchChange('')}>
+                Clear search
+              </Button>
+            </div>
+          )
         ) : (
-          <div className="mt-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 text-center">
-            <p className="text-sm text-[var(--text-secondary)]">
-              No projects match your current filter or search terms.
-            </p>
-            <Button
-              variant="outline"
-              size="sm"
-              className="mt-4"
-              onClick={() => {
-                setActiveCategory('All');
-                setInteractiveOnly(false);
-                setSearchQuery('');
-              }}
+          <>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {featuredProjects.map((project, index) => (
+                <ProjectCardItem
+                  key={project.id}
+                  project={project}
+                  gridPosition={index + 1}
+                  listContext="default"
+                />
+              ))}
+            </div>
+
+            <details
+              className="group mt-8"
+              open={isExpanded}
+              onToggle={(e) => setIsExpanded(e.currentTarget.open)}
             >
-              Reset Discovery Filters
-            </Button>
-          </div>
+              <summary className="flex cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden">
+                <span className="inline-flex items-center gap-2 rounded-md border border-[var(--border-bold)] bg-[var(--bg-card)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-bright)]">
+                  <span className="group-open:hidden">Explore all 16 projects</span>
+                  <span className="hidden group-open:inline">Show less</span>
+                  <ChevronDown
+                    className="h-4 w-4 text-[var(--accent-bright)] transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </span>
+              </summary>
+
+              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {additionalProjects.map((project, index) => (
+                  <ProjectCardItem
+                    key={project.id}
+                    project={project}
+                    gridPosition={featuredProjects.length + index + 1}
+                    listContext="default"
+                  />
+                ))}
+              </div>
+            </details>
+          </>
         )}
       </div>
     </section>

@@ -226,10 +226,15 @@ async function runBrowserChecks(baseUrl) {
     await noJsPage.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
     const noJsText = await noJsPage.locator('body').innerText();
     assert(noJsText.includes('Improving how businesses operate through AI and automation.'), 'Hero headline missing without JS');
-    assert(noJsText.includes('All the projects below are client requirement based'), 'Collective client framing missing without JS');
+    assert(noJsText.includes("A selection of solutions I've designed and built across industries"), 'Projects intro framing missing without JS');
     assert(noJsText.includes('AI Strategy & Business Advisory') && noJsText.includes('Security & Governance'), 'Capabilities pillars missing without JS');
     const cardCountNoJs = await noJsPage.locator('[data-project-id]').count();
     assert.equal(cardCountNoJs, 16, `Expected 16 project cards without JS, got ${cardCountNoJs}`);
+    await noJsPage.locator('summary', { hasText: 'Explore all 16 projects' }).click();
+    assert(
+      await noJsPage.locator('[data-project-id="enterprise-json-query-enhancer"]').isVisible(),
+      'Remaining project cards must expand natively without JS'
+    );
 
     for (const slug of [...PROJECT_SLUGS.map((s) => `/projects/${s}/`), ...DEMO_SLUGS.map((d) => `/demos/${d}/`)]) {
       const resp = await noJsPage.goto(`${baseUrl}${slug}`, { waitUntil: 'domcontentloaded' });
@@ -360,30 +365,124 @@ async function runBrowserChecks(baseUrl) {
         return origGtag.apply(this, args);
       };
     });
-    await page.getByRole('button', { name: /Microsoft & Power Platform \(4\)/ }).click();
-    assert.equal(gtagNetworkHits, 0);
-    assert.equal(await page.evaluate(() => window.__transmittedEventsWhileRejected), 0);
-    await page.getByRole('button', { name: /All \(16\)/ }).click();
-
     const searchInput = page.getByRole('searchbox');
     await searchInput.fill('Dataverse');
     await page.waitForTimeout(100);
-    assert.equal(await page.locator('[data-project-id]').count(), 1);
-    for (const businessQuery of [
-      'reduce administrative workload',
-      'automate employee requests',
-      'process financial documents',
-      'handle repetitive customer enquiries',
-      'improve existing software',
-    ]) {
-      await searchInput.fill(businessQuery);
-      await page.waitForTimeout(80);
-      const matches = await page.locator('[data-project-id]').count();
-      assert(matches >= 1, `Expected >= 1 match for business query "${businessQuery}", got ${matches}`);
-    }
+    assert.equal(gtagNetworkHits, 0);
+    assert.equal(await page.evaluate(() => window.__transmittedEventsWhileRejected), 0);
     await searchInput.fill('');
     await page.waitForTimeout(100);
-    assert.equal(await page.locator('[data-project-id]').count(), 16);
+
+    // Verify category pills are removed, curated 6 + disclosure + smart search + state restoration
+    assert.equal(
+      await page.locator('[aria-label="Optional category convenience filters"]').count(),
+      0,
+      'Category filter pills should be removed'
+    );
+    const getVisibleProjectIds = () =>
+      page
+        .locator('[data-project-id]:visible')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('data-project-id')));
+
+    assert.deepEqual(await getVisibleProjectIds(), [
+      'enterprise-pms-innovation-analytics',
+      'mapping-to-sql-gemma',
+      'power-apps-leave-expense-portal',
+      'docuchat-enterprise-agentic-rag',
+      'ai-healthcare-scribe',
+      'ai-quiz-generation-saas',
+    ]);
+    assert.equal(
+      (await page.locator('#projects [role="status"]').innerText()).trim(),
+      '',
+      'Results counter must stay hidden when no search is active'
+    );
+
+    await searchInput.fill('Dataverse');
+    await page.waitForTimeout(100);
+    assert.deepEqual(await getVisibleProjectIds(), ['dataverse-hr-onboarding-tracker']);
+    assert.equal((await page.locator('#projects [role="status"]').innerText()).trim(), '1 matching project');
+
+    await searchInput.fill('banking');
+    await page.waitForTimeout(100);
+    assert.deepEqual(await getVisibleProjectIds(), ['mapping-to-sql-gemma']);
+
+    await searchInput.fill('improve existing software');
+    await page.waitForTimeout(100);
+    assert.deepEqual(await getVisibleProjectIds(), ['canvas-app-performance-rescue']);
+
+    await searchInput.fill('automate employee requests');
+    await page.waitForTimeout(100);
+    assert.deepEqual(await getVisibleProjectIds(), [
+      'power-apps-leave-expense-portal',
+      'dataverse-hr-onboarding-tracker',
+      'copilot-studio-hr-it-policy-bot',
+    ]);
+
+    await searchInput.fill('handle repetitive customer enquiries');
+    await page.waitForTimeout(100);
+    const enquiryMatches = await getVisibleProjectIds();
+    for (const expectedId of [
+      'ai-healthcare-scribe',
+      'copilot-studio-hr-it-policy-bot',
+      'multilingual-customer-support-copilot',
+    ]) {
+      assert(enquiryMatches.includes(expectedId), `Expected ${expectedId} for enquiry query`);
+    }
+
+    await searchInput.fill('process financial documents');
+    await page.waitForTimeout(100);
+    const financialMatches = await getVisibleProjectIds();
+    for (const expectedId of [
+      'mapping-to-sql-gemma',
+      'enterprise-json-query-enhancer',
+      'docuchat-enterprise-agentic-rag',
+      'power-apps-leave-expense-portal',
+    ]) {
+      assert(financialMatches.includes(expectedId), `Expected ${expectedId} for financial document query`);
+    }
+
+    await searchInput.fill('reduce administrative workload');
+    await page.waitForTimeout(100);
+    const adminMatches = await getVisibleProjectIds();
+    assert(
+      adminMatches.includes('power-apps-leave-expense-portal') && adminMatches.includes('mapping-to-sql-gemma'),
+      'Expected workload reduction matches'
+    );
+
+    await searchInput.fill('zzzz_no_match_zzz');
+    await page.waitForTimeout(100);
+    assert.equal((await getVisibleProjectIds()).length, 0);
+    await page.getByRole('button', { name: 'Clear search' }).first().click();
+    await page.waitForTimeout(100);
+    assert.equal((await getVisibleProjectIds()).length, 6);
+    assert.equal((await page.locator('#projects [role="status"]').innerText()).trim(), '');
+
+    // Expand all 16, run WCAG AA check on expanded grid, search while expanded, then clear search and verify expanded state restores
+    await page.locator('summary', { hasText: 'Explore all 16 projects' }).click();
+    await page.waitForTimeout(100);
+    assert.equal((await getVisibleProjectIds()).length, 16);
+    assert(await page.locator('summary', { hasText: 'Show less' }).isVisible());
+
+    const axeExpanded = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const severeExpanded = axeExpanded.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+    assert.equal(
+      severeExpanded.length,
+      0,
+      `WCAG AA serious/critical violations on expanded projects grid: ${JSON.stringify(severeExpanded.map((v) => v.id))}`
+    );
+
+    await searchInput.fill('banking');
+    await page.waitForTimeout(100);
+    assert.deepEqual(await getVisibleProjectIds(), ['mapping-to-sql-gemma']);
+    await searchInput.fill('');
+    await page.waitForTimeout(100);
+    assert.equal((await getVisibleProjectIds()).length, 16, 'Clearing search must restore previously expanded state');
+    assert(await page.locator('summary', { hasText: 'Show less' }).isVisible());
+
+    await page.locator('summary', { hasText: 'Show less' }).click();
+    await page.waitForTimeout(100);
+    assert.equal((await getVisibleProjectIds()).length, 6);
 
     if (fs.existsSync(artifactDir)) {
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -445,6 +544,9 @@ async function runBrowserChecks(baseUrl) {
       await mobilePage.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
       await mobilePage.waitForTimeout(150);
       await mobilePage.screenshot({ path: path.join(artifactDir, 'verify_mobile_home.png'), fullPage: false });
+      await mobilePage.locator('#projects').scrollIntoViewIfNeeded();
+      await mobilePage.waitForTimeout(150);
+      await mobilePage.screenshot({ path: path.join(artifactDir, 'verify_mobile_grid.png'), fullPage: false });
     }
     await mobileContext.close();
 
