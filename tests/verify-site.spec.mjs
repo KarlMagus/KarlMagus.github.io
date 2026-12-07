@@ -226,7 +226,7 @@ async function runBrowserChecks(baseUrl) {
     await noJsPage.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
     const noJsText = await noJsPage.locator('body').innerText();
     assert(noJsText.includes('Improving how businesses operate through AI and automation.'), 'Hero headline missing without JS');
-    assert(noJsText.includes('All 16 projects below are client-oriented projects'), 'Collective client framing missing without JS');
+    assert(noJsText.includes('All the projects below are client requirement based'), 'Collective client framing missing without JS');
     assert(noJsText.includes('AI Strategy & Business Advisory') && noJsText.includes('Security & Governance'), 'Capabilities pillars missing without JS');
     const cardCountNoJs = await noJsPage.locator('[data-project-id]').count();
     assert.equal(cardCountNoJs, 16, `Expected 16 project cards without JS, got ${cardCountNoJs}`);
