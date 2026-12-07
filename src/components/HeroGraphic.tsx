@@ -1,24 +1,30 @@
 export function HeroGraphic() {
+  const proofStats = [
+    { value: '2', label: 'Live SaaS Products', detail: 'quizentia.com & compelion.com' },
+    { value: '8', label: 'Interactive Demos', detail: 'Try workflows in browser' },
+    { value: '16', label: 'Documented Builds', detail: 'Scope to team handover' },
+  ];
+
   const stages = [
     {
       num: '01',
-      title: 'Discover',
-      desc: 'Understand business processes and operational challenges.',
+      title: 'Scope the Bottleneck',
+      desc: 'Map where manual work, handoffs, or approvals break down.',
     },
     {
       num: '02',
-      title: 'Evaluate',
-      desc: 'Assess opportunities, feasibility, cost and risk objectively.',
+      title: 'Build vs. Buy Check',
+      desc: 'Weigh cost, privacy, and risk before writing a line of code.',
     },
     {
       num: '03',
-      title: 'Implement',
-      desc: 'Select, build and integrate appropriate technologies independently.',
+      title: 'Build & Integrate',
+      desc: 'Ship the AI workflow, API, or internal app end to end.',
     },
     {
       num: '04',
-      title: 'Realise Value',
-      desc: 'Support adoption, evaluate effectiveness and refine in use.',
+      title: 'Roll Out & Hand Over',
+      desc: 'Train the team, leave plain-language guides, and measure use.',
     },
   ];
 
@@ -26,49 +32,36 @@ export function HeroGraphic() {
     <figure className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
         <span className="font-[var(--font-mono)] text-xs font-medium uppercase tracking-wider text-[var(--accent-bright)]">
-          Implementation Lifecycle
+          Proof &amp; Delivery Flow
         </span>
         <span className="font-[var(--font-mono)] text-xs text-[var(--text-muted)]">
-          Technology-Agnostic Delivery
+          Tool-Agnostic Ownership
         </span>
       </div>
 
-      <svg
-        viewBox="0 0 480 64"
-        fill="none"
-        className="mb-4 w-full"
-        role="img"
-        aria-label="Four-stage business implementation flow: Discover, Evaluate, Implement, Realise Value"
-      >
-        <line x1="54" y1="32" x2="426" y2="32" stroke="#3d3832" strokeWidth="1.5" strokeDasharray="4 4" />
-        {[
-          { x: 54, label: '01' },
-          { x: 178, label: '02' },
-          { x: 302, label: '03' },
-          { x: 426, label: '04' },
-        ].map((node) => (
-          <g key={node.label}>
-            <circle cx={node.x} cy="32" r="20" fill="#141210" stroke="#c4a574" strokeWidth="1.5" />
-            <text
-              x={node.x}
-              y="36"
-              textAnchor="middle"
-              fill="#e7e2d9"
-              fontSize="11"
-              fontFamily="JetBrains Mono, monospace"
-              fontWeight="600"
-            >
-              {node.label}
-            </text>
-          </g>
+      <div className="mb-4 grid grid-cols-3 gap-2.5">
+        {proofStats.map((stat) => (
+          <a
+            key={stat.label}
+            href="#projects"
+            className="group rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3 transition-colors hover:border-[var(--accent-border)]"
+          >
+            <p className="font-[var(--font-display)] text-2xl font-medium leading-none text-[var(--accent-bright)]">
+              {stat.value}
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-bright)]">
+              {stat.label}
+            </p>
+            <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">{stat.detail}</p>
+          </a>
         ))}
-      </svg>
+      </div>
 
-      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {stages.map((stage) => (
           <li
             key={stage.num}
-            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3.5"
+            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-3"
           >
             <div className="mb-1 flex items-center gap-2">
               <span className="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent-bright)]">
@@ -84,7 +77,7 @@ export function HeroGraphic() {
       </ol>
 
       <figcaption className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-xs leading-relaxed text-[var(--text-muted)]">
-        Approach adapts to each business context, choosing process fixes or standard automation whenever AI is not the right answer.
+        I choose process fixes or standard automation whenever AI is not the right answer.
       </figcaption>
     </figure>
   );

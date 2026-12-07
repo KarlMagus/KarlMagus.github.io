@@ -20,34 +20,35 @@ export function CapabilitiesSection() {
 
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {CAPABILITY_PILLARS.map((pillar) => (
-            <details
+            <div
               key={pillar.id}
               id={pillar.id}
-              open
-              className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--border-bold)]"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--border-bold)]"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <span className="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent-bright)]">
-                    {pillar.num}
-                  </span>
-                  <h3 className="font-[var(--font-display)] text-lg font-medium text-[var(--text-primary)]">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <ChevronDown
-                  className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
+              <div className="flex items-center gap-3">
+                <span className="font-[var(--font-mono)] text-xs font-semibold text-[var(--accent-bright)]">
+                  {pillar.num}
+                </span>
+                <h3 className="font-[var(--font-display)] text-lg font-medium text-[var(--text-primary)]">
+                  {pillar.title}
+                </h3>
+              </div>
 
-              <div className="mt-3 space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
-                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{pillar.summary}</p>
-                <p className="font-[var(--font-mono)] text-xs leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">{pillar.summary}</p>
+
+              <details className="group mt-3 border-t border-[var(--border-subtle)] pt-2.5">
+                <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 font-[var(--font-mono)] text-xs font-medium text-[var(--accent-bright)] hover:text-[var(--text-primary)]">
+                  <span>Tools &amp; stack</span>
+                  <ChevronDown
+                    className="h-3.5 w-3.5 shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-2 font-[var(--font-mono)] text-xs leading-relaxed text-[var(--text-muted)]">
                   {pillar.tools}
                 </p>
-              </div>
-            </details>
+              </details>
+            </div>
           ))}
         </div>
       </div>

@@ -12,8 +12,8 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Home', anchor: '#hero' },
-  { label: 'About', anchor: '#about' },
   { label: 'Work', anchor: '#projects' },
+  { label: 'About', anchor: '#about' },
   { label: 'Capabilities', anchor: '#skills' },
   { label: 'Contact', anchor: '#contact' },
 ];

@@ -15,7 +15,7 @@ export function AboutSection() {
   };
 
   return (
-    <section id="about" className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-14 sm:py-16">
+    <section id="about" className="border-b border-[var(--border-subtle)] py-14 sm:py-16">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
           <div className="overflow-hidden rounded-xl border border-[var(--border-bold)] bg-[var(--bg-card)] p-4">
@@ -41,6 +41,27 @@ export function AboutSection() {
                 <dt className="text-[var(--text-muted)]">Languages</dt>
                 <dd className="text-right font-medium text-[var(--text-primary)]">English, Hindi, Urdu</dd>
               </div>
+              <div className="flex justify-between gap-2 border-t border-[var(--border-subtle)] pt-2">
+                <dt className="text-[var(--text-muted)]">Profiles</dt>
+                <dd className="flex items-center gap-3 text-right font-medium">
+                  <a
+                    href="https://www.linkedin.com/in/ishraqahmad/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--accent-bright)] underline decoration-[var(--accent-border)] underline-offset-4 hover:text-[var(--text-primary)]"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="https://github.com/KarlMagus"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--accent-bright)] underline decoration-[var(--accent-border)] underline-offset-4 hover:text-[var(--text-primary)]"
+                  >
+                    GitHub
+                  </a>
+                </dd>
+              </div>
             </dl>
           </div>
         </div>
@@ -50,22 +71,18 @@ export function AboutSection() {
             About
           </p>
           <h2 className="font-[var(--font-display)] text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            Commercial clarity paired with independent technical execution.
+            How I work with teams.
           </h2>
 
           <div className="mt-5 space-y-4 text-base leading-relaxed text-[var(--text-secondary)]">
             <p>
-              Based in New Delhi and working with founders, department leads, and operations teams globally (including
-              clients across the US, UK, UAE, Europe, and Canada), I bridge business analysis and hands-on technical
-              delivery across employment, consulting, and implementation partnerships. I am available for remote
-              international collaboration and relocation.
+              Based in New Delhi, I have worked directly with founders, department leads, and operations teams globally (including clients across the US, UAE, Europe, and Canada).
+              I bridge business analysis and technical delivery across both full-time roles and consulting work, and I am open to remote international roles as well as relocating for the right opportunity.
             </p>
             <p>
-              Across the 16 projects documented below, I worked directly on client-oriented engagements across varied
-              industries, requirements, maturity stages, and ecosystems using AI-assisted software development. Rather
-              than committing to a single stack or pitch, I choose technologies based on operational fit, run corporate
-              workshops and staff enablement sessions, and communicate clearly with both business stakeholders and
-              engineering teams.
+              Across all the projects above, I worked directly on client-focused builds across different industries using
+              AI-assisted development. Instead of pushing one stack, I choose the tools that fit the team and the budget,
+              run practical workshops and training sessions, and work closely with both business leads and engineers.
             </p>
           </div>
 

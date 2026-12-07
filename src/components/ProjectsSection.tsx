@@ -132,7 +132,8 @@ function ProjectCardItem({ project, gridPosition, listContext }: ProjectCardItem
                 onClick={handleWebsiteClick}
                 data-analytics-manual="true"
               >
-                <span>Visit Website</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success-text)]" aria-hidden="true" />
+                <span>Live Website</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </Button>
@@ -166,10 +167,15 @@ function ProjectCardItem({ project, gridPosition, listContext }: ProjectCardItem
 
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ActiveFilter>('All');
+  const [interactiveOnly, setInteractiveOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const categoryCounts = useMemo(() => getCategoryCounts(), []);
+  const interactiveProofCount = useMemo(
+    () => PORTFOLIO_PROJECTS.filter((p) => Boolean(p.demoUrl || p.websiteUrl)).length,
+    []
+  );
 
   const matchesProjectQuery = (project: ProjectRecord, rawQuery: string) => {
     const tokens = rawQuery
@@ -198,13 +204,14 @@ export function ProjectsSection() {
       const matchesCategory =
         activeCategory === 'All' || project.categories.includes(activeCategory);
       if (!matchesCategory) return false;
+      if (interactiveOnly && !project.demoUrl && !project.websiteUrl) return false;
       return matchesProjectQuery(project, searchQuery);
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, interactiveOnly, searchQuery]);
 
   const listContext: 'default' | 'filtered' | 'search' = searchQuery.trim()
     ? 'search'
-    : activeCategory !== 'All'
+    : activeCategory !== 'All' || interactiveOnly
       ? 'filtered'
       : 'default';
 
@@ -232,7 +239,7 @@ export function ProjectsSection() {
   };
 
   return (
-    <section id="projects" className="border-b border-[var(--border-subtle)] py-14 sm:py-16">
+    <section id="projects" className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-14 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-3xl">
           <p className="mb-2 font-[var(--font-mono)] text-xs font-medium uppercase tracking-widest text-[var(--accent-bright)]">
@@ -242,9 +249,9 @@ export function ProjectsSection() {
             Selected Work &amp; Case Studies
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
-            All 16 projects below are client-oriented projects that I independently worked on using AI-assisted
-            development, spanning different industries, requirements, technologies, complexities, and implementation
-            stages. Explore freely by use case, architecture, or optional category filters.
+            All the projects below are client requirement based that I built independently using AI-assisted
+            development. They cover different industries, tools, and project stages, and you can filter by category,
+            search by the problem, or jump straight to live apps and demos.
           </p>
         </div>
 
@@ -291,11 +298,10 @@ export function ProjectsSection() {
               onClick={() => handleSelectCategory('All')}
               aria-pressed={activeCategory === 'All'}
               data-analytics-manual="true"
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                activeCategory === 'All'
-                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--raw-ink-950)]'
-                  : 'border-[var(--border-bold)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-              }`}
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${activeCategory === 'All'
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--raw-ink-950)]'
+                : 'border-[var(--border-bold)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                }`}
             >
               All ({PORTFOLIO_PROJECTS.length})
             </button>
@@ -307,15 +313,27 @@ export function ProjectsSection() {
                 onClick={() => handleSelectCategory(category)}
                 aria-pressed={activeCategory === category}
                 data-analytics-manual="true"
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                  activeCategory === category
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--raw-ink-950)]'
-                    : 'border-[var(--border-bold)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
-                }`}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${activeCategory === category
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--raw-ink-950)]'
+                  : 'border-[var(--border-bold)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                  }`}
               >
                 {category} ({count})
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() => setInteractiveOnly((prev) => !prev)}
+              aria-pressed={interactiveOnly}
+              data-analytics-manual="true"
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${interactiveOnly
+                ? 'border-[var(--status-success-text)] bg-[var(--status-success-text)] text-[var(--raw-ink-950)]'
+                : 'border-[var(--accent-border)] bg-[var(--bg-primary)] text-[var(--accent-bright)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]'
+                }`}
+            >
+              Live &amp; Interactive ({interactiveProofCount})
+            </button>
           </div>
         </div>
 
@@ -342,6 +360,7 @@ export function ProjectsSection() {
               className="mt-4"
               onClick={() => {
                 setActiveCategory('All');
+                setInteractiveOnly(false);
                 setSearchQuery('');
               }}
             >

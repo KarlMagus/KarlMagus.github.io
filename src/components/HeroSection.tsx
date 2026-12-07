@@ -38,11 +38,19 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            I work directly with businesses to understand their challenges, identify opportunities for improvement and
-            independently deliver practical technology solutions. From business process automation and enterprise
-            integration to AI applications and digital products, I take ownership of the complete implementation
-            lifecycle.
+            I work directly with founders and business teams as an AI and automation engineer. I handle both the
+            planning and the technical build end to end, from understanding team workflows to getting systems running
+            smoothly.
           </p>
+
+          <div className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2 text-xs text-[var(--text-secondary)]">
+            <span className="inline-flex items-center gap-2 font-medium text-[var(--text-primary)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--status-success-text)]" aria-hidden="true" />
+              AI &amp; ML Engineer at Codersarts
+            </span>
+            <span className="text-[var(--border-bold)]" aria-hidden="true">|</span>
+            <span>Open to full-time roles &amp; consulting</span>
+          </div>
 
           <p className="mt-4 font-[var(--font-display)] text-lg italic text-[var(--accent-bright)]">
             Problem solver first. Engineer second.

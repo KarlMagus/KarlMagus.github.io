@@ -13,8 +13,8 @@ export function HomePage() {
       <Navbar isHomePage />
       <main>
         <HeroSection />
-        <AboutSection />
         <ProjectsSection />
+        <AboutSection />
         <CapabilitiesSection />
         <ContactSection />
       </main>
