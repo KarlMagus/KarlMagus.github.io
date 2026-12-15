@@ -247,6 +247,9 @@ async function runBrowserChecks(baseUrl) {
     // 2. Full Accessibility (axe-core WCAG AA), Console cleanliness, Overflow across ALL 25 routes at 1440x900
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await context.route('https://www.googletagmanager.com/**', (route) => route.abort('failed'));
+    await context.route('https://static.cloudflareinsights.com/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
+    );
     await context.route('https://formspree.io/**', (route) =>
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) })
     );
